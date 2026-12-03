@@ -137,7 +137,7 @@
     },
     {
       "id": "C14",
-      "informal_statement": "sDagger 3 = 42.",
+      "informal_statement": "Theorem 7(1) at D = 3. S^dagger(3) = 42.",
       "fidelity": "exact",
       "lean_theorem": "PosetBalance.sDagger_three",
       "lean_statement_sha256": "388265ad847c2587e668f5811b6c58fea0340fe47e7e6cbeeeae4e29ced59d33",
@@ -147,7 +147,7 @@
     },
     {
       "id": "C15",
-      "informal_statement": "sDagger 7 = 1075648.",
+      "informal_statement": "Theorem 7(1) at D = 7. S^dagger(7) = 1,075,648.",
       "fidelity": "exact",
       "lean_theorem": "PosetBalance.sDagger_seven",
       "lean_statement_sha256": "f6eaae2d078217d3823cf5c878699e2d3eaa136a55dbe3c7cdecd6a592fa98bc",
@@ -157,7 +157,7 @@
     },
     {
       "id": "C16",
-      "informal_statement": "sDagger 8 = 18874368.",
+      "informal_statement": "Theorem 7(1) at D = 8. S^dagger(8) = 18,874,368.",
       "fidelity": "exact",
       "lean_theorem": "PosetBalance.sDagger_eight",
       "lean_statement_sha256": "f2d3a86d9cf08d02a6f53f8204b74bee4bc7a6511a63a09ced1ceb729a9eb369",
@@ -167,7 +167,7 @@
     },
     {
       "id": "C17",
-      "informal_statement": "sDagger 9 = 387420489.",
+      "informal_statement": "Theorem 7(1) at D = 9. S^dagger(9) = 387,420,489.",
       "fidelity": "exact",
       "lean_theorem": "PosetBalance.sDagger_nine",
       "lean_statement_sha256": "c93b24b8c3922e30755cf38ace5283161609581b4fee10413d45e0679ce0216a",
@@ -177,7 +177,7 @@
     },
     {
       "id": "C18",
-      "informal_statement": "sDagger 10 = 9775473598.",
+      "informal_statement": "Theorem 7(1) at D = 10. S^dagger(10) = 9,775,473,598.",
       "fidelity": "exact",
       "lean_theorem": "PosetBalance.sDagger_ten",
       "lean_statement_sha256": "b6c126c72223395d2f8c48035d40bd1406b5a5b13b6654eb88733d0b895f1591",

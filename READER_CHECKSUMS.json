@@ -14,9 +14,9 @@
       "path": "PosetBalance/fidelity.json",
       "source_sha256": "0f847d0dfde9c4200d6c5d7e5b7eab6a876cfdb6db7afa497363fa806da8b391",
       "source_lines": 1553,
-      "reader_sha256": "c66310d61a1c0669916d08ed10ede21d4a26e6fd01662f6da3018c96807a0258",
+      "reader_sha256": "1a622273ca9a3d0b38a4a676539d3246caaf9e7c9f7609b4490351122ace844e",
       "reader_lines": 1538,
-      "summary": "12 internal workflow fields removed"
+      "summary": "12 internal workflow fields removed; 1 text field normalized"
     },
     {
       "path": "PosetBalance/receipt.json",
