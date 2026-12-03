@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "PosetBalance/Verify.lean",
   "declarations_verified": 607,
   "axioms_stdout_sha256": "85d363fc6a6172e2b05386d57e968579338742cdba5291ddbe859e34c0371f83",
@@ -8534,7 +8533,6 @@
         "statement": "(PosetBalance.linearExtensions PosetBalance.posetT).card = 3"
       }
     ],
-    "bridges": [],
     "cited_hypotheses": [
       "PosetBalance.ACPPExtremalTripleHyp",
       "PosetBalance.ACPPOrderPolytopeHyp",
