@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "PosetBalance/fidelity-packet.json",
+      "source_sha256": "edeb26d8f929f399cef785c2081c6266cc994f44110377baacd53c8b3ade9558",
+      "source_lines": 3274,
+      "reader_sha256": "64f0517b2167d0762a2ee149bdb4539b23f50dbe3da731f66684ceeb3e9f4b69",
+      "reader_lines": 3274,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "PosetBalance/fidelity.json",
+      "source_sha256": "0f847d0dfde9c4200d6c5d7e5b7eab6a876cfdb6db7afa497363fa806da8b391",
+      "source_lines": 1553,
+      "reader_sha256": "c66310d61a1c0669916d08ed10ede21d4a26e6fd01662f6da3018c96807a0258",
+      "reader_lines": 1538,
+      "summary": "12 internal workflow fields removed"
+    },
+    {
+      "path": "PosetBalance/receipt.json",
+      "source_sha256": "93fdbb093fc9408d322788d9a91becbe647a9c6310f91a5e02ab1fe9b9f3b29a",
+      "source_lines": 11129,
+      "reader_sha256": "4133b24803c4fd4389ad63b31abbd9668a75bf6deabd812d97256857b8f3776c",
+      "reader_lines": 11116,
+      "summary": "10 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "6a727fc7bc6d321479a2d7cebe6fd58e8d8b6c070127abdb70b1aa376b13e8eb",
+      "source_lines": 24,
+      "reader_sha256": "8df7b1eca4bec977817eae7ecc717a21b8b45485af4adae8c64637ce3911b4dc",
+      "reader_lines": 26,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "cd953047a60b7b46f5134ad30c5e5c173426aaeea7186880425b026cbaf6a50a",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}
