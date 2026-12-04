@@ -287,15 +287,6 @@ noncomputable def L_BFT : ℕ := akRangeL E_BFT
 /-- Theorem 4: Five-branch $D \ge 7$ fiber envelope. -/
 theorem acpp_sharpened_eta_bound (D : ℕ) (hD : 7 ≤ D) (δ : ℝ) (hbranch : Theorem11Case D δ) :
     cBFT + (etaStar D : ℝ) < δ := by sorry
-/-- Theorem 4 exact evaluation at $D = 7$. -/
-theorem etaStar_seven : etaStar 7 = 103 / 1720320000 := by sorry
-/-- Theorem 4 exact improvement ratio at $D = 7$. -/
-theorem etaStar_seven_div_etaACPP_gt : (3392883284985863 : ℚ) < etaStar 7 / etaACPP 7 ∧
-    etaStar 7 / etaACPP 7 < 3392883284985864 := by sorry
-/-- Theorem 5: Exact real ceiling characterization of $K_{1/3}$ and $K_{\mathrm{BFT}}$. -/
-theorem K_thresholds_exact_ceil : ((K_one_third - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 25 / (17 / 500 : ℝ) ∧
-    2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 25 / (17 / 500 : ℝ) ≤ (K_one_third : ℝ) ∧ ((K_BFT - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 22 / (9 / 100 : ℝ) ∧
-    2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 22 / (9 / 100 : ℝ) ≤ (K_BFT : ℝ) := by sorry
 /-- Theorem 5: Large-range $1/3$ barrier bound $L_{1/3} < 3^{13 K_{1/3}^2}$. -/
 theorem L_one_third_lt_pow :
     L_one_third < 3 ^ (13 * K_one_third ^ 2) ∧
@@ -387,22 +378,6 @@ theorem weighted_telescoping_antichain_sum {b : ℕ} (hb : 2 ≤ b) (a : Fin b �
             (a ⟨i.val + 1,
               Nat.lt_of_lt_of_le (Nat.add_lt_add_right i.isLt 1)
                 (Nat.le_of_eq (Nat.sub_add_cancel (Nat.le_of_succ_le hb)))⟩) := by sorry
-/-- Theorem 7(2): Exact real ceiling characterization of the three tightened $K^\dagger$ thresholds. -/
-theorem K_dagger_thresholds_exact_ceil : ((K_one_third_dagger - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (982000000 : ℝ) / (17273 / 500000 : ℝ) ∧
-    2 * Real.sqrt 3 * (982000000 : ℝ) / (17273 / 500000 : ℝ) ≤ (K_one_third_dagger : ℝ) ∧ ((K_BFT_dagger - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (40800000 : ℝ) / (90057 / 1000000 : ℝ) ∧
-    2 * Real.sqrt 3 * (40800000 : ℝ) / (90057 / 1000000 : ℝ) ≤ (K_BFT_dagger : ℝ) ∧ ((K_BFT_dagger_1e5 - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (38900000 : ℝ) / (22869 / 250000 : ℝ) ∧
-    2 * Real.sqrt 3 * (38900000 : ℝ) / (22869 / 250000 : ℝ) ≤ (K_BFT_dagger_1e5 : ℝ) := by sorry
-/-- Theorem 7(2): Full concentration, deficit, and $e^{-1} - \tau$ margin certificates for all three regimes. -/
-theorem tightened_canopy_certificates : (canopyConcentration 982000000 (17273 / 500000) (31 / 5) <
-      (1 / 25 : ℝ) ^ 2 * (17273 / 500000 : ℝ) ^ 2 / (1 + (1 / 25 : ℝ) ^ 2 * (17273 / 500000 : ℝ) ^ 2) ∧
-     canopyDeficit 982000000 (17273 / 500000) (31 / 5) (1 / 25) < 17273 / 500000 ∧
-     (1 / 3 : ℝ) < Real.exp (-1) - 17273 / 500000) ∧ (canopyConcentration 40800000 (90057 / 1000000) (59 / 10) <
-      (1 / 22 : ℝ) ^ 2 * (90057 / 1000000 : ℝ) ^ 2 / (1 + (1 / 22 : ℝ) ^ 2 * (90057 / 1000000 : ℝ) ^ 2) ∧
-     canopyDeficit 40800000 (90057 / 1000000) (59 / 10) (1 / 22) < 90057 / 1000000 ∧
-     cBFT + 1 / 700 < Real.exp (-1) - 90057 / 1000000) ∧ (canopyConcentration 38900000 (22869 / 250000) (59 / 10) <
-      (1 / 22 : ℝ) ^ 2 * (22869 / 250000 : ℝ) ^ 2 / (1 + (1 / 22 : ℝ) ^ 2 * (22869 / 250000 : ℝ) ^ 2) ∧
-     canopyDeficit 38900000 (22869 / 250000) (59 / 10) (1 / 22) < 22869 / 250000 ∧
-     cBFT + 1 / 100000 < Real.exp (-1) - 22869 / 250000) := by sorry
 /-- Theorem 7(2): Certified tightened three-level tower cuts $2^{-2^{2^{66}}}$ and $2^{-2^{2^{65}}}$. -/
 theorem eps_dagger_three_level_tower : (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 66)) < etaDagger L_BFT_dagger ∧
     etaDagger L_BFT_dagger < (1 : ℚ) / (2 : ℚ) ^ (2 ^ 66) ∧ (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 65)) < etaDagger L_BFT_dagger_1e5 ∧

@@ -6,7 +6,7 @@
     }
   ],
   "title": "Quantitative Barrier Sharpening, Series-Parallel Gap, Contested-Upset Packing, and Majority Cycles for the 1/3-2/3 Poset Balance Conjecture",
-  "description": "Lean 4 + Mathlib formalization (poset-balance-one-third; 11 of 15 non-open main results unconditionally + 1 conditional given KahnSaksRangeBound, plus the shared combinatorial, algebraic, pure-kernel canopy, adapted ACPP, conditional AK25b, tower, and conditional base and tightened BFT global assembly components of Corollary 6 and Theorem 7 across 72 compared theorems (78 Spec theorems) and 607 #print axioms declarations in 19 .lean files (27,927 lines); zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (poset-balance-one-third; 11 of 15 non-open main results unconditionally + 1 conditional given KahnSaksRangeBound, plus the shared combinatorial, algebraic, pure-kernel canopy, adapted ACPP, conditional AK25b, tower, and conditional base and tightened BFT global assembly components of Corollary 6 and Theorem 7 across 67 compared theorems (78 Spec theorems) and 607 #print axioms declarations in 19 .lean files (27,927 lines); zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

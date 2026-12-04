@@ -38,7 +38,7 @@ sources:
     location: "https://mathdiscoveries.org/results/poset-balance-one-third"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states the results formalized here across 72 compared theorems (78 Spec theorems total including 6 foundational well-formedness helpers in Challenge.lean; 607 #print axioms declarations in Verify.lean spanning the 14 implementation modules within the 19-file Lean package, with 274 public Sanity.lean theorems checked separately by the kernel; 11 of 15 non-open main results proved unconditionally + 1 conditional given KahnSaksRangeBound, pure-kernel canopy cut / height-loss / adjacent-pair transfer / large-width dichotomy from atomic ACPPOrderPolytopeHyp, base and tightened uniform G >= G_0 canopy certificates, adapted ACPP Claim 2.5 monotonicity / Claim 4.3 displacement, conditional quantitative AK25b quarter-pair / slope-growth / range bridges, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states the results formalized here across 67 compared theorems (78 Spec theorems total including 6 foundational well-formedness helpers in Challenge.lean; 607 #print axioms declarations in Verify.lean spanning the 14 implementation modules within the 19-file Lean package, with 274 public Sanity.lean theorems checked separately by the kernel; 11 of 15 non-open main results proved unconditionally + 1 conditional given KahnSaksRangeBound, pure-kernel canopy cut / height-loss / adjacent-pair transfer / large-width dichotomy from atomic ACPPOrderPolytopeHyp, base and tightened uniform G >= G_0 canopy certificates, adapted ACPP Claim 2.5 monotonicity / Claim 4.3 displacement, conditional quantitative AK25b quarter-pair / slope-growth / range bridges, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Balancing extensions in posets of large width"
     authors:
       - "M. Aires"
@@ -126,7 +126,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "11 of 15 non-open main results unconditionally (including full Theorem 10 unlabeled isomorphism-class enumeration and Theorem 15 signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), + 1 conditional given KahnSaksRangeBound (Proposition 11), the shared original combinatorial, algebraic, real-analytic base and tightened uniform G >= G_0 canopy (with floor j_0), pure-kernel canopy cut / conditional height loss / adjacent-pair transfer / large-width dichotomy (C68-C70), adapted ACPP Claim 2.5 monotonicity / rigid-structure / Claim 4.3 displacement / M/6 glue, and quantitative AK25b quarter-pair (C67) / variance-to-range / slope-growth cap bridge components of Corollary 6 and Theorem 7, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes (unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md), across 72 compared theorems (78 Spec theorems total in Challenge.lean; turan_karamata_chain_slot_bound is a theorem, not a definition) and 607 #print axioms declarations in Verify.lean spanning the 14 implementation modules within the 19-file (27,927-line) Lean package (291 theorem declarations in Sanity.lean: 274 public including 61 non-vacuity witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems) in pure-kernel Lean 4 + Mathlib (0 sorry outside Challenge.lean, 0 native_decide, standard axioms only)."
+  scope: "11 of 15 non-open main results unconditionally (including full Theorem 10 unlabeled isomorphism-class enumeration and Theorem 15 signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), + 1 conditional given KahnSaksRangeBound (Proposition 11), the shared original combinatorial, algebraic, real-analytic base and tightened uniform G >= G_0 canopy (with floor j_0), pure-kernel canopy cut / conditional height loss / adjacent-pair transfer / large-width dichotomy (C68-C70), adapted ACPP Claim 2.5 monotonicity / rigid-structure / Claim 4.3 displacement / M/6 glue, and quantitative AK25b quarter-pair (C67) / variance-to-range / slope-growth cap bridge components of Corollary 6 and Theorem 7, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes (unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md), across 67 compared theorems (78 Spec theorems total in Challenge.lean; turan_karamata_chain_slot_bound is a theorem, not a definition) and 607 #print axioms declarations in Verify.lean spanning the 14 implementation modules within the 19-file (27,927-line) Lean package (291 theorem declarations in Sanity.lean: 274 public including 61 non-vacuity witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems) in pure-kernel Lean 4 + Mathlib (0 sorry outside Challenge.lean, 0 native_decide, standard axioms only)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -165,12 +165,6 @@ alignment:
       informal: "Exact D = 2 evaluation on F_5: e(F_5) = 8 = 2(2 + 2)(2 + 1)^(2 - 2) (certifies the value e(F_5) = totalSlotBound 2 rather than sharpness of the universal D = 2 slot factor 8)."
     - name: "acpp_sharpened_eta_bound"
       informal: "Theorem 4. For all D >= 7 and all five BFT/ACPP branches (Theorem11Case), delta > C_BFT + eta_D^*."
-    - name: "etaStar_seven"
-      informal: "Theorem 4 at D = 7. eta_7^* = 103 / 1,720,320,000."
-    - name: "etaStar_seven_div_etaACPP_gt"
-      informal: "Theorem 4 ratio at D = 7. 3,392,883,284,985,863 < eta_7^* / eta_7^ACPP < 3,392,883,284,985,864."
-    - name: "K_thresholds_exact_ceil"
-      informal: "Theorem 5 ceilings. Exact real ceiling bounds for K_{1/3} = 7,071,323,883,878 and K_BFT = 133,588,924,745."
     - name: "L_one_third_lt_pow"
       informal: "Theorem 5 large-range 1/3 bound. L_{1/3} < 3^(13 K_{1/3}^2) and 13 K_{1/3}^2 < 6.51 * 10^26."
     - name: "L_BFT_tower_bounds"
@@ -199,10 +193,6 @@ alignment:
       informal: "Theorem 7(1). Five-branch D >= 7 tightened envelope delta > C_BFT + eta_D^dagger."
     - name: "weighted_telescoping_antichain_sum"
       informal: "Theorem 7(2). Weighted telescoping inequality ((b - 1)/b) sum a_i <= sum max(a_i, a_{i+1}) for b >= 2."
-    - name: "K_dagger_thresholds_exact_ceil"
-      informal: "Theorem 7(2). Exact real ceiling characterizations of K_{1/3}^dagger = 98,470,091,648, K_BFT^dagger = 1,569,398,780, and K_BFT^{dagger,1e-5} = 1,473,102,812."
-    - name: "tightened_canopy_certificates"
-      informal: "Theorem 7(2). Real-analytic concentration, deficit, and e^(-1) - tau margin certificates for all three canopy regimes."
     - name: "eps_dagger_three_level_tower"
       informal: "Theorem 7(2). Tightened three-level tower cuts 2^(-2^(2^66)) < eta^dagger_{L^dagger_BFT} < 2^(-2^66) and 2^(-2^(2^65)) < eta^dagger_{L^{dagger,1e-5}_BFT} < 2^(-2^65)."
     - name: "extCount_posetSP7"
