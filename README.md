@@ -19,6 +19,18 @@ See [BARRIERS.md](BARRIERS.md) for the exact external boundaries that remain out
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **M. Aires and J. Kahn**, *"Balancing extensions in posets of large width"* (`https://arxiv.org/abs/2509.11549`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Large-width window estimates cited in ACPP (Sec. 6). Published/alternate record...
+- **M. Aires, S. H. Chan, I. Pak, and G. Panova**, *"Breaking the infinite barrier in the 1/3–2/3 conjecture"* (`https://arxiv.org/abs/2609.30888`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Thms. 1.2–1.5, Lemmas 2.1–2.4, 3.1–3.2, 4.1–4.2, and Sec. 6 canopy Props. 6.1–6.3, Lemmas 6.4, 6.7 (Sec....
+- **M. Aires**, *"Proof of the Kahn–Saks conjecture"* (`https://arxiv.org/abs/2609.30895`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Qualitative Kahn–Saks limit delta(P) -> 1/2 as w(P) -> inf used in Proposition 7 (Sec. 1 Proposition 7...
+- **A. Gupta**, *"Balance constants, majority cycles, and the gold partition conjecture through fourteen elements"* (`https://arxiv.org/abs/2607.23926`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Exhaustive n <= 14 verification, Question 14 (majority cycles), Question 17 (delta = 1/3 locus) (Sec. 1...
+- **M. Peczarski**, *"The gold partition conjecture"* (`https://doi.org/10.1007/s11083-006-9033-1`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Gold Partition Conjecture and Lemma 1 (1-slave >= 1/3 bound) (Sec. 1, Theorem 8, Secs. 2, 3, 6).
+- **J. Kahn and N. Linial**, *"Balancing extensions via Brunn–Minkowski"* (Combinatorica 11 (1991), 363–368) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Geometric Brunn–Minkowski / Grünbaum balance bound (Sec. 6).
+- **J. Kahn and M. Saks**, *"Balancing poset extensions"* (Order 1 (1984), 113–126) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Classic 3/11 bound and Kahn–Saks conjecture (Sec. 6).
+- **M. Peczarski**, *"The gold partition conjecture for 6-thin posets"* (Order 25 (2008), 91–103) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Small-range D <= 6 theorem cited in Sec. 1 (Theorem 2) and Sec. 6.
+- **M. Peczarski**, *"Towards the 1/3–2/3 conjecture"* (Exp. Math. 28 (2019), 253–264) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Broken-rung ladder extremal family context (Sec. 6).
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
