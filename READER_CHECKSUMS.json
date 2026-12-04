@@ -22,9 +22,9 @@
       "path": "PosetBalance/receipt.json",
       "source_sha256": "93fdbb093fc9408d322788d9a91becbe647a9c6310f91a5e02ab1fe9b9f3b29a",
       "source_lines": 11129,
-      "reader_sha256": "8c5b0b281cc37b4d859f1d01333ae5df3b5c794bfa0e1e02d53fa3f815178bc7",
-      "reader_lines": 11114,
-      "summary": "12 internal workflow fields removed"
+      "reader_sha256": "2395e5d970f1a0753d82eceaba7293d8dfbe6c6b854829a37776d256ce0659d8",
+      "reader_lines": 11112,
+      "summary": "14 internal workflow fields removed"
     },
     {
       "path": "README.md",
