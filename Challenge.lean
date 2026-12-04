@@ -35,7 +35,7 @@ set_option autoImplicit false
 /-!
 # Palomar Challenge Specification: `PosetBalance`
 
-Self-contained mathematical specification (Mathlib imports only) of all 72 compared theorems
+Self-contained mathematical specification (Mathlib imports only) of all 67 compared theorems
 for the 1/3-2/3 poset balance conjecture package.
 Generated and checked by AI systems.
 -/

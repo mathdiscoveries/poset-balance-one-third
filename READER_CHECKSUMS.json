@@ -12,9 +12,9 @@
     },
     {
       "path": "PosetBalance/fidelity.json",
-      "source_sha256": "0f847d0dfde9c4200d6c5d7e5b7eab6a876cfdb6db7afa497363fa806da8b391",
+      "source_sha256": "558ec0bdf936cd4c1502b7e06ce6f35fdcbb06cb43c3b51e2b51c00e40a55c81",
       "source_lines": 1553,
-      "reader_sha256": "1a622273ca9a3d0b38a4a676539d3246caaf9e7c9f7609b4490351122ace844e",
+      "reader_sha256": "90c9acd1959207b46a7f8f7417ddcd23c1dc3655f5375954bbb2195d1a1a1ee7",
       "reader_lines": 1538,
       "summary": "12 internal workflow fields removed; 1 text field normalized"
     },
@@ -28,9 +28,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "4cd0d3f708bdb8a2612bbb14a65057b4ec9348e48cb9b04d38696a21f7c4207e",
+      "source_sha256": "d728c19add885678a9c23d0a49546b24002769b1b4cef0e34c2b7bdabe2a8cd7",
       "source_lines": 36,
-      "reader_sha256": "c7e32adcc5b35274ebee2e99d4696f9f8b71e24668afda77f59c9dcb390e4fa9",
+      "reader_sha256": "e79ca1b2733b6157cb408477d13defeded0a467335d8d18c9188f904111df09d",
       "reader_lines": 38,
       "summary": "reader checksum note added"
     },
