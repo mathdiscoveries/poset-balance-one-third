@@ -1430,21 +1430,5 @@
       "justification": "b - 1 under 2 <= b, so b - 1 >= 1 and Fin (b - 1) is the genuine adjacent-pair index set."
     }
   ],
-  "blocking_findings": [],
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0,
-      "exact_claims": 78,
-      "total_claims": 79,
-      "unformalized_claims": 1
-    },
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0,
-      "exact_claims": 73,
-      "total_claims": 74,
-      "unformalized_claims": 1
-    }
-  ]
+  "blocking_findings": []
 }
