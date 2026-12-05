@@ -7,7 +7,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 864,
+      "line": 571,
       "kind": "division_operator",
       "declaration": "PosetBalance.ACPPExtremalTripleHyp",
       "snippet": "| casesABC (h : (67 : ℚ) / 242 ≤ posetBalance P)",
@@ -18,7 +18,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 872,
+      "line": 579,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.ACPPExtremalTripleHyp",
       "snippet": "(hclaim25 : (7 : ℝ) ≤ (S : ℝ) * (9 + acppClaim25F (1 - (R : ℝ) / (S : ℝ))))",
@@ -73,7 +73,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 908,
+      "line": 610,
       "kind": "division_operator",
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp",
       "snippet": "Real.exp (1 - ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / dev x y)",
@@ -84,7 +84,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 910,
+      "line": 612,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp",
       "api": "Real.sqrt",
@@ -152,7 +152,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 592,
+      "line": 404,
       "kind": "division_operator",
       "declaration": "PosetBalance.AK25bQuantitativeHyp",
       "snippet": "posetBalance P ≤ (1 : ℚ) / 2 - ε₀ →",
@@ -163,7 +163,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 592,
+      "line": 404,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.AK25bQuantitativeHyp",
       "snippet": "posetBalance P ≤ (1 : ℚ) / 2 - ε₀ →",
@@ -202,7 +202,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 383,
+      "line": 284,
       "kind": "division_operator",
       "declaration": "PosetBalance.E_BFT_at",
       "snippet": "(1680 * 9 ^ K2 + 4 ^ K2 - 1) / 4 ^ K2",
@@ -217,7 +217,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 383,
+      "line": 284,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.E_BFT_at",
       "snippet": "(1680 * 9 ^ K2 + 4 ^ K2 - 1) / 4 ^ K2",
@@ -231,10 +231,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 668,
+      "line": 455,
       "kind": "division_operator",
       "declaration": "PosetBalance.E_BFT_at_exact_ceil",
-      "snippet": "(E_one_third_at K2 : ℚ) = 1680 / (2 * (1 / 6 : ℚ)) ^ K2 ∧",
+      "snippet": "theorem E_BFT_at_exact_ceil (K2 : ℕ) : (E_one_third_at K2 : ℚ) = 1680 / (2 * (1 / 6 : ℚ)) ^ K2 ∧ ((E_BFT_at K2 - 1 : ℕ) : ℚ) < 1680 / (2 * (",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -246,10 +246,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 669,
+      "line": 455,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.E_BFT_at_exact_ceil",
-      "snippet": "((E_BFT_at K2 - 1 : ℕ) : ℚ) < 1680 / (2 * (2 / 9 : ℚ)) ^ K2 ∧",
+      "snippet": "theorem E_BFT_at_exact_ceil (K2 : ℕ) : (E_one_third_at K2 : ℚ) = 1680 / (2 * (1 / 6 : ℚ)) ^ K2 ∧ ((E_BFT_at K2 - 1 : ℕ) : ℚ) < 1680 / (2 * (",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -260,95 +260,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 537,
-      "kind": "division_operator",
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "snippet": "((K_one_third_dagger - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (982000000 : ℝ) / (17273 / 500000 : ℝ) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 537,
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "api": "Real.sqrt",
-      "snippet": "((K_one_third_dagger - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (982000000 : ℝ) / (17273 / 500000 : ℝ) ∧",
-      "details": [
-        "Real.sqrt"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 537,
-      "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "snippet": "((K_one_third_dagger - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (982000000 : ℝ) / (17273 / 500000 : ℝ) ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 403,
-      "kind": "division_operator",
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "snippet": "((K_one_third - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 25 / (17 / 500 : ℝ) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 403,
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "api": "Real.sqrt",
-      "snippet": "((K_one_third - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 25 / (17 / 500 : ℝ) ∧",
-      "details": [
-        "Real.sqrt"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 403,
-      "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "snippet": "((K_one_third - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 25 / (17 / 500 : ℝ) ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 1137,
+      "line": 771,
       "kind": "division_operator",
       "declaration": "PosetBalance.KahnSaksRangeBound",
       "snippet": "posetBalance P ≤ (1 : ℚ) / 2 - ε → ∀ v : Fin n, incompDeg P v ≤ L",
@@ -363,7 +275,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1137,
+      "line": 771,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.KahnSaksRangeBound",
       "snippet": "posetBalance P ≤ (1 : ℚ) / 2 - ε → ∀ v : Fin n, incompDeg P v ≤ L",
@@ -387,7 +299,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 359,
+      "line": 264,
       "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case",
       "snippet": "| caseA (h : (1 : ℝ) / 3 ≤ δ)",
@@ -485,7 +397,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 468,
+      "line": 333,
       "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger",
       "snippet": "| caseA (h : (1 : ℝ) / 3 ≤ δ)",
@@ -583,7 +495,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 794,
+      "line": 535,
       "kind": "division_operator",
       "declaration": "PosetBalance.acppClaim25F",
       "snippet": "max ((7 / 2 : ℝ) * Real.sqrt (s ^ 2 + 1 / 4) - 1 / 4) ((7 / 2 : ℝ) * s)",
@@ -598,7 +510,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 794,
+      "line": 535,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.acppClaim25F",
       "api": "Real.sqrt",
@@ -613,7 +525,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 800,
+      "line": 538,
       "kind": "division_operator",
       "declaration": "PosetBalance.acppClaim25F_strictMono_and_antitone_R",
       "snippet": "acppClaim25F (1 - R₂ / S) ≤ acppClaim25F (1 - R₁ / S))",
@@ -628,7 +540,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 981,
+      "line": 658,
       "kind": "division_operator",
       "declaration": "PosetBalance.acpp_canopy_antichain_pair_transfer",
       "snippet": "(avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) ≤ c_ell * G * (Real.log G) ^ 2 / τ ^ 2) :",
@@ -643,7 +555,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 981,
+      "line": 658,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.acpp_canopy_antichain_pair_transfer",
       "api": "Real.log",
@@ -658,10 +570,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 950,
+      "line": 638,
       "kind": "division_operator",
       "declaration": "PosetBalance.acpp_canopy_cond_height_loss",
-      "snippet": "(hconc : canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) :",
+      "snippet": "(avgRank0 P (v_ord ⟨i, Nat.lt_of_succ_lt hi⟩) : ℝ) ≤ G) (hτ_pos : 0 < τ) (hη_pos : 0 < η) (hη_lt : η < 1) (hℓ_pos : 0 < ℓ) (hbal : (posetBal",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
@@ -673,10 +585,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 941,
+      "line": 635,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.acpp_canopy_cond_height_loss",
-      "snippet": "(hG_eq : G = (avgRank0 P (v_ord ⟨k₀ + 1, hk₀⟩) : ℝ) -",
+      "snippet": "theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hOP : ACPPOr",
       "details": [],
       "sources": [
         "static"
@@ -684,10 +596,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 804,
+      "line": 540,
       "kind": "division_operator",
       "declaration": "PosetBalance.acpp_claim25_imp_caseDQuad",
-      "snippet": "(hS_pos : 0 < S) (hS_hi : S < (4 : ℚ) / 5) (hR_nn : 0 ≤ R) (hR_le : R ≤ S)",
+      "snippet": "theorem acpp_claim25_imp_caseDQuad {R S : ℚ} (hS_pos : 0 < S) (hS_hi : S < (4 : ℚ) / 5) (hR_nn : 0 ≤ R) (hR_le : R ≤ S) (hclaim : (7 : ℝ) ≤ ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -700,7 +612,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 807,
+      "line": 542,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.acpp_claim25_imp_caseDQuad",
       "api": "Real.sqrt",
@@ -715,10 +627,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 994,
+      "line": 664,
       "kind": "division_operator",
       "declaration": "PosetBalance.acpp_large_width_canopy_lower_bound",
-      "snippet": "(hK_ge : 2 * Real.sqrt 3 * G₀ / τ ≤ (K : ℝ))",
+      "snippet": "theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hOP :",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
@@ -730,11 +642,11 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 994,
+      "line": 664,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.acpp_large_width_canopy_lower_bound",
       "api": "Real.sqrt",
-      "snippet": "(hK_ge : 2 * Real.sqrt 3 * G₀ / τ ≤ (K : ℝ))",
+      "snippet": "theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hOP :",
       "details": [
         "Real.sqrt",
         "Real.log"
@@ -746,7 +658,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 999,
+      "line": 668,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.acpp_large_width_canopy_lower_bound",
       "snippet": "1 < (1 - η) * G) :",
@@ -757,10 +669,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 847,
+      "line": 556,
       "kind": "division_operator",
       "declaration": "PosetBalance.acpp_rigid_claim43_displacement_bound",
-      "snippet": "(hbal_le : posetBalance P ≤ (1 : ℚ) / 3) :",
+      "snippet": "|avgRank0 P (v k₂) - (k₂.val : ℚ)|) (hbal_le : posetBalance P ≤ (1 : ℚ) / 3) :",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -772,7 +684,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 844,
+      "line": 554,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.acpp_rigid_claim43_displacement_bound",
       "snippet": "|avgRank0 P (v i) - (i.val : ℚ)| ≤",
@@ -783,10 +695,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 826,
+      "line": 549,
       "kind": "division_operator",
       "declaration": "PosetBalance.acpp_rigid_displacement_imp_M_div_six",
-      "snippet": "(ha : a < (1 : ℚ) / 3) (hM_pos : 0 < M)",
+      "snippet": "theorem acpp_rigid_displacement_imp_M_div_six {a M : ℚ} (ha : a < (1 : ℚ) / 3) (hM_pos : 0 < M) (hM_le : M ≤ a - (1 - a) * (1 - 3 * a) / (1 ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -799,10 +711,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 893,
+      "line": 596,
       "kind": "division_operator",
       "declaration": "PosetBalance.acpp_small_range_poset_bridge",
-      "snippet": "(hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P) :",
+      "snippet": "theorem acpp_small_range_poset_bridge {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (D : ℕ) (hD : 7 ≤ D) (hdeg : ∀ v : V, incomp",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -814,10 +726,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 710,
+      "line": 476,
       "kind": "division_operator",
       "declaration": "PosetBalance.ak25b_quantitative_range_bridge",
-      "snippet": "(hε₀_pos : 0 < ε₀) (hε₀_hi : ε₀ ≤ (1 : ℚ) / 2)",
+      "snippet": "theorem ak25b_quantitative_range_bridge {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (K : ℕ) {ε₀ : ℚ} (E : ℕ) (hε₀_pos : 0 < ε₀",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -829,10 +741,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 712,
+      "line": 476,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.ak25b_quantitative_range_bridge",
-      "snippet": "(hw : posetWidthLe P K) (hbal : posetBalance P ≤ (1 : ℚ) / 2 - ε₀)",
+      "snippet": "theorem ak25b_quantitative_range_bridge {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (K : ℕ) {ε₀ : ℚ} (E : ℕ) (hε₀_pos : 0 < ε₀",
       "details": [],
       "sources": [
         "static"
@@ -840,10 +752,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 685,
+      "line": 462,
       "kind": "division_operator",
       "declaration": "PosetBalance.ak25b_quarter_pair_range_bound",
-      "snippet": "(hE : (1680 : ℚ) / ε₁ ≤ (E : ℚ))",
+      "snippet": "theorem ak25b_quarter_pair_range_bound {V : Type u} [Fintype V] [DecidableEq V] (P Q : FinPoset V) (A₀ B₀ A' B' I_A I_B : Finset V) {ε₁ : ℚ}",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -855,10 +767,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 719,
+      "line": 479,
       "kind": "division_operator",
       "declaration": "PosetBalance.ak25b_range_bridge_specializations",
-      "snippet": "(posetWidthLe P K_one_third → posetBalance P ≤ (1 : ℚ) / 3 →",
+      "snippet": "theorem ak25b_range_bridge_specializations {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) : (posetWidthLe P K_one_third → posetBa",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -870,10 +782,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 674,
+      "line": 458,
       "kind": "division_operator",
       "declaration": "PosetBalance.ak25b_slope_growth_cap",
-      "snippet": "(hr0 : (1 / 6000 : ℚ) ≤ r 0)",
+      "snippet": "theorem ak25b_slope_growth_cap (E : ℕ) (hE : 1 ≤ E) (t : ℕ) (r : ℕ → ℚ) (hr0 : (1 / 6000 : ℚ) ≤ r 0) (hstep : ∀ k : ℕ, k + 2 < t →",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -885,10 +797,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 678,
+      "line": 459,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.ak25b_slope_growth_cap",
-      "snippet": "(1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) ^ (t - 2) < (18000 * E : ℚ) ∧",
+      "snippet": "(1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) * r k ≤ r (k + 1)) (hhi : ∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ)) : (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) ^ ",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -899,10 +811,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 656,
+      "line": 451,
       "kind": "division_operator",
       "declaration": "PosetBalance.ak_constants_quantitative_bounds",
-      "snippet": "(1 - 1 / (8 * (E : ℚ)) <",
+      "snippet": "theorem ak_constants_quantitative_bounds (E : ℕ) (hE : 1 ≤ E) : (1 - 1 / (8 * (E : ℚ)) <",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -914,10 +826,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 656,
+      "line": 451,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.ak_constants_quantitative_bounds",
-      "snippet": "(1 - 1 / (8 * (E : ℚ)) <",
+      "snippet": "theorem ak_constants_quantitative_bounds (E : ℕ) (hE : 1 ≤ E) : (1 - 1 / (8 * (E : ℚ)) <",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -928,10 +840,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1162,
+      "line": 787,
       "kind": "division_operator",
       "declaration": "PosetBalance.all_a_ge_4_beta_mode_bound",
-      "snippet": "(hi_lo : max 2 ((a + 1) / 2 - 2) ≤ i)",
+      "snippet": "theorem all_a_ge_4_beta_mode_bound {a b i : ℕ} (ha : 4 ≤ a) (hb : max a 31 ≤ b) (hi_lo : max 2 ((a + 1) / 2 - 2) ≤ i) (hi_hi : i ≤ min (a - ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Nat"
@@ -943,10 +855,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1162,
+      "line": 787,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.all_a_ge_4_beta_mode_bound",
-      "snippet": "(hi_lo : max 2 ((a + 1) / 2 - 2) ≤ i)",
+      "snippet": "theorem all_a_ge_4_beta_mode_bound {a b i : ℕ} (ha : 4 ≤ a) (hb : max a 31 ≤ b) (hi_lo : max 2 ((a + 1) / 2 - 2) ≤ i) (hi_hi : i ≤ min (a - ",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -957,7 +869,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 299,
+      "line": 227,
       "kind": "division_operator",
       "declaration": "PosetBalance.avgRank0",
       "snippet": "(∑ σ ∈ linearExtensions P, ((σ x).val : ℚ)) / (extCount P : ℚ)",
@@ -972,10 +884,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1004,
+      "line": 671,
       "kind": "division_operator",
       "declaration": "PosetBalance.base_canopy_uniform",
-      "snippet": "(∀ G : ℝ, (19 / 7 : ℝ) ^ 25 ≤ G →",
+      "snippet": "theorem base_canopy_uniform : (∀ G : ℝ, (19 / 7 : ℝ) ^ 25 ≤ G →",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
@@ -987,7 +899,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1006,
+      "line": 673,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.base_canopy_uniform",
       "api": "Real.log",
@@ -1002,7 +914,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1006,
+      "line": 673,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.base_canopy_uniform",
       "snippet": "(25 : ℝ) * (Real.log G) ^ 2 / (17 / 500 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧",
@@ -1013,7 +925,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1105,
+      "line": 746,
       "kind": "division_operator",
       "declaration": "PosetBalance.betaMode",
       "snippet": "(n.choose r : ℚ) * ((r : ℚ) / (n : ℚ)) ^ r * (((n - r : ℕ) : ℚ) / (n : ℚ)) ^ (n - r)",
@@ -1028,7 +940,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1105,
+      "line": 746,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.betaMode",
       "snippet": "(n.choose r : ℚ) * ((r : ℚ) / (n : ℚ)) ^ r * (((n - r : ℕ) : ℚ) / (n : ℚ)) ^ (n - r)",
@@ -1042,7 +954,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 353,
+      "line": 260,
       "kind": "division_operator",
       "declaration": "PosetBalance.cBFT",
       "snippet": "(5 - Real.sqrt 5) / 10",
@@ -1057,7 +969,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 353,
+      "line": 260,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.cBFT",
       "api": "Real.sqrt",
@@ -1072,7 +984,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 483,
+      "line": 345,
       "kind": "division_operator",
       "declaration": "PosetBalance.canopyConcentration",
       "snippet": "2 * Real.exp 1 * G₀ * Real.log G₀ * (1 / G₀ + Real.sqrt 3 / τ) *",
@@ -1087,7 +999,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 483,
+      "line": 345,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.canopyConcentration",
       "api": "Real.log",
@@ -1103,7 +1015,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 733,
+      "line": 489,
       "kind": "division_operator",
       "declaration": "PosetBalance.canopyConcentrationAt",
       "snippet": "2 * Real.exp 1 * (1 + Real.sqrt 3 * G / τ) *",
@@ -1118,7 +1030,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 733,
+      "line": 489,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.canopyConcentrationAt",
       "api": "Real.sqrt",
@@ -1133,7 +1045,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 488,
+      "line": 349,
       "kind": "division_operator",
       "declaration": "PosetBalance.canopyDeficit",
       "snippet": "8 * Real.sqrt 3 * c_ell * G₀ * (Real.log G₀) ^ 2 /",
@@ -1148,7 +1060,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 488,
+      "line": 349,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.canopyDeficit",
       "api": "Real.sqrt",
@@ -1164,10 +1076,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 776,
+      "line": 522,
       "kind": "division_operator",
       "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
-      "snippet": "c_ell * G * (Real.log G) ^ 2 / τ ^ 2)",
+      "snippet": "c_ell * G * (Real.log G) ^ 2 / τ ^ 2) (ha_pos : ∀ i, 0 < a i) (ha_sum : (b : ℝ) ^ 2 / 2 ≤ ∑ i : Fin b, a i) (hb_ge : (1 - η) * G ≤ 2 * (b : ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
@@ -1179,11 +1091,11 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 776,
+      "line": 522,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
       "api": "Real.log",
-      "snippet": "c_ell * G * (Real.log G) ^ 2 / τ ^ 2)",
+      "snippet": "c_ell * G * (Real.log G) ^ 2 / τ ^ 2) (ha_pos : ∀ i, 0 < a i) (ha_sum : (b : ℝ) ^ 2 / 2 ≤ ∑ i : Fin b, a i) (hb_ge : (1 - η) * G ≤ 2 * (b : ",
       "details": [
         "Real.log",
         "Real.sqrt"
@@ -1195,10 +1107,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 771,
+      "line": 519,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
-      "snippet": "(hden_pos : 0 < (1 - η) ^ 2 * G ^ 2 - 1)",
+      "snippet": "theorem canopy_deficit_from_antichain_telescoping {b : ℕ} (hb : 2 ≤ b) (h a : Fin b → ℝ) {G τ c_ell η δ : ℝ} (hτ : 0 < τ) (hη_lt : η < 1) (h",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -1222,7 +1134,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1269,
+      "line": 861,
       "kind": "division_operator",
       "declaration": "PosetBalance.contested_upset_packing_theorem",
       "snippet": "(1 : ℚ) / 3 ≤ pairBalance P x y ∧ (1 : ℚ) / 3 ≤ posetBalance P",
@@ -1251,10 +1163,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 561,
+      "line": 382,
       "kind": "division_operator",
       "declaration": "PosetBalance.eps_dagger_three_level_tower",
-      "snippet": "(1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 66)) < etaDagger L_BFT_dagger ∧",
+      "snippet": "theorem eps_dagger_three_level_tower : (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 66)) < etaDagger L_BFT_dagger ∧",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1266,10 +1178,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 422,
+      "line": 301,
       "kind": "division_operator",
       "declaration": "PosetBalance.eps_star_three_level_tower_and_refute_two_level",
-      "snippet": "(1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 80)) < (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 79)) ∧",
+      "snippet": "theorem eps_star_three_level_tower_and_refute_two_level : (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 80)) < (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 79)) ∧ (1 : ℚ) ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1281,7 +1193,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 350,
+      "line": 258,
       "kind": "division_operator",
       "declaration": "PosetBalance.etaACPP",
       "snippet": "1 / (12 * ((D + 1 : ℚ) ^ (3 * (D + 1))))",
@@ -1296,7 +1208,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 465,
+      "line": 331,
       "kind": "division_operator",
       "declaration": "PosetBalance.etaDagger",
       "snippet": "309 / (2500 * (sDagger D : ℚ))",
@@ -1311,10 +1223,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 516,
+      "line": 368,
       "kind": "division_operator",
       "declaration": "PosetBalance.etaDagger_seven_ratios",
-      "snippet": "(totalSlotBound 7 : ℚ) / (sDagger 7 : ℚ) = 4608 / 2401 ∧",
+      "snippet": "theorem etaDagger_seven_ratios : (totalSlotBound 7 : ℚ) / (sDagger 7 : ℚ) = 4608 / 2401 ∧",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1326,40 +1238,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 347,
+      "line": 256,
       "kind": "division_operator",
       "declaration": "PosetBalance.etaStar",
       "snippet": "309 / (2500 * (totalSlotBound D : ℚ))",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 394,
-      "kind": "division_operator",
-      "declaration": "PosetBalance.etaStar_seven",
-      "snippet": "theorem etaStar_seven : etaStar 7 = 103 / 1720320000",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 398,
-      "kind": "division_operator",
-      "declaration": "PosetBalance.etaStar_seven_div_etaACPP_gt",
-      "snippet": "(3392883284985863 : ℚ) < etaStar 7 / etaACPP 7 ∧",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1384,7 +1266,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1379,
+      "line": 938,
       "kind": "division_operator",
       "declaration": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary",
       "snippet": "((Nat.fib (i + 1) * Nat.fib (n - 1 - i) : ℕ) : ℚ) / (Nat.fib (n + 1) : ℚ) ∧",
@@ -1399,7 +1281,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1379,
+      "line": 938,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary",
       "snippet": "((Nat.fib (i + 1) * Nat.fib (n - 1 - i) : ℕ) : ℚ) / (Nat.fib (n + 1) : ℚ) ∧",
@@ -1413,10 +1295,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1037,
+      "line": 693,
       "kind": "division_operator",
       "declaration": "PosetBalance.global_base_bft_tower_conditional_assembly",
-      "snippet": "(hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)",
+      "snippet": "theorem global_base_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -1429,10 +1311,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1027,
+      "line": 689,
       "kind": "division_operator",
       "declaration": "PosetBalance.global_bft_tower_conditional_assembly",
-      "snippet": "(hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)",
+      "snippet": "theorem global_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hnc",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -1445,7 +1327,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 437,
+      "line": 309,
       "kind": "division_operator",
       "declaration": "PosetBalance.karamataBound",
       "snippet": "(D + 1 - m / D) ^ (D - m % D) * (D - m / D) ^ (m % D)",
@@ -1474,7 +1356,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 437,
+      "line": 309,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.karamataBound",
       "snippet": "(D + 1 - m / D) ^ (D - m % D) * (D - m / D) ^ (m % D)",
@@ -1501,10 +1383,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 318,
+      "line": 240,
       "kind": "division_operator",
       "declaration": "PosetBalance.min_incomparability_average",
-      "snippet": "(((minElems P).card - 1 : ℕ) : ℚ) / (D + 1 : ℚ) ≤ avgRank0 P v₁ ∧",
+      "snippet": "theorem min_incomparability_average (P : FinPoset V) (D : ℕ) (hmin_card : 2 ≤ (minElems P).card) (hdeg : ∀ w ∈ minElems P, incompDeg P w ≤ D",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1516,10 +1398,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 318,
+      "line": 240,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.min_incomparability_average",
-      "snippet": "(((minElems P).card - 1 : ℕ) : ℚ) / (D + 1 : ℚ) ≤ avgRank0 P v₁ ∧",
+      "snippet": "theorem min_incomparability_average (P : FinPoset V) (D : ℕ) (hmin_card : 2 ≤ (minElems P).card) (hdeg : ∀ w ∈ minElems P, incompDeg P w ≤ D",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -1530,10 +1412,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 330,
+      "line": 244,
       "kind": "division_operator",
       "declaration": "PosetBalance.one_neighborhood_deletion_bound",
-      "snippet": "(1 : ℚ) / (totalSlotBound D : ℚ) ≤",
+      "snippet": "extCount P ≤ totalSlotBound D * tripleBefore P y w x ∧ (1 : ℚ) / (totalSlotBound D : ℚ) ≤",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1545,7 +1427,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 183,
+      "line": 141,
       "kind": "division_operator",
       "declaration": "PosetBalance.pairProb",
       "snippet": "(pairBefore P x y : ℚ) / (extCount P : ℚ)",
@@ -1560,10 +1442,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1331,
+      "line": 904,
       "kind": "division_operator",
       "declaration": "PosetBalance.posetBalance_fibPoset",
-      "snippet": "posetBalance (fibPoset n) = (Nat.fib (n - 1) : ℚ) / (Nat.fib (n + 1) : ℚ) ∧",
+      "snippet": "posetBalance (fibPoset n) = (Nat.fib (n - 1) : ℚ) / (Nat.fib (n + 1) : ℚ) ∧ (1 : ℚ) / 3 ≤ posetBalance (fibPoset n) ∧ (4 ≤ n → (3 : ℚ) / 8 ≤",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1575,10 +1457,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1331,
+      "line": 904,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.posetBalance_fibPoset",
-      "snippet": "posetBalance (fibPoset n) = (Nat.fib (n - 1) : ℚ) / (Nat.fib (n + 1) : ℚ) ∧",
+      "snippet": "posetBalance (fibPoset n) = (Nat.fib (n - 1) : ℚ) / (Nat.fib (n + 1) : ℚ) ∧ (1 : ℚ) / 3 ≤ posetBalance (fibPoset n) ∧ (4 ≤ n → (3 : ℚ) / 8 ≤",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -1589,7 +1471,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1141,
+      "line": 774,
       "kind": "division_operator",
       "declaration": "PosetBalance.posetBalance_posetSP7",
       "snippet": "theorem posetBalance_posetSP7 : posetBalance posetSP7 = (8 : ℚ) / 21",
@@ -1604,7 +1486,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1143,
+      "line": 776,
       "kind": "division_operator",
       "declaration": "PosetBalance.posetBalance_spWitness7",
       "snippet": "theorem posetBalance_spWitness7 : posetBalance spWitness7.toFinPoset = (8 : ℚ) / 21",
@@ -1619,7 +1501,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 462,
+      "line": 329,
       "kind": "division_operator",
       "declaration": "PosetBalance.rDagger",
       "snippet": "1 / (sDagger D : ℚ)",
@@ -1634,7 +1516,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 344,
+      "line": 254,
       "kind": "division_operator",
       "declaration": "PosetBalance.rOneNbhd",
       "snippet": "1 / (totalSlotBound D : ℚ)",
@@ -1649,7 +1531,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 570,
+      "line": 387,
       "kind": "division_operator",
       "declaration": "PosetBalance.rankProb",
       "snippet": "(((linearExtensions P).filter (fun σ => σ x = k)).card : ℚ) / (extCount P : ℚ)",
@@ -1664,7 +1546,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 574,
+      "line": 389,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.rankVar",
       "snippet": "∑ k : Fin (Fintype.card V), rankProb P x k * ((k.val : ℚ) - avgRank0 P x) ^ 2",
@@ -1675,10 +1557,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 639,
+      "line": 443,
       "kind": "division_operator",
       "declaration": "PosetBalance.rankVar_gt_of_max_rankProb_le",
-      "snippet": "(hε_pos : 0 < ε₂) (hε_hi : ε₂ ≤ (1 : ℚ) / 12)",
+      "snippet": "theorem rankVar_gt_of_max_rankProb_le {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x : V) {ε₂ : ℚ} (hε_pos : 0 < ε₂) (hε_hi : ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1690,7 +1572,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 631,
+      "line": 438,
       "kind": "division_operator",
       "declaration": "PosetBalance.rankVar_le_of_logConcave_mode",
       "snippet": "(r₀ : ℚ) ≤ 2 / rankProb P x m + 1 ∧",
@@ -1705,7 +1587,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 458,
+      "line": 326,
       "kind": "division_operator",
       "declaration": "PosetBalance.sDagger",
       "snippet": "((Finset.range (D * (D - 1) / 2 + 1)).sup (fun m =>",
@@ -1733,7 +1615,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 457,
+      "line": 325,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.sDagger",
       "snippet": "max (D * (D + 2) * (D + 1) ^ (D - 3))",
@@ -1747,10 +1629,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1168,
+      "line": 790,
       "kind": "division_operator",
       "declaration": "PosetBalance.series_parallel_gap_theorem",
-      "snippet": "(1 : ℚ) / 3 ≤ posetBalance P.toFinPoset ∧",
+      "snippet": "theorem series_parallel_gap_theorem (P : SPPoset) (hnc : ¬ P.IsChain) : (1 : ℚ) / 3 ≤ posetBalance P.toFinPoset ∧ (posetBalance P.toFinPoset",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1762,10 +1644,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1184,
+      "line": 799,
       "kind": "division_operator",
       "declaration": "PosetBalance.series_parallel_unique_accumulation_point",
-      "snippet": "(1 : ℚ) / 2 - ε < posetBalance P.toFinPoset ∧ posetBalance P.toFinPoset < 1 / 2) ∧",
+      "snippet": "(1 : ℚ) / 2 - ε < posetBalance P.toFinPoset ∧ posetBalance P.toFinPoset < 1 / 2) ∧ (∀ ε : ℚ, 0 < ε →",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1777,7 +1659,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1179,
+      "line": 796,
       "kind": "division_operator",
       "declaration": "PosetBalance.sp_half_is_accumulation_point",
       "snippet": "(1 : ℚ) / 2 - ε < posetBalance P.toFinPoset ∧ posetBalance P.toFinPoset < 1 / 2",
@@ -1792,10 +1674,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1174,
+      "line": 792,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.tFamilyCompositions_count_eq_narayanaA_sub_one",
-      "snippet": "((tCompositions n).filter (fun bs => bs.any id)).length = narayanaA n - 1",
+      "snippet": "theorem tFamilyCompositions_count_eq_narayanaA_sub_one (n : ℕ) : ((tCompositions n).filter (fun bs => bs.any id)).length = narayanaA n - 1",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -1806,7 +1688,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1241,
+      "line": 842,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin",
       "snippet": "Nonempty (Quotient (tFamilyIsoSetoid n) ≃ Fin (narayanaA n - 1))",
@@ -1820,22 +1702,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 546,
-      "kind": "division_operator",
-      "declaration": "PosetBalance.tightened_canopy_certificates",
-      "snippet": "(canopyConcentration 982000000 (17273 / 500000) (31 / 5) <",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 741,
+      "line": 495,
       "kind": "division_operator",
       "declaration": "PosetBalance.tightened_canopy_uniform",
       "snippet": "(31 / 5 : ℝ) * (Real.log G) ^ 2 / (17273 / 500000 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧",
@@ -1850,7 +1717,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 741,
+      "line": 495,
       "kind": "junk_value_api",
       "declaration": "PosetBalance.tightened_canopy_uniform",
       "api": "Real.log",
@@ -1865,7 +1732,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 741,
+      "line": 495,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.tightened_canopy_uniform",
       "snippet": "(31 / 5 : ℝ) * (Real.log G) ^ 2 / (17273 / 500000 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧",
@@ -1876,7 +1743,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 302,
+      "line": 229,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.totalSlotBound",
       "snippet": "D * (D + 2) * (D + 1) ^ (D - 2)",
@@ -1890,7 +1757,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 449,
+      "line": 318,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.turanChainBound",
       "snippet": "chainGapBound D (turanChainLen D m) * (D + 1) ^ (D - turanChainLen D m)",
@@ -1904,7 +1771,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 434,
+      "line": 307,
       "kind": "division_operator",
       "declaration": "PosetBalance.turanChainLen",
       "snippet": "(D * D + D + 2 * m - 1) / (D + 2 * m)",
@@ -1919,7 +1786,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 434,
+      "line": 307,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.turanChainLen",
       "snippet": "(D * D + D + 2 * m - 1) / (D + 2 * m)",
@@ -1933,7 +1800,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 497,
+      "line": 354,
       "kind": "division_operator",
       "declaration": "PosetBalance.turan_karamata_chain_slot_bound",
       "snippet": "rDagger D ≤ (tripleBefore P y w x : ℚ) / (extCount P : ℚ)",
@@ -1948,7 +1815,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1326,
+      "line": 900,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.vajda_lucas_identity",
       "snippet": "5 * (Nat.fib (i + 1) : ℤ) * (Nat.fib (n - 1 - i) : ℤ) =",
@@ -1962,7 +1829,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1351,
+      "line": 917,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.vajda_lucas_identity_signed",
       "snippet": "5 * (Nat.fib (i + 1) : ℤ) * (Nat.fib (n - 1 - i) : ℤ) =",
@@ -1976,10 +1843,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 647,
+      "line": 446,
       "kind": "division_operator",
       "declaration": "PosetBalance.variance_averaging_exists_heavy_mode",
-      "snippet": "(hE : (1680 : ℚ) / ε₁ ≤ (E : ℚ))",
+      "snippet": "theorem variance_averaging_exists_heavy_mode {V : Type u} [Fintype V] [DecidableEq V] (Q : FinPoset V) (A₀ A' : Finset V) {ε₁ : ℚ} {E : ℕ} (",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1991,10 +1858,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 528,
+      "line": 375,
       "kind": "division_operator",
       "declaration": "PosetBalance.weighted_telescoping_antichain_sum",
-      "snippet": "((b - 1 : ℕ) : ℝ) / (b : ℝ) * (∑ i : Fin b, a i) ≤",
+      "snippet": "theorem weighted_telescoping_antichain_sum {b : ℕ} (hb : 2 ≤ b) (a : Fin b → ℝ) : ((b - 1 : ℕ) : ℝ) / (b : ℝ) * (∑ i : Fin b, a i) ≤",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
@@ -2006,10 +1873,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 528,
+      "line": 375,
       "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.weighted_telescoping_antichain_sum",
-      "snippet": "((b - 1 : ℕ) : ℝ) / (b : ℝ) * (∑ i : Fin b, a i) ≤",
+      "snippet": "theorem weighted_telescoping_antichain_sum {b : ℕ} (hb : 2 ≤ b) (a : Fin b → ℝ) : ((b - 1 : ℕ) : ℝ) / (b : ℝ) * (∑ i : Fin b, a i) ≤",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -2025,16 +1892,16 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 79,
-    "exact_lean_claims": 78,
-    "lean_coverage_pct": 98.7,
+    "total_claims": 74,
+    "exact_lean_claims": 73,
+    "lean_coverage_pct": 98.6,
     "counts_by_fidelity": {
-      "exact": 78,
+      "exact": 73,
       "weaker": 0,
       "different": 0,
       "unformalized": 1
     },
-    "auditors_count": 1,
+    "auditors_count": 2,
     "errors": [],
     "unformalized_claims": [
       {
@@ -2674,7 +2541,7 @@
       "PosetBalance.pairBefore_fibPoset_succ_self._proof_2 (PosetBalance.PackingFibonacci)"
     ],
     "custom_definition_count": 15,
-    "spec_comparator_checked": 280,
+    "spec_comparator_checked": 274,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -2692,9 +2559,6 @@
       "PosetBalance.one_neighborhood_deletion_bound": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 2 ≤ D → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → ∀ {x y w : V}, P.incomp x y → 0 < PosetBalance.tripleBefore P y w x → (PosetBalance.oneNbhdDeletionSet P x y w).card ≤ D ∧ PosetBalance.extCount P ≤ PosetBalance.totalSlotBound D * PosetBalance.tripleBefore P y w x ∧ 1 / ↑(PosetBalance.totalSlotBound D) ≤ ↑(PosetBalance.tripleBefore P y w x) / ↑(PosetBalance.extCount P)",
       "PosetBalance.extCount_posetF5_eq_slot_formula": "PosetBalance.extCount PosetBalance.posetF5 = 2 * (2 + 2) * (2 + 1) ^ (2 - 2)",
       "PosetBalance.acpp_sharpened_eta_bound": "∀ (D : ℕ), 7 ≤ D → ∀ (δ : ℝ), PosetBalance.Theorem11Case D δ → PosetBalance.cBFT + ↑(PosetBalance.etaStar D) < δ",
-      "PosetBalance.etaStar_seven": "PosetBalance.etaStar 7 = 103 / 1720320000",
-      "PosetBalance.etaStar_seven_div_etaACPP_gt": "3392883284985863 < PosetBalance.etaStar 7 / PosetBalance.etaACPP 7 ∧ PosetBalance.etaStar 7 / PosetBalance.etaACPP 7 < 3392883284985864",
-      "PosetBalance.K_thresholds_exact_ceil": "↑(PosetBalance.K_one_third - 1) < 2 * √3 * (19 / 7) ^ 25 / (17 / 500) ∧ 2 * √3 * (19 / 7) ^ 25 / (17 / 500) ≤ ↑PosetBalance.K_one_third ∧ ↑(PosetBalance.K_BFT - 1) < 2 * √3 * (19 / 7) ^ 22 / (9 / 100) ∧ 2 * √3 * (19 / 7) ^ 22 / (9 / 100) ≤ ↑PosetBalance.K_BFT",
       "PosetBalance.L_one_third_lt_pow": "PosetBalance.L_one_third < 3 ^ (13 * PosetBalance.K_one_third ^ 2) ∧ 13 * PosetBalance.K_one_third ^ 2 < 651 * 10 ^ 24",
       "PosetBalance.L_BFT_tower_bounds": "2 ^ 2 ^ 77 < 2 ^ (14 * PosetBalance.K_BFT ^ 2) ∧ 2 ^ (14 * PosetBalance.K_BFT ^ 2) < PosetBalance.L_BFT ∧ PosetBalance.L_BFT < 2 ^ (16 * PosetBalance.K_BFT ^ 2) ∧ 2 ^ (16 * PosetBalance.K_BFT ^ 2) < 2 ^ 2 ^ 78",
       "PosetBalance.eps_star_three_level_tower_and_refute_two_level": "1 / 2 ^ 2 ^ 2 ^ 80 < 1 / 2 ^ 2 ^ 2 ^ 79 ∧ 1 / 2 ^ 2 ^ 2 ^ 79 < PosetBalance.etaStar PosetBalance.L_BFT ∧ PosetBalance.etaStar PosetBalance.L_BFT < 1 / 2 ^ 2 ^ 80 ∧ 1 / 2 ^ 2 ^ 80 < 1 / 2 ^ 80",
@@ -2709,8 +2573,6 @@
       "PosetBalance.etaDagger_seven_ratios": "↑(PosetBalance.totalSlotBound 7) / ↑(PosetBalance.sDagger 7) = 4608 / 2401 ∧ PosetBalance.etaDagger 7 = 309 / 2689120000 ∧ 6511622731034927 < PosetBalance.etaDagger 7 / PosetBalance.etaACPP 7 ∧ PosetBalance.etaDagger 7 / PosetBalance.etaACPP 7 < 6511622731034928",
       "PosetBalance.acpp_sharpened_eta_dagger_bound": "∀ (D : ℕ), 7 ≤ D → ∀ (δ : ℝ), PosetBalance.Theorem11CaseDagger D δ → PosetBalance.cBFT + ↑(PosetBalance.etaDagger D) < δ",
       "PosetBalance.weighted_telescoping_antichain_sum": "∀ {b : ℕ} (hb : 2 ≤ b) (a : Fin b → ℝ), ↑(b - 1) / ↑b * ∑ i : Fin b, a i ≤ ∑ i : Fin (b - 1), max (a ⟨↑i, ⋯⟩) (a ⟨↑i + 1, ⋯⟩)",
-      "PosetBalance.K_dagger_thresholds_exact_ceil": "↑(PosetBalance.K_one_third_dagger - 1) < 2 * √3 * 982000000 / (17273 / 500000) ∧ 2 * √3 * 982000000 / (17273 / 500000) ≤ ↑PosetBalance.K_one_third_dagger ∧ ↑(PosetBalance.K_BFT_dagger - 1) < 2 * √3 * 40800000 / (90057 / 1000000) ∧ 2 * √3 * 40800000 / (90057 / 1000000) ≤ ↑PosetBalance.K_BFT_dagger ∧ ↑(PosetBalance.K_BFT_dagger_1e5 - 1) < 2 * √3 * 38900000 / (22869 / 250000) ∧ 2 * √3 * 38900000 / (22869 / 250000) ≤ ↑PosetBalance.K_BFT_dagger_1e5",
-      "PosetBalance.tightened_canopy_certificates": "(PosetBalance.canopyConcentration 982000000 (17273 / 500000) (31 / 5) < (1 / 25) ^ 2 * (17273 / 500000) ^ 2 / (1 + (1 / 25) ^ 2 * (17273 / 500000) ^ 2) ∧ PosetBalance.canopyDeficit 982000000 (17273 / 500000) (31 / 5) (1 / 25) < 17273 / 500000 ∧ 1 / 3 < Real.exp (-1) - 17273 / 500000) ∧ (PosetBalance.canopyConcentration 40800000 (90057 / 1000000) (59 / 10) < (1 / 22) ^ 2 * (90057 / 1000000) ^ 2 / (1 + (1 / 22) ^ 2 * (90057 / 1000000) ^ 2) ∧ PosetBalance.canopyDeficit 40800000 (90057 / 1000000) (59 / 10) (1 / 22) < 90057 / 1000000 ∧ PosetBalance.cBFT + 1 / 700 < Real.exp (-1) - 90057 / 1000000) ∧ PosetBalance.canopyConcentration 38900000 (22869 / 250000) (59 / 10) < (1 / 22) ^ 2 * (22869 / 250000) ^ 2 / (1 + (1 / 22) ^ 2 * (22869 / 250000) ^ 2) ∧ PosetBalance.canopyDeficit 38900000 (22869 / 250000) (59 / 10) (1 / 22) < 22869 / 250000 ∧ PosetBalance.cBFT + 1 / 100000 < Real.exp (-1) - 22869 / 250000",
       "PosetBalance.eps_dagger_three_level_tower": "1 / 2 ^ 2 ^ 2 ^ 66 < PosetBalance.etaDagger PosetBalance.L_BFT_dagger ∧ PosetBalance.etaDagger PosetBalance.L_BFT_dagger < 1 / 2 ^ 2 ^ 66 ∧ 1 / 2 ^ 2 ^ 2 ^ 65 < PosetBalance.etaDagger PosetBalance.L_BFT_dagger_1e5 ∧ PosetBalance.etaDagger PosetBalance.L_BFT_dagger_1e5 < 1 / 2 ^ 2 ^ 65",
       "PosetBalance.rankVar_le_of_logConcave_mode": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (x : V) (m : Fin (Fintype.card V)) {ε₁ : ℚ}, 0 < ε₁ → ε₁ ≤ PosetBalance.rankProb P x m → (∀ (k : Fin (Fintype.card V)), PosetBalance.rankProb P x k ≤ PosetBalance.rankProb P x m) → PosetBalance.IsLogConcaveSeq (PosetBalance.rankProb P x) → ∃ (r₀ : ℕ), 1 ≤ r₀ ∧ 2 ≤ PosetBalance.rankProb P x m * ↑r₀ ∧ ↑r₀ ≤ 2 / PosetBalance.rankProb P x m + 1 ∧ PosetBalance.rankVar P x ≤ ↑r₀ ^ 2 + 22 * PosetBalance.rankProb P x m * ↑r₀ ^ 3 ∧ PosetBalance.rankVar P x ≤ 67 * ↑r₀ ^ 2 ∧ PosetBalance.rankVar P x ≤ 603 / ε₁ ^ 2",
       "PosetBalance.rankVar_gt_of_max_rankProb_le": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (x : V) {ε₂ : ℚ}, 0 < ε₂ → ε₂ ≤ 1 / 12 → (∀ (k : Fin (Fintype.card V)), PosetBalance.rankProb P x k ≤ ε₂) → 1 / (288 * ε₂ ^ 2) < PosetBalance.rankVar P x",
@@ -2772,9 +2634,6 @@
       "PosetBalance.one_neighborhood_deletion_bound": "b818ce5290a5862e8a5f96617289790f47782f0f7b4d515305794887527cc221",
       "PosetBalance.extCount_posetF5_eq_slot_formula": "19bcc023efc75805b6c36daa067d8a0689f46ade80db4aa2658b7091836b9bd7",
       "PosetBalance.acpp_sharpened_eta_bound": "be5e55d458d66ab8a57b03c85966f47461d80e5a9d74bf30037e0b9f0eb8a4f6",
-      "PosetBalance.etaStar_seven": "9db7bfe864ff737d5195062cf31957e0b5c74bbe56552142d4a650d1e098c332",
-      "PosetBalance.etaStar_seven_div_etaACPP_gt": "76f8fc50721d99dee2dd419a5a998ca89e56f1a1622ddf6e27786c9f76ef5a2d",
-      "PosetBalance.K_thresholds_exact_ceil": "132f3c8afb24e6b55af65f225a88e2ece3d08c7f926e88863346b066b4eaae4b",
       "PosetBalance.L_one_third_lt_pow": "0b339c2e051ac777df301907c8077e16447bfa9a038f2edc9a079c5ae18e9ce6",
       "PosetBalance.L_BFT_tower_bounds": "3d8b01c464886f48801d63220b48d95c8e3e4da432ab81ac7740ff23d3d2c223",
       "PosetBalance.eps_star_three_level_tower_and_refute_two_level": "2459f11472945c93176a0d38ce06e26a46af602870f934e0fb88695a4d01c42d",
@@ -2789,8 +2648,6 @@
       "PosetBalance.etaDagger_seven_ratios": "aae1ea40ed27873176577e3294869dd9f3aba4172fe335d71f4de4cfd01a7673",
       "PosetBalance.acpp_sharpened_eta_dagger_bound": "1851ca16fd8f3862e9670343a42775dce88a46b98fde5bef64aa81210daf0e21",
       "PosetBalance.weighted_telescoping_antichain_sum": "ce8235a6efced5e7c018479a563976f5423d712e5cc8c9a1b9dc0ca968a6cdf0",
-      "PosetBalance.K_dagger_thresholds_exact_ceil": "ed1c7b51d8fb2fd26f88ad70e88f04496c3a1d6312a70a64777a8bf3e5cc23ea",
-      "PosetBalance.tightened_canopy_certificates": "8f142bff18a64ac8058e4fe90abcbc1131c9ab828c00473e99bf3dbd345d4426",
       "PosetBalance.eps_dagger_three_level_tower": "9f6b13af701c1b0f2b499f82eda112b4edc78a565bfde8156ef6a15b36a4f71f",
       "PosetBalance.rankVar_le_of_logConcave_mode": "b4987686ad0b80f9d7d603a11dad8c105c41cc223c46a64c7b9f3679a9ec2f2c",
       "PosetBalance.rankVar_gt_of_max_rankProb_le": "d3328d0d15b74dc93aed8e17d9df6e72aa3afae4ba5f466f7db081083101dce9",
@@ -2852,9 +2709,6 @@
       "PosetBalance.one_neighborhood_deletion_bound": 12,
       "PosetBalance.extCount_posetF5_eq_slot_formula": 0,
       "PosetBalance.acpp_sharpened_eta_bound": 4,
-      "PosetBalance.etaStar_seven": 0,
-      "PosetBalance.etaStar_seven_div_etaACPP_gt": 0,
-      "PosetBalance.K_thresholds_exact_ceil": 0,
       "PosetBalance.L_one_third_lt_pow": 0,
       "PosetBalance.L_BFT_tower_bounds": 0,
       "PosetBalance.eps_star_three_level_tower_and_refute_two_level": 0,
@@ -2869,8 +2723,6 @@
       "PosetBalance.etaDagger_seven_ratios": 0,
       "PosetBalance.acpp_sharpened_eta_dagger_bound": 4,
       "PosetBalance.weighted_telescoping_antichain_sum": 3,
-      "PosetBalance.K_dagger_thresholds_exact_ceil": 0,
-      "PosetBalance.tightened_canopy_certificates": 0,
       "PosetBalance.eps_dagger_three_level_tower": 0,
       "PosetBalance.rankVar_le_of_logConcave_mode": 11,
       "PosetBalance.rankVar_gt_of_max_rankProb_le": 9,
@@ -2932,9 +2784,6 @@
       "PosetBalance.one_neighborhood_deletion_bound": "∃ (V : Type u) (inst : Fintype V) (inst_1 : DecidableEq V) (P : PosetBalance.FinPoset V) (D : ℕ) (_ : 2 ≤ D) (_ : ∀ (v : V), PosetBalance.incompDeg P v ≤ D) (x : V) (y : V) (w : V) (_ : P.incomp x y) (_ : 0 < PosetBalance.tripleBefore P y w x), True",
       "PosetBalance.extCount_posetF5_eq_slot_formula": "True",
       "PosetBalance.acpp_sharpened_eta_bound": "∃ (D : ℕ) (_ : 7 ≤ D) (δ : ℝ) (_ : PosetBalance.Theorem11Case D δ), True",
-      "PosetBalance.etaStar_seven": "True",
-      "PosetBalance.etaStar_seven_div_etaACPP_gt": "True",
-      "PosetBalance.K_thresholds_exact_ceil": "True",
       "PosetBalance.L_one_third_lt_pow": "True",
       "PosetBalance.L_BFT_tower_bounds": "True",
       "PosetBalance.eps_star_three_level_tower_and_refute_two_level": "True",
@@ -2949,8 +2798,6 @@
       "PosetBalance.etaDagger_seven_ratios": "True",
       "PosetBalance.acpp_sharpened_eta_dagger_bound": "∃ (D : ℕ) (_ : 7 ≤ D) (δ : ℝ) (_ : PosetBalance.Theorem11CaseDagger D δ), True",
       "PosetBalance.weighted_telescoping_antichain_sum": "∃ (b : ℕ) (_ : 2 ≤ b) (a : Fin b → ℝ), True",
-      "PosetBalance.K_dagger_thresholds_exact_ceil": "True",
-      "PosetBalance.tightened_canopy_certificates": "True",
       "PosetBalance.eps_dagger_three_level_tower": "True",
       "PosetBalance.rankVar_le_of_logConcave_mode": "∃ (V : Type u) (inst : Fintype V) (inst_1 : DecidableEq V) (P : PosetBalance.FinPoset V) (x : V) (m : Fin (Fintype.card V)) (ε₁ : ℚ) (_ : 0 < ε₁) (_ : ε₁ ≤ PosetBalance.rankProb P x m) (_ : ∀ (k : Fin (Fintype.card V)), PosetBalance.rankProb P x k ≤ PosetBalance.rankProb P x m) (_ : PosetBalance.IsLogConcaveSeq (PosetBalance.rankProb P x)), True",
       "PosetBalance.rankVar_gt_of_max_rankProb_le": "∃ (V : Type u) (inst : Fintype V) (inst_1 : DecidableEq V) (P : PosetBalance.FinPoset V) (x : V) (ε₂ : ℚ) (_ : 0 < ε₂) (_ : ε₂ ≤ 1 / 12) (_ : ∀ (k : Fin (Fintype.card V)), PosetBalance.rankProb P x k ≤ ε₂), True",
@@ -3013,8 +2860,6 @@
       "PosetBalance.FinPoset.lt_trans": [
         "PosetBalance.Sanity.lt_trans_nonvacuous"
       ],
-      "PosetBalance.K_dagger_thresholds_exact_ceil": [],
-      "PosetBalance.K_thresholds_exact_ceil": [],
       "PosetBalance.L_BFT_tower_bounds": [],
       "PosetBalance.L_one_third_lt_pow": [],
       "PosetBalance.acppClaim25F_strictMono_and_antitone_R": [],
@@ -3088,8 +2933,6 @@
       "PosetBalance.etaDagger_strictAnti": [
         "PosetBalance.Sanity.etaDagger_strictAnti_nonvacuous"
       ],
-      "PosetBalance.etaStar_seven": [],
-      "PosetBalance.etaStar_seven_div_etaACPP_gt": [],
       "PosetBalance.exists_directedCycle_majInc_iff_majFull": [
         "PosetBalance.Sanity.ak25b_range_bridge_specializations_nonvacuous",
         "PosetBalance.Sanity.exists_directedCycle_majInc_iff_majFull_nonvacuous"
@@ -3187,7 +3030,6 @@
         "PosetBalance.Sanity.tFamilyCompositions_count_nonvacuous",
         "PosetBalance.Sanity.tFamily_unlabeled_iso_classes_equiv_fin_nonvacuous"
       ],
-      "PosetBalance.tightened_canopy_certificates": [],
       "PosetBalance.tightened_canopy_uniform": [],
       "PosetBalance.turan_karamata_chain_slot_bound": [
         "PosetBalance.Sanity.turan_karamata_chain_slot_bound_nonvacuous"
@@ -3238,8 +3080,6 @@
       "PosetBalance.Theorem11Case.caseC",
       "PosetBalance.Theorem11Case.caseB",
       "PosetBalance.Theorem11Case.caseA",
-      "PosetBalance.etaACPP",
-      "PosetBalance.K_BFT",
       "PosetBalance.K_one_third",
       "PosetBalance.L_one_third",
       "PosetBalance.E_one_third",
@@ -3254,6 +3094,7 @@
       "PosetBalance.akS0",
       "PosetBalance.L_BFT",
       "PosetBalance.E_BFT",
+      "PosetBalance.K_BFT",
       "PosetBalance.E_BFT_at",
       "PosetBalance.rDagger",
       "PosetBalance.sDagger",
@@ -3263,19 +3104,17 @@
       "PosetBalance.chainTupleCount",
       "PosetBalance.karamataBound",
       "PosetBalance.etaDagger",
+      "PosetBalance.etaACPP",
       "PosetBalance.Theorem11CaseDagger",
       "PosetBalance.Theorem11CaseDagger.caseD_rigid",
       "PosetBalance.Theorem11CaseDagger.caseD_nonrigid",
       "PosetBalance.Theorem11CaseDagger.caseC",
       "PosetBalance.Theorem11CaseDagger.caseB",
       "PosetBalance.Theorem11CaseDagger.caseA",
-      "PosetBalance.K_BFT_dagger_1e5",
-      "PosetBalance.K_BFT_dagger",
-      "PosetBalance.K_one_third_dagger",
-      "PosetBalance.canopyDeficit",
-      "PosetBalance.canopyConcentration",
       "PosetBalance.L_BFT_dagger_1e5",
+      "PosetBalance.K_BFT_dagger_1e5",
       "PosetBalance.L_BFT_dagger",
+      "PosetBalance.K_BFT_dagger",
       "PosetBalance.rankVar",
       "PosetBalance.rankProb",
       "PosetBalance.IsLogConcaveSeq",
@@ -3288,6 +3127,8 @@
       "PosetBalance.incompPairs",
       "PosetBalance.incompBool",
       "PosetBalance.posetWidthLe",
+      "PosetBalance.canopyDeficit",
+      "PosetBalance.canopyConcentration",
       "PosetBalance.canopyConcentrationAt",
       "PosetBalance.acppClaim25F",
       "PosetBalance.lowerSet",
@@ -3487,68 +3328,6 @@
         "line": null,
         "kind": "nat_truncating_sub",
         "declaration": "PosetBalance.E_BFT_at_exact_ceil",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-        "details": [
-          "Real.sqrt"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "PosetBalance.K_thresholds_exact_ceil",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "PosetBalance.K_thresholds_exact_ceil",
-        "details": [
-          "Real.sqrt"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "PosetBalance.K_thresholds_exact_ceil",
         "details": [
           "HSub.hSub at Nat"
         ],
@@ -4223,28 +4002,6 @@
       {
         "file": "Challenge",
         "line": null,
-        "kind": "division_operator",
-        "declaration": "PosetBalance.etaStar_seven",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "PosetBalance.etaStar_seven_div_etaACPP_gt",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
         "kind": "nat_truncating_sub",
         "declaration": "PosetBalance.extCount_posetF5_eq_slot_formula",
         "details": [
@@ -4561,17 +4318,6 @@
         "declaration": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin",
         "details": [
           "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "PosetBalance.tightened_canopy_certificates",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
         ],
         "source": "kernel"
       },

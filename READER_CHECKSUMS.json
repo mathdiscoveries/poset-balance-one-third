@@ -3,27 +3,19 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": "PosetBalance/fidelity-packet.json",
-      "source_sha256": "edeb26d8f929f399cef785c2081c6266cc994f44110377baacd53c8b3ade9558",
-      "source_lines": 3274,
-      "reader_sha256": "64f0517b2167d0762a2ee149bdb4539b23f50dbe3da731f66684ceeb3e9f4b69",
-      "reader_lines": 3274,
-      "summary": "1 internal workflow field removed"
-    },
-    {
       "path": "PosetBalance/fidelity.json",
-      "source_sha256": "558ec0bdf936cd4c1502b7e06ce6f35fdcbb06cb43c3b51e2b51c00e40a55c81",
-      "source_lines": 1553,
-      "reader_sha256": "90c9acd1959207b46a7f8f7417ddcd23c1dc3655f5375954bbb2195d1a1a1ee7",
-      "reader_lines": 1538,
-      "summary": "12 internal workflow fields removed; 1 text field normalized"
+      "source_sha256": "15e644471d2d951fcc832f77a538f5b0d9288ab3fa744f091078082e1d624eab",
+      "source_lines": 1472,
+      "reader_sha256": "b884cc34e9ac91a2ea0bdb2844b1126488640e1ab0162cfe2e4b76cb1b1cd5a0",
+      "reader_lines": 1450,
+      "summary": "13 internal workflow fields removed; 1 text field normalized"
     },
     {
       "path": "PosetBalance/receipt.json",
-      "source_sha256": "93fdbb093fc9408d322788d9a91becbe647a9c6310f91a5e02ab1fe9b9f3b29a",
-      "source_lines": 11129,
-      "reader_sha256": "2395e5d970f1a0753d82eceaba7293d8dfbe6c6b854829a37776d256ce0659d8",
-      "reader_lines": 11112,
+      "source_sha256": "7bf10b31e13a1557d50544ff453883431f8644858674a5b806f8318b72bce20c",
+      "source_lines": 10875,
+      "reader_sha256": "3abadd52d3045094dc916f66099b977566209603e52c5983d0f21dbb20906989",
+      "reader_lines": 10858,
       "summary": "14 internal workflow fields removed"
     },
     {

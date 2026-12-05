@@ -3,7 +3,7 @@
   "target": "PosetBalance",
   "spec_module": "Challenge",
   "sources_sha256": "0602376e6b51cb6d7cc69654df809d6821f03b394dbefc84c26c86eca0ae237f",
-  "scope": "Statement-fidelity audit of the PosetBalance Lean 4 Spec (module Challenge) against the claim ledger: 78 of 79 claims are exact in Lean (98.7%), comprising 67 compared theorems in Challenge.lean/comparator.json (15 headline and 52 supporting), 5 internal constant-arithmetic helper lemmas retained in the library outside comparator.json, and 6 helper lemmas H01-H06; 1 claim is unformalized (B03, Proposition 16, external_compute_scale). Four external hypotheses are explicit theorem parameters: 3 external_literature_not_in_mathlib (KahnSaksRangeBound, ACPPExtremalTripleHyp, ACPPOrderPolytopeHyp) and 1 explicit_conditional_hypothesis (AK25bQuantitativeHyp). Cited-hypothesis stripping removes the KahnSaksRangeBound binder of C35 (0 residual binders) and the ACPPOrderPolytopeHyp binder of C66, C68, C69, C70 and C72, whose stripped non-vacuity propositions (9, 25, 19, 20 and 9 residual binders) are matched by kernel-checked witnesses with standard axioms; ACPPExtremalTripleHyp occurs only inside a disjunction and AK25bQuantitativeHyp binders are kept. 25 theorems have no binders and 52 have kernel-checked non-vacuity witnesses. 141 of 141 footgun (declaration, kind) pairs are signed off. String values other than source_doc carry zero excluded file-name mentions. The Lean package and this audit were generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "scope": "Statement-fidelity audit of the PosetBalance Lean 4 Spec (module Challenge) against the claim ledger: 73 of 74 claims are exact in Lean (98.6%). The exact claims are the 67 compared theorems in Challenge.lean/comparator.json (15 headline and 52 supporting) and 6 foundational Spec helper lemmas H01-H06 (= 73 Spec theorems in Challenge.lean). 5 internal constant-arithmetic helper lemmas (C05, C06, C07, C22, C23) are retained in the library outside comparator.json and are not counted as claims here. 1 claim is unformalized (B03, Proposition 16, external_compute_scale). Four external hypotheses are explicit theorem parameters: 3 external_literature_not_in_mathlib (KahnSaksRangeBound, ACPPExtremalTripleHyp, ACPPOrderPolytopeHyp) and 1 explicit_conditional_hypothesis (AK25bQuantitativeHyp). Cited-hypothesis stripping removes the KahnSaksRangeBound binder of C35 and the ACPPOrderPolytopeHyp binder of C66, C68, C69, C70 and C72 (9, 25, 19, 20 and 9 residual binders). 20 theorems have no binders, 52 have kernel-checked non-vacuity witnesses, and C35 has its single cited hypothesis stripped (0 residual binders). This audit compared statements and did not run Lean; the kernel-check status of the witnesses is taken from the prior audit record. 132 of 132 footgun (declaration, kind) pairs are signed off. The Lean package and this audit were generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "claims": [
     {
       "id": "C01",
@@ -33,7 +33,7 @@
       "lean_statement_sha256": "19bcc023efc75805b6c36daa067d8a0689f46ade80db4aa2658b7091836b9bd7",
       "nonvacuous_witness": "",
       "residual_binders": 0,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: closed equality extCount posetF5 = 2*(2+2)*(2+1)^(2-2) = 8; the the claim ledger note correctly scopes this as the exact value, not sharpness of the universal slot factor."
+      "comparison": "Back-translation, the claim ledger and kernel statement agree: closed equality extCount posetF5 = 2*(2+2)*(2+1)^(2-2) = 8; the claim ledger note correctly scopes this as the exact value, not sharpness of the universal slot factor."
     },
     {
       "id": "C04",
@@ -44,36 +44,6 @@
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_sharpened_eta_bound_nonvacuous",
       "residual_binders": 4,
       "comparison": "Back-translation, the claim ledger and kernel statement agree: D >= 7 (Nat), delta real, Theorem11Case D delta as a hypothesis over all five constructors; strict consequent cBFT + (etaStar D : R) < delta."
-    },
-    {
-      "id": "C05",
-      "informal_statement": "At D = 7, etaStar 7 = 103 / 1720320000 in ℚ.",
-      "fidelity": "exact",
-      "lean_theorem": "PosetBalance.etaStar_seven",
-      "lean_statement_sha256": "9db7bfe864ff737d5195062cf31957e0b5c74bbe56552142d4a650d1e098c332",
-      "nonvacuous_witness": "",
-      "residual_binders": 0,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: closed rational identity etaStar 7 = 103/1720320000."
-    },
-    {
-      "id": "C06",
-      "informal_statement": "In ℚ, 3392883284985863 < etaStar 7 / etaACPP 7 and etaStar 7 / etaACPP 7 < 3392883284985864.",
-      "fidelity": "exact",
-      "lean_theorem": "PosetBalance.etaStar_seven_div_etaACPP_gt",
-      "lean_statement_sha256": "76f8fc50721d99dee2dd419a5a998ca89e56f1a1622ddf6e27786c9f76ef5a2d",
-      "nonvacuous_witness": "",
-      "residual_binders": 0,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: two strict rational bounds bracketing etaStar 7 / etaACPP 7 between consecutive integers 3392883284985863 and 3392883284985864."
-    },
-    {
-      "id": "C07",
-      "informal_statement": "In ℝ, ((K_one_third - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 25 / (17 / 500 : ℝ) ≤ (K_one_third : ℝ) and ((K_BFT - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * (19 / 7 : ℝ) ^ 22 / (9 / 100 : ℝ) ≤ (K_BFT : ℝ).",
-      "fidelity": "exact",
-      "lean_theorem": "PosetBalance.K_thresholds_exact_ceil",
-      "lean_statement_sha256": "132f3c8afb24e6b55af65f225a88e2ece3d08c7f926e88863346b066b4eaae4b",
-      "nonvacuous_witness": "",
-      "residual_binders": 0,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: exact ceiling characterisation for K_one_third (G0 = (19/7)^25, tau = 17/500) and K_BFT (G0 = (19/7)^22, tau = 9/100): strict lower bound on (K-1 : Nat) cast, non-strict upper bound, in R with Real.sqrt 3."
     },
     {
       "id": "C08",
@@ -213,27 +183,7 @@
       "lean_statement_sha256": "ce8235a6efced5e7c018479a563976f5423d712e5cc8c9a1b9dc0ca968a6cdf0",
       "nonvacuous_witness": "PosetBalance.Sanity.weighted_telescoping_antichain_sum_nonvacuous",
       "residual_binders": 3,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: b >= 2, arbitrary a : Fin b -> R (no positivity needed); ((b-1 : Nat) : R)/b * sum a <= sum over Fin (b-1) of max of adjacent terms; the the claim ledger ellipses abbreviate only the Fin bound proof terms."
-    },
-    {
-      "id": "C22",
-      "informal_statement": "In ℝ, ((K_one_third_dagger - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * 982000000 / (17273 / 500000) ≤ (K_one_third_dagger : ℝ), ((K_BFT_dagger - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * 40800000 / (90057 / 1000000) ≤ (K_BFT_dagger : ℝ), and ((K_BFT_dagger_1e5 - 1 : ℕ) : ℝ) < 2 * Real.sqrt 3 * 38900000 / (22869 / 250000) ≤ (K_BFT_dagger_1e5 : ℝ).",
-      "fidelity": "exact",
-      "lean_theorem": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "lean_statement_sha256": "ed1c7b51d8fb2fd26f88ad70e88f04496c3a1d6312a70a64777a8bf3e5cc23ea",
-      "nonvacuous_witness": "",
-      "residual_binders": 0,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: exact ceiling characterisation for the three tightened widths K_one_third_dagger, K_BFT_dagger, K_BFT_dagger_1e5 with the stated G0, tau constants; strict lower, non-strict upper, in R."
-    },
-    {
-      "id": "C23",
-      "informal_statement": "All three canopy regimes satisfy their concentration, deficit, and e⁻¹ - τ margin inequalities in ℝ: (1) for (G₀, τ, c_ell, η) = (982000000, 17273/500000, 31/5, 1/25), canopyConcentration < (η τ)² / (1 + (η τ)²), canopyDeficit < τ, and 1/3 < Real.exp (-1) - τ; (2) for (40800000, 90057/1000000, 59/10, 1/22), canopyConcentration < (η τ)² / (1 + (η τ)²), canopyDeficit < τ, and cBFT + 1/700 < Real.exp (-1) - τ; and (3) for (38900000, 22869/250000, 59/10, 1/22), canopyConcentration < (η τ)² / (1 + (η τ)²), canopyDeficit < τ, and cBFT + 1/100000 < Real.exp (-1) - τ.",
-      "fidelity": "exact",
-      "lean_theorem": "PosetBalance.tightened_canopy_certificates",
-      "lean_statement_sha256": "8f142bff18a64ac8058e4fe90abcbc1131c9ab828c00473e99bf3dbd345d4426",
-      "nonvacuous_witness": "",
-      "residual_binders": 0,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: all nine real certificates for the three tightened regimes (G0, tau, c_ell, eta) = (982000000, 17273/500000, 31/5, 1/25), (40800000, 90057/1000000, 59/10, 1/22), (38900000, 22869/250000, 59/10, 1/22): concentration < eta^2 tau^2/(1+eta^2 tau^2) (written (eta tau)^2 in the claim ledger, same value), deficit < tau, and the margins 1/3, cBFT + 1/700, cBFT + 1/100000 below exp(-1) - tau; all strict."
+      "comparison": "Back-translation, the claim ledger and kernel statement agree: b >= 2, arbitrary a : Fin b -> R (no positivity needed); ((b-1 : Nat) : R)/b * sum a <= sum over Fin (b-1) of max of adjacent terms; the claim ledger ellipses abbreviate only the Fin bound proof terms."
     },
     {
       "id": "C24",
@@ -273,7 +223,7 @@
       "lean_statement_sha256": "b4e0957dc74cb51551becb4d761cf4d959a58d37a1cf465a1d88c74f84a74d41",
       "nonvacuous_witness": "",
       "residual_binders": 0,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: closed value extCount spWitness7.toFinPoset = 63 for the inductive SP witness (spT parallel spT) then ordinal-sum with 1."
+      "comparison": "Back-translation, the claim ledger and kernel statement agree: closed value extCount spWitness7.toFinPoset = 63 for the inductive SP witness given by the parallel sum of (spT ordinal-sum spT) with a single atom."
     },
     {
       "id": "C28",
@@ -673,7 +623,7 @@
       "lean_statement_sha256": "2c74b6e3b26975c1e45f9a6c84ba5666f0fb3fbd23aec1cdfa1285627a14e1c5",
       "nonvacuous_witness": "PosetBalance.Sanity.ak25b_quarter_pair_range_bound_nonvacuous",
       "residual_binders": 26,
-      "comparison": "Back-translation, the claim ledger and kernel statement agree: P, Q, six finsets, 0 < eps1 <= 1, 1680/eps1 <= E, A0 nonempty, |A0| <= |B0|, A' subset A0, integer guards, B' subset I_B, quarter-pair product bound, variance premises and the heavy-mode dichotomy premise under 2 akKML E < |B'|; five consequents. The the claim ledger phrase about the section 4 dichotomy names the premise that the Lean binder carries."
+      "comparison": "Back-translation, the claim ledger and kernel statement agree: P, Q, six finsets, 0 < eps1 <= 1, 1680/eps1 <= E, A0 nonempty, |A0| <= |B0|, A' subset A0, integer guards, B' subset I_B, quarter-pair product bound, variance premises and the heavy-mode dichotomy premise under 2 akKML E < |B'|; five consequents. The claim ledger phrase about the section 4 dichotomy names the premise that the Lean binder carries."
     },
     {
       "id": "C68",
@@ -822,7 +772,7 @@
     {
       "declaration": "PosetBalance.ACPPExtremalTripleHyp",
       "kind": "division_operator",
-      "justification": "Divisions are the literal 67/242 (casesABC), S/2, and R/S inside acppClaim25F (1 - R/S) in caseD_nonrigid, where the same constructor carries 0 < S, plus the triple count over extCount P (>= 1). No division by a possibly-zero quantity."
+      "justification": "Divisions are the literals 67/242 (casesABC) and 4/5, S/2, and R/S inside acppClaim25F (1 - R/S) in caseD_nonrigid, where the same constructor carries 0 < S, plus the triple count over extCount P (>= 1). No division by a possibly-zero quantity."
     },
     {
       "declaration": "PosetBalance.ACPPExtremalTripleHyp",
@@ -842,17 +792,17 @@
     {
       "declaration": "PosetBalance.ACPPExtremalTripleHyp.rec",
       "kind": "division_operator",
-      "justification": "Recursor inherits the constructor field types: literal 67/242, R/S under 0 < S, S/2, triple/extCount with extCount >= 1."
+      "justification": "Recursor inherits the constructor field types: literals 67/242 and 4/5, R/S under 0 < S, S/2, triple/extCount with extCount >= 1."
     },
     {
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp",
       "kind": "division_operator",
-      "justification": "The quotient (h_P(y) - h_P(x))/dev x y in log_concave_tail is used under x != y, where dev_pos gives dev x y > 0; for x = y the field premise is a strict inequality between equal heights and the field is vacuous. Other divisions are win x / sqrt 3 (sqrt 3 > 0), |B|^2/2, and extCount Q/extCount P with extCount P >= 1 and 0 < extCount Q a field premise."
+      "justification": "The quotients by dev x y in log_concave_balance and log_concave_tail are used only for x != y (a premise of the first field, forced by the strict height premise in the second), where dev_pos gives dev x y > 0. Other divisions are win x / sqrt 3 (sqrt 3 > 0), |B|^2/2, and the conditioning ratio extCount Q/extCount P and its use as a denominator, with extCount P >= 1 and 0 < extCount Q a field premise."
     },
     {
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp",
       "kind": "junk_value_api",
-      "justification": "Real.sqrt is applied to the positive literal 3 in dev_ge_win_div_sqrt3 and to (1 - eQ/eP)/(eQ/eP), which is >= 0 because the field assumes 0 < extCount Q <= extCount P; no clamping of a negative argument occurs."
+      "justification": "Real.sqrt is applied to the positive literal 3 in dev_ge_win_div_sqrt3 and to (1 - eQ/eP)/(eQ/eP), which is >= 0 because the field assumes 0 < extCount Q and that Q extends P, which gives extCount Q <= extCount P; no clamping of a negative argument occurs."
     },
     {
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp.mk",
@@ -877,7 +827,7 @@
     {
       "declaration": "PosetBalance.AK25bQuantitativeHyp",
       "kind": "division_operator",
-      "justification": "Divisions are the literal 1/2 in posetBalance P <= 1/2 - eps0 and 1/(E : Q) in the modal-mass bounds; every use instantiates E >= 1680 (hE premise or the constants E_one_third_at, E_BFT_at >= 1680). E = 0 would make 1/E junk 0 and that case is refuted on posetT by the disclosed negative test sanity_AK25bQuantitativeHyp_neg."
+      "justification": "Divisions are the literals 1/2 and 1/6000, 1/(4*akKBL2 E + 5) with denominator >= 5, and 1/(E : Q) in the modal-mass bounds; every use instantiates E >= 1680 (hE premise or the constants E_one_third_at, E_BFT_at >= 1680). E = 0 would make 1/E junk 0 and that case is refuted on posetT by the disclosed negative test sanity_AK25bQuantitativeHyp_neg."
     },
     {
       "declaration": "PosetBalance.AK25bQuantitativeHyp",
@@ -887,12 +837,12 @@
     {
       "declaration": "PosetBalance.AK25bQuantitativeHyp.mk",
       "kind": "division_operator",
-      "justification": "Constructor inherits the field types: literal 1/2 and 1/(E : Q) with E >= 1680 at every use; E = 0 is refuted by the disclosed negative calibration."
+      "justification": "Constructor inherits the field types: literals 1/2 and 1/6000, 1/(4*akKBL2 E + 5) with denominator >= 5, and 1/(E : Q) with E >= 1680 at every use; E = 0 is refuted by the disclosed negative calibration."
     },
     {
       "declaration": "PosetBalance.AK25bQuantitativeHyp.rec",
       "kind": "division_operator",
-      "justification": "Recursor inherits the field types: literal 1/2 and 1/(E : Q) with E >= 1680 at every use."
+      "justification": "Recursor inherits the field types: literals 1/2 and 1/6000, 1/(4*akKBL2 E + 5) with denominator >= 5, and 1/(E : Q) with E >= 1680 at every use."
     },
     {
       "declaration": "PosetBalance.E_BFT_at",
@@ -913,36 +863,6 @@
       "declaration": "PosetBalance.E_BFT_at_exact_ceil",
       "kind": "nat_truncating_sub",
       "justification": "E_BFT_at K2 - 1 with E_BFT_at K2 >= 1680*(9/4)^K2 >= 1680, so the Nat predecessor is genuine; the strict bound on the predecessor is exactly the ceiling characterisation claimed."
-    },
-    {
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "kind": "division_operator",
-      "justification": "Real divisions by the positive literals 17273/500000, 90057/1000000, 22869/250000; numerators are 2*sqrt 3*G0 with literal G0."
-    },
-    {
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "kind": "junk_value_api",
-      "justification": "Real.sqrt 3 of a positive literal; equals the true square root."
-    },
-    {
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "kind": "nat_truncating_sub",
-      "justification": "K_one_third_dagger - 1, K_BFT_dagger - 1, K_BFT_dagger_1e5 - 1 on constants that are at least 10^8, so the predecessor is genuine; this is the intended ceiling test (pred < x <= K)."
-    },
-    {
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "kind": "division_operator",
-      "justification": "Real divisions by the positive literals 17/500 and 9/100 of 2*sqrt 3*(19/7)^25 and 2*sqrt 3*(19/7)^22."
-    },
-    {
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "kind": "junk_value_api",
-      "justification": "Real.sqrt 3 of a positive literal."
-    },
-    {
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "kind": "nat_truncating_sub",
-      "justification": "K_one_third - 1 and K_BFT - 1 on constants far above 1 (about 2*sqrt 3*(19/7)^25/(17/500)), so the predecessor is genuine; intended ceiling test."
     },
     {
       "declaration": "PosetBalance.KahnSaksRangeBound",
@@ -1122,7 +1042,7 @@
     {
       "declaration": "PosetBalance.ak25b_quarter_pair_range_bound",
       "kind": "division_operator",
-      "justification": "1680/eps1 and 603/eps1^2 with the premise 0 < eps1; 1/2 literal."
+      "justification": "1680/eps1 and 603/eps1^2 with the premise 0 < eps1; 1/(E : Q) with E >= 1680/eps1 >= 1680; 1/(4*akKBL2 E + 5) with denominator >= 5; literals 1/2 and 1/6000."
     },
     {
       "declaration": "PosetBalance.ak25b_range_bridge_specializations",
@@ -1202,27 +1122,27 @@
     {
       "declaration": "PosetBalance.canopyConcentration",
       "kind": "division_operator",
-      "justification": "1/G0 and sqrt 3/tau with G0 > 1 and tau > 0 at every use (premises or literal constants)."
+      "justification": "Denominators are G0, tau, tau^2 and log G0. Both theorems that use this definition (C50, C71) have literal tau > 0 and G0 >= 38900000, so every denominator is positive."
     },
     {
       "declaration": "PosetBalance.canopyConcentration",
       "kind": "junk_value_api",
-      "justification": "Real.log G0 with G0 > 1 at every use; Real.sqrt 3 of a positive literal."
+      "justification": "Real.log G0 with G0 >= 38900000 at every use, so log G0 > 17. Real.sqrt is applied to 3, to c_ell and to c_ell - (tau/log G0)^2; both theorems that use this definition (C50, C71) have c_ell >= 59/10 and tau < 1/10, so the last argument is positive and is never clamped to 0."
     },
     {
       "declaration": "PosetBalance.canopyConcentrationAt",
       "kind": "division_operator",
-      "justification": "sqrt 3*G/tau with tau > 0 at every use (premise or literal tau)."
+      "justification": "Denominators are tau and tau^2 with tau > 0 at every use (premise or literal tau)."
     },
     {
       "declaration": "PosetBalance.canopyConcentrationAt",
       "kind": "junk_value_api",
-      "justification": "Real.sqrt 3 of a positive literal."
+      "justification": "Real.sqrt of the positive literal 3 and of the cast (j0 : R) of a natural number, which is >= 0."
     },
     {
       "declaration": "PosetBalance.canopyDeficit",
       "kind": "division_operator",
-      "justification": "Denominator (1 - eta)^2 G0^2 - 1 is positive at every use: by the premise hden_pos, or for the literal regimes (eta <= 1/2, G0 >= 3.89*10^7). Other divisions are by tau^2 > 0."
+      "justification": "Denominator (1 - eta)^2 G0^2 - 1 is positive at every use: by the premise hden_pos (C51, C69), by the certificate conjunct 1 < (1 - eta) * G (C70), or for the literal regimes (eta <= 1/2, G0 >= 3.89*10^7). The other factor is tau^2 > 0."
     },
     {
       "declaration": "PosetBalance.canopyDeficit",
@@ -1290,16 +1210,6 @@
       "justification": "309/(2500*totalSlotBound D): totalSlotBound D = D(D+2)(D+1)^(D-2) > 0 for D >= 1; uses have D >= 7 or the large L constants."
     },
     {
-      "declaration": "PosetBalance.etaStar_seven",
-      "kind": "division_operator",
-      "justification": "Literal 103/1720320000; totalSlotBound 7 > 0."
-    },
-    {
-      "declaration": "PosetBalance.etaStar_seven_div_etaACPP_gt",
-      "kind": "division_operator",
-      "justification": "Quotient etaStar 7/etaACPP 7 with etaACPP 7 > 0."
-    },
-    {
       "declaration": "PosetBalance.extCount_posetF5_eq_slot_formula",
       "kind": "nat_truncating_sub",
       "justification": "2 - 2 = 0 is literal Nat arithmetic reproducing (D+1)^(D-2) at D = 2, as written in the claim ledger; value 8."
@@ -1317,12 +1227,12 @@
     {
       "declaration": "PosetBalance.global_base_bft_tower_conditional_assembly",
       "kind": "division_operator",
-      "justification": "Literals 1/3, 2/9 and 1/2^(2^(2^79)); etaStar L_BFT and the canopy constants have positive denominators; 1/(E : Q) inside the AK25b premise has E = E_BFT >= 1680."
+      "justification": "Literals 1/3, 2/9 and 1/2^(2^(2^79)); etaStar L_BFT has a positive denominator; 1/(E : Q) inside the AK25b premise has E = E_BFT >= 1680."
     },
     {
       "declaration": "PosetBalance.global_bft_tower_conditional_assembly",
       "kind": "division_operator",
-      "justification": "Literals 1/3, 2/9 and 1/2^(2^(2^66)); etaDagger L_BFT_dagger and the canopy constants have positive denominators; E = E_BFT_at (K_BFT_dagger^2) >= 1680."
+      "justification": "Literals 1/3, 2/9 and 1/2^(2^(2^66)); etaDagger L_BFT_dagger has a positive denominator; E = E_BFT_at (K_BFT_dagger^2) >= 1680."
     },
     {
       "declaration": "PosetBalance.karamataBound",
@@ -1455,11 +1365,6 @@
       "justification": "narayanaA n >= 1 for every n, so Fin (narayanaA n - 1) has the intended size."
     },
     {
-      "declaration": "PosetBalance.tightened_canopy_certificates",
-      "kind": "division_operator",
-      "justification": "Literal rational constants (17273/500000, 31/5, 1/25, etc.) and positive denominators 1 + eta^2 tau^2."
-    },
-    {
       "declaration": "PosetBalance.tightened_canopy_uniform",
       "kind": "division_operator",
       "justification": "Divisions by positive literal tau^2 and 1 + eta^2 tau^2; canopyDeficit denominators positive for eta <= 1/25 or 1/22 and G >= 3.89*10^7."
@@ -1532,6 +1437,13 @@
       "blocking_reds": 0,
       "exact_claims": 78,
       "total_claims": 79,
+      "unformalized_claims": 1
+    },
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "exact_claims": 73,
+      "total_claims": 74,
       "unformalized_claims": 1
     }
   ]

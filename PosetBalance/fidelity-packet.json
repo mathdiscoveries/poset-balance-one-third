@@ -658,12 +658,6 @@
     },
     {
       "kind": "def",
-      "name": "PosetBalance.K_one_third_dagger",
-      "type": "ℕ",
-      "value": "98470091648"
-    },
-    {
-      "kind": "def",
       "name": "PosetBalance.KahnSaksRangeBound",
       "type": "Prop",
       "value": "∀ (ε : ℚ),\n  0 < ε →\n    ∃ (L : ℕ),\n      ∀ (n : ℕ) (P : PosetBalance.FinPoset (Fin n)),\n        PosetBalance.posetBalance P ≤ 1 / 2 - ε → ∀ (v : Fin n), PosetBalance.incompDeg P v ≤ L"
@@ -1863,50 +1857,6 @@
       "kind": "nat_truncating_sub"
     },
     {
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "kind": "division_operator"
-    },
-    {
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "details": [
-        "Real.sqrt"
-      ],
-      "kind": "junk_value_api"
-    },
-    {
-      "declaration": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "kind": "nat_truncating_sub"
-    },
-    {
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "kind": "division_operator"
-    },
-    {
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "details": [
-        "Real.sqrt"
-      ],
-      "kind": "junk_value_api"
-    },
-    {
-      "declaration": "PosetBalance.K_thresholds_exact_ceil",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "kind": "nat_truncating_sub"
-    },
-    {
       "declaration": "PosetBalance.KahnSaksRangeBound",
       "details": [
         "HDiv.hDiv",
@@ -2390,22 +2340,6 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "PosetBalance.etaStar_seven",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
-      "declaration": "PosetBalance.etaStar_seven_div_etaACPP_gt",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
       "declaration": "PosetBalance.extCount_posetF5_eq_slot_formula",
       "details": [
         "HSub.hSub at Nat"
@@ -2638,14 +2572,6 @@
       "kind": "nat_truncating_sub"
     },
     {
-      "declaration": "PosetBalance.tightened_canopy_certificates",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "kind": "division_operator"
-    },
-    {
       "declaration": "PosetBalance.tightened_canopy_uniform",
       "details": [
         "HDiv.hDiv",
@@ -2757,24 +2683,6 @@
       "name": "PosetBalance.FinPoset.lt_trans",
       "statement": "∀ {V : Type u} (P : PosetBalance.FinPoset V) {x y z : V}, P.lt x y → P.lt y z → P.lt x z",
       "statement_sha256": "1d823e0942646951844705ad0c4cfa314c4d73f8c0d3e88b248e449c8afb1f9d"
-    },
-    {
-      "cast_targets": [
-        "Nat.cast : ℕ → ℝ"
-      ],
-      "name": "PosetBalance.K_dagger_thresholds_exact_ceil",
-      "statement": "↑(PosetBalance.K_one_third_dagger - 1) < 2 * √3 * 982000000 / (17273 / 500000) ∧ 2 * √3 * 982000000 / (17273 / 500000) ≤ ↑PosetBalance.K_one_third_dagger ∧ ↑(PosetBalance.K_BFT_dagger - 1) < 2 * √3 * 40800000 / (90057 / 1000000) ∧ 2 * √3 * 40800000 / (90057 / 1000000) ≤ ↑PosetBalance.K_BFT_dagger ∧ ↑(PosetBalance.K_BFT_dagger_1e5 - 1) < 2 * √3 * 38900000 / (22869 / 250000) ∧ 2 * √3 * 38900000 / (22869 / 250000) ≤ ↑PosetBalance.K_BFT_dagger_1e5",
-      "statement_sha256": "ed1c7b51d8fb2fd26f88ad70e88f04496c3a1d6312a70a64777a8bf3e5cc23ea",
-      "statement_typed": "(↑(PosetBalance.K_one_third_dagger - 1) : ℝ) < 2 * √3 * 982000000 / (17273 / 500000) ∧ 2 * √3 * 982000000 / (17273 / 500000) ≤ (↑PosetBalance.K_one_third_dagger : ℝ) ∧ (↑(PosetBalance.K_BFT_dagger - 1) : ℝ) < 2 * √3 * 40800000 / (90057 / 1000000) ∧ 2 * √3 * 40800000 / (90057 / 1000000) ≤ (↑PosetBalance.K_BFT_dagger : ℝ) ∧ (↑(PosetBalance.K_BFT_dagger_1e5 - 1) : ℝ) < 2 * √3 * 38900000 / (22869 / 250000) ∧ 2 * √3 * 38900000 / (22869 / 250000) ≤ (↑PosetBalance.K_BFT_dagger_1e5 : ℝ)"
-    },
-    {
-      "cast_targets": [
-        "Nat.cast : ℕ → ℝ"
-      ],
-      "name": "PosetBalance.K_thresholds_exact_ceil",
-      "statement": "↑(PosetBalance.K_one_third - 1) < 2 * √3 * (19 / 7) ^ 25 / (17 / 500) ∧ 2 * √3 * (19 / 7) ^ 25 / (17 / 500) ≤ ↑PosetBalance.K_one_third ∧ ↑(PosetBalance.K_BFT - 1) < 2 * √3 * (19 / 7) ^ 22 / (9 / 100) ∧ 2 * √3 * (19 / 7) ^ 22 / (9 / 100) ≤ ↑PosetBalance.K_BFT",
-      "statement_sha256": "132f3c8afb24e6b55af65f225a88e2ece3d08c7f926e88863346b066b4eaae4b",
-      "statement_typed": "(↑(PosetBalance.K_one_third - 1) : ℝ) < 2 * √3 * (19 / 7) ^ 25 / (17 / 500) ∧ 2 * √3 * (19 / 7) ^ 25 / (17 / 500) ≤ (↑PosetBalance.K_one_third : ℝ) ∧ (↑(PosetBalance.K_BFT - 1) : ℝ) < 2 * √3 * (19 / 7) ^ 22 / (9 / 100) ∧ 2 * √3 * (19 / 7) ^ 22 / (9 / 100) ≤ (↑PosetBalance.K_BFT : ℝ)"
     },
     {
       "name": "PosetBalance.L_BFT_tower_bounds",
@@ -2992,16 +2900,6 @@
       "statement_sha256": "77db93152c0cc183c1e41295ac18e9ef1689c3705e2d186f6f47cdafb3a26314"
     },
     {
-      "name": "PosetBalance.etaStar_seven",
-      "statement": "PosetBalance.etaStar 7 = 103 / 1720320000",
-      "statement_sha256": "9db7bfe864ff737d5195062cf31957e0b5c74bbe56552142d4a650d1e098c332"
-    },
-    {
-      "name": "PosetBalance.etaStar_seven_div_etaACPP_gt",
-      "statement": "3392883284985863 < PosetBalance.etaStar 7 / PosetBalance.etaACPP 7 ∧ PosetBalance.etaStar 7 / PosetBalance.etaACPP 7 < 3392883284985864",
-      "statement_sha256": "76f8fc50721d99dee2dd419a5a998ca89e56f1a1622ddf6e27786c9f76ef5a2d"
-    },
-    {
       "name": "PosetBalance.exists_directedCycle_majInc_iff_majFull",
       "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (k : ℕ) (v : Fin k → V), PosetBalance.IsDirectedCycle (PosetBalance.majInc P) k v) ↔ ∃ (k : ℕ) (v : Fin k → V), PosetBalance.IsDirectedCycle (PosetBalance.majFull P) k v",
       "statement_sha256": "5056f095d1780f8ab83e395eb8017bbe02c40c3783b02d6bbc87d1d0ee6dcfef"
@@ -3210,11 +3108,6 @@
       "name": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin",
       "statement": "∀ (n : ℕ), Nonempty (Quotient (PosetBalance.tFamilyIsoSetoid n) ≃ Fin (PosetBalance.narayanaA n - 1))",
       "statement_sha256": "60f0d3c50a15912729ae6cc56f1256e4dea9f7501876ef8c7e2ed4d8eabe6a77"
-    },
-    {
-      "name": "PosetBalance.tightened_canopy_certificates",
-      "statement": "(PosetBalance.canopyConcentration 982000000 (17273 / 500000) (31 / 5) < (1 / 25) ^ 2 * (17273 / 500000) ^ 2 / (1 + (1 / 25) ^ 2 * (17273 / 500000) ^ 2) ∧ PosetBalance.canopyDeficit 982000000 (17273 / 500000) (31 / 5) (1 / 25) < 17273 / 500000 ∧ 1 / 3 < Real.exp (-1) - 17273 / 500000) ∧ (PosetBalance.canopyConcentration 40800000 (90057 / 1000000) (59 / 10) < (1 / 22) ^ 2 * (90057 / 1000000) ^ 2 / (1 + (1 / 22) ^ 2 * (90057 / 1000000) ^ 2) ∧ PosetBalance.canopyDeficit 40800000 (90057 / 1000000) (59 / 10) (1 / 22) < 90057 / 1000000 ∧ PosetBalance.cBFT + 1 / 700 < Real.exp (-1) - 90057 / 1000000) ∧ PosetBalance.canopyConcentration 38900000 (22869 / 250000) (59 / 10) < (1 / 22) ^ 2 * (22869 / 250000) ^ 2 / (1 + (1 / 22) ^ 2 * (22869 / 250000) ^ 2) ∧ PosetBalance.canopyDeficit 38900000 (22869 / 250000) (59 / 10) (1 / 22) < 22869 / 250000 ∧ PosetBalance.cBFT + 1 / 100000 < Real.exp (-1) - 22869 / 250000",
-      "statement_sha256": "8f142bff18a64ac8058e4fe90abcbc1131c9ab828c00473e99bf3dbd345d4426"
     },
     {
       "cast_targets": [
