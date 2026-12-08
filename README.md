@@ -30,6 +30,7 @@ lake build
 - **J. Kahn and M. Saks**, *"Balancing poset extensions"* (Order 1 (1984), 113–126) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Classic 3/11 bound and Kahn–Saks conjecture (Sec. 6).
 - **M. Peczarski**, *"The gold partition conjecture for 6-thin posets"* (Order 25 (2008), 91–103) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Small-range D <= 6 theorem cited in Sec. 1 (Theorem 2) and Sec. 6.
 - **M. Peczarski**, *"Towards the 1/3–2/3 conjecture"* (Exp. Math. 28 (2019), 253–264) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Broken-rung ladder extremal family context (Sec. 6).
+- **Graham R. Brightwell, Stefan Felsner, and William T. Trotter**, *"Balancing pairs and the cross product conjecture"* (Order 12 (1995), 327–349; `Zbl 0839.06002`) — Background source establishing the unconditional Brightwell–Felsner–Trotter constant `C_BFT = (5 - sqrt(5))/10` and log-concave rank framework cited in `BARRIERS.md`.
 
 ## Provenance and Review Status
 
