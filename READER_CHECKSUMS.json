@@ -3,10 +3,18 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": "CITATION.cff",
+      "source_sha256": "e76e62027cb1aba1161e9b5cfedbbb4b645e2946ba9d6fd31b69e23e81fd7ee7",
+      "source_lines": 10,
+      "reader_sha256": "43c1e48f746f350a79ba90a5893d4c3465e1eb5a660d0db66d0ce59d2d411caf",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "PosetBalance/fidelity.json",
       "source_sha256": "15e644471d2d951fcc832f77a538f5b0d9288ab3fa744f091078082e1d624eab",
       "source_lines": 1472,
-      "reader_sha256": "1b4a4db7f3edb76b5f40e4a6774d0e9dc5523d848c87f6a20ba0023480f8cc5b",
+      "reader_sha256": "840a162324cd5daadeb222c1f9c62c81a95eba0a2a09400a7570a27f3c472d0f",
       "reader_lines": 1434,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
@@ -14,7 +22,7 @@
       "path": "PosetBalance/receipt.json",
       "source_sha256": "7bf10b31e13a1557d50544ff453883431f8644858674a5b806f8318b72bce20c",
       "source_lines": 10875,
-      "reader_sha256": "35f6bd74d9a2a8ae7a02a540a8d45b60059de204d46ba262e66526e020f571df",
+      "reader_sha256": "af012cfbadb005a045165f9d4cd29b17240ff06e0a68e465b89370457dc02b7b",
       "reader_lines": 10857,
       "summary": "standalone reader metadata export"
     },
