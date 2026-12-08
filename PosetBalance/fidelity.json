@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "PosetBalance",
   "spec_module": "Challenge",
-  "sources_sha256": "0602376e6b51cb6d7cc69654df809d6821f03b394dbefc84c26c86eca0ae237f",
+  "sources_sha256": "9198fbe22bb7049a2306d76abca2df3da051ed0163ede25e00426e9e89356a7f",
   "scope": "Statement-fidelity audit of the PosetBalance Lean 4 Spec (module Challenge) against the claim ledger: 73 of 74 claims are exact in Lean (98.6%). The exact claims are the 67 compared theorems in Challenge.lean/comparator.json (15 headline and 52 supporting) and 6 foundational Spec helper lemmas H01-H06 (= 73 Spec theorems in Challenge.lean). 5 internal constant-arithmetic helper lemmas (C05, C06, C07, C22, C23) are retained in the library outside comparator.json and are not counted as claims here. 1 claim is unformalized (B03, Proposition 16, external_compute_scale). Four external hypotheses are explicit theorem parameters: 3 external_literature_not_in_mathlib (KahnSaksRangeBound, ACPPExtremalTripleHyp, ACPPOrderPolytopeHyp) and 1 explicit_conditional_hypothesis (AK25bQuantitativeHyp). Cited-hypothesis stripping removes the KahnSaksRangeBound binder of C35 and the ACPPOrderPolytopeHyp binder of C66, C68, C69, C70 and C72 (9, 25, 19, 20 and 9 residual binders). 20 theorems have no binders, 52 have kernel-checked non-vacuity witnesses, and C35 has its single cited hypothesis stripped (0 residual binders). This audit compared statements and did not run Lean; the kernel-check status of the witnesses is taken from the prior audit record. 132 of 132 footgun (declaration, kind) pairs are signed off. The Lean package and this audit were generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "claims": [
     {
@@ -1430,5 +1430,6 @@
       "justification": "b - 1 under 2 <= b, so b - 1 >= 1 and Fin (b - 1) is the genuine adjacent-pair index set."
     }
   ],
-  "blocking_findings": []
+  "blocking_findings": [],
+  "shipped_source_files": 17
 }

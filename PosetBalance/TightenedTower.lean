@@ -4460,8 +4460,9 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
 
 /-- **Pure-Kernel Adjacent-Pair Transfer from Canopy Antichain Back to `P`
 (`acpp_canopy_antichain_pair_transfer`)**:
-Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P dev win` and ANY antichain `B`
-of `P` with `2 ≤ |B|`, `(1 - η) G ≤ 2 |B| - 1`, and `h_P`-span `≤ c_ell G (log G)² / τ²`,
+Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P dev win`, parameters satisfying
+`0 < (1 - η)² G² - 1` (together with `0 < G`, `0 < τ`, `0 < c_ell`, `0 < η < 1`), and ANY antichain
+`B` of `P` with `2 ≤ |B|`, `(1 - η) G ≤ 2 |B| - 1`, and `h_P`-span `≤ c_ell G (log G)² / τ²`,
 sorts `B` by `avgRank0 P`, applies `exists_adjacent_antichain_pair_bound` (weighted telescoping)
 and ACPP Lemmas 5.2–5.3, and produces an actual incomparable pair `(x, y)` in `B` satisfying
 `e⁻¹ - canopyDeficit G τ c_ell η ≤ pairBalance P x y ≤ posetBalance P`. -/

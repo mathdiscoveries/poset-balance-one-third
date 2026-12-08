@@ -6,18 +6,16 @@ project:
   description: >-
     For finite posets P with balance delta(P) = max_{x || y} min(P[x < y], P[y < x]) (0 for chains),
     this Lean 4 + Mathlib package formalizes partial results on four fronts of the 1/3-2/3
-    conjecture. First, minimal-element displacement (|min(P)| >= 2, degree <= D on min(P) implies
-    h(v_1) - 1 >= 1/(D+1)), one-neighborhood and Turan-Karamata-Chain fiber bounds
-    e(P) <= S^dagger(D)#(y<w<x) (D >= 3; S^dagger(7) = 1,075,648), adapted ACPP Claim 2.5 and
-    Claim 4.3 bridges, pure-kernel canopy cut, height-loss, and pair transfer with
-    uniform G >= G_0 certificates from atomic order-polytope inequalities, conditional AK25b
-    quarter-pair and range bridges, tower cuts 2^(-2^(2^79)) and 2^(-2^(2^66)), and conditional
-    base and tightened BFT global assemblies. Second, on non-chain series-parallel posets SP,
-    delta(P) = 1/3 iff P in T (classes a(n) - 1), gap (1/3, 8/21) attained by W_7, and unique
-    accumulation point 1/2 given KahnSaksRangeBound. Third, (k+2)|min(P)| > 2^(k+1) implies
-    delta(P) >= 1/3. Fourth, chordless majority-cycle equivalence, 3-chain-cover 4-cycle
-    obstruction, and Fibonacci posets F_n (e(F_n) = F_{n+1} (n >= 0), |J(F_n)| = 2n (n >= 1),
-    delta(F_n) = F_{n-1}/F_{n+1} (n >= 3)).
+    conjecture. First: minimal-element displacement (|min(P)| >= 2, degree <= D on min(P) implies
+    h(v_1) - 1 >= 1/(D+1)), Turan-Karamata-Chain fiber bounds e(P) <= S^dagger(D)#(y<w<x)
+    (pi(P) <= D, D >= 3, x || y, #(y<w<x) > 0; S^dagger(7) = 1,075,648), ACPP Claim 2.5/4.3 bridges,
+    canopy cut/height-loss/pair-transfer with uniform G >= G_0 certificates, conditional AK25b
+    bridges, tower cuts 2^(-2^(2^79)) and 2^(-2^(2^66)), and conditional BFT global assemblies.
+    Second: on non-chain series-parallel posets SP, delta(P) = 1/3 iff P in T (classes a(n) - 1),
+    gap (1/3, 8/21) attained by W_7, and unique accumulation point 1/2 given KahnSaksRangeBound.
+    Third: (k+2)|min(P)| > 2^(k+1) implies delta(P) >= 1/3. Fourth: chordless majority-cycle
+    equivalence, 3-chain-cover 4-cycle obstruction, and Fibonacci posets F_n (e(F_n) = F_{n+1},
+    |J(F_n)| = 2n (n >= 1), delta(F_n) = F_{n-1}/F_{n+1} (n >= 3)).
     https://mathdiscoveries.org/results/poset-balance-one-third
   authors:
     - "Tyler B. Hughes"
@@ -137,7 +135,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "11 of 15 non-open main results unconditionally (including full Theorem 10 unlabeled isomorphism-class enumeration and Theorem 15 signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), + 1 conditional given KahnSaksRangeBound (Proposition 11), the shared original combinatorial, algebraic, real-analytic base and tightened uniform G >= G_0 canopy (with floor j_0), pure-kernel canopy cut / conditional height loss / adjacent-pair transfer / large-width dichotomy (C68-C70), adapted ACPP Claim 2.5 monotonicity / rigid-structure / Claim 4.3 displacement / M/6 glue, and quantitative AK25b quarter-pair (C67) / variance-to-range / slope-growth cap bridge components of Corollary 6 and Theorem 7, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes (unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md), across 67 compared theorems (78 Spec theorems total in Challenge.lean; turan_karamata_chain_slot_bound is a theorem, not a definition) and 607 #print axioms declarations in Verify.lean spanning the 14 implementation modules within the 19-file (27,927-line) Lean package (291 theorem declarations in Sanity.lean: 274 public including 61 non-vacuity witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems) in pure-kernel Lean 4 + Mathlib (0 sorry outside Challenge.lean, 0 native_decide, standard axioms only)."
+  scope: "11 of 15 non-open main results unconditionally (including full Theorem 10 unlabeled isomorphism-class enumeration and Theorem 15 signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), + 1 conditional given KahnSaksRangeBound (Proposition 11), the shared original combinatorial, algebraic, real-analytic base and tightened uniform G >= G_0 canopy (with floor j_0), pure-kernel canopy cut / conditional height loss / adjacent-pair transfer / large-width dichotomy (C68-C70), adapted ACPP Claim 2.5 monotonicity / rigid-structure / Claim 4.3 displacement / M/6 glue, and quantitative AK25b quarter-pair (C67) / variance-to-range / slope-growth cap bridge components of Corollary 6 and Theorem 7, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes (unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md), across 67 compared theorems (73 Spec theorems total in Challenge.lean including 6 foundational helpers, plus 5 internal constant-arithmetic helper lemmas in the library; turan_karamata_chain_slot_bound is a theorem, not a definition) and 607 #print axioms declarations in Verify.lean spanning the 14 implementation modules within the 19-file (27,484-line) Lean package (291 theorem declarations in Sanity.lean: 274 public including 61 non-vacuity witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems) in pure-kernel Lean 4 + Mathlib (0 sorry outside Challenge.lean, 0 native_decide, standard axioms only)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -295,7 +293,7 @@ alignment:
     - name: "acpp_canopy_cond_height_loss"
       informal: "Corollary 6 & Theorem 7(2). Pure-kernel canopy cut poset Q on P from atomic ACPPOrderPolytopeHyp: proves exact conditioning event E = linearExtensions(Q), tail concentration 1 - extCount(Q)/extCount(P) <= canopyConcentrationAt(G, tau, j_0) for nonnegative integer j_0 : Nat with j_0 * G <= ell, free-eta conditional height loss (1 - eta)G <= h_Q(t) - h_Q(s) on I x (V \\ I), and canopy antichain B of P with (1 - eta)G <= 2|B| - 1 and h_P-span <= ell."
     - name: "acpp_canopy_antichain_pair_transfer"
-      informal: "Corollary 6 & Theorem 7(2). Pure-kernel adjacent-pair transfer from any canopy antichain B of P (with |B| >= 2, (1 - eta)G <= 2|B| - 1, and h_P-span <= c_ell G (log G)^2 / tau^2) under atomic ACPPOrderPolytopeHyp (a_x = win(x)): sorts B by avgRank0, applies weighted telescoping, and produces an actual incomparable pair (x, y) in B with e^(-1) - canopyDeficit(G, tau, c_ell, eta) <= pairBalance(P, x, y) <= posetBalance(P)."
+      informal: "Corollary 6 & Theorem 7(2). Pure-kernel adjacent-pair transfer from any canopy antichain B of P (with |B| >= 2, (1 - eta)G <= 2|B| - 1, h_P-span <= c_ell G (log G)^2 / tau^2, and 0 < (1 - eta)^2 G^2 - 1) under atomic ACPPOrderPolytopeHyp (a_x = win(x)): sorts B by avgRank0, applies weighted telescoping, and produces an actual incomparable pair (x, y) in B with e^(-1) - canopyDeficit(G, tau, c_ell, eta) <= pairBalance(P, x, y) <= posetBalance(P)."
     - name: "acpp_large_width_canopy_lower_bound"
       informal: "Corollary 6 & Theorem 7(2). Unified pure-kernel large-width canopy dichotomy posetWidthLe(P, K) or exp(-1) - tau < posetBalance(P) from parameter-free atomic ACPPOrderPolytopeHyp for any parameter tuple (K, G_0, tau, c_ell, eta) satisfying the canopy certificates."
     - name: "base_canopy_uniform"

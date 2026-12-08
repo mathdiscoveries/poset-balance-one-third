@@ -14,23 +14,23 @@
       "path": "PosetBalance/fidelity.json",
       "source_sha256": "15e644471d2d951fcc832f77a538f5b0d9288ab3fa744f091078082e1d624eab",
       "source_lines": 1472,
-      "reader_sha256": "840a162324cd5daadeb222c1f9c62c81a95eba0a2a09400a7570a27f3c472d0f",
-      "reader_lines": 1434,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "8445b1be6190774f4b0304eebb9fd4aee6e2c1bded784ccc7427632de8066a0e",
+      "reader_lines": 1435,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "PosetBalance/receipt.json",
-      "source_sha256": "7bf10b31e13a1557d50544ff453883431f8644858674a5b806f8318b72bce20c",
-      "source_lines": 10875,
-      "reader_sha256": "af012cfbadb005a045165f9d4cd29b17240ff06e0a68e465b89370457dc02b7b",
-      "reader_lines": 10857,
+      "source_sha256": "8892db6ca4fbc3b3dbbefb4d5efd422659c8edee09381528e6811d9015a80d08",
+      "source_lines": 10884,
+      "reader_sha256": "2a08afad9bb66c243bbf918cd26f121dfc92be046f235f37282168dc74043548",
+      "reader_lines": 10858,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "d8da7684f91a128a9d8b20821961aaa6e5bfbb31bb451328bc835a01574d1795",
+      "source_sha256": "58dc18c0dbea9c5a032e395ad898032b8dfb56b22168bea0fdb3a61e1cd70e44",
       "source_lines": 37,
-      "reader_sha256": "e7add6ceff7e5b6db7472cb174bfe33fa4450cc0a7bfbf3b6dd091e9e31dfd55",
+      "reader_sha256": "145b30ab4fe2b42b93e74ce97263f3cb6484ef9bb4bc43b324f23c36b3fa3a69",
       "reader_lines": 39,
       "summary": "reader checksum note added"
     },
