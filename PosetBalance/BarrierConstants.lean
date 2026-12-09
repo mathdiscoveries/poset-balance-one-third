@@ -2178,9 +2178,15 @@ over unrelated posets `Q` on `V`):
    `|I_A| * |I_B| ≤ 4 * |A'| * |B'|`, subset variance conditioning
    `(1/2) ∑_{x ∈ A'} Var_Q(x) ≤ ∑_{x ∈ A'} Var_P(x)`, and whenever `2 * akKML E < |B'|`, either
    `80 * E * |I_A| ≤ |I_B|` forces every `x ∈ A'` to have all `Q`-rank probabilities `≤ 1 / E`,
-   or `|I_B| < 80 * E * |I_A|` supplies a maximal `akC E`-separated covering of heavy modes
-   (`≤ 2 * akC E * t`) with geometric slope sequence `r_0 ≥ 1 / 6000`,
-   `r_{k+1} ≥ (1 + 1 / (4 * akKBL2 E + 5)) * r_k`, and `r_k < 3 * E`. -/
+   or `|I_B| < 80 * E * |I_A|` supplies only two scalar consequences: a natural number `t`
+   with `#{x ∈ A' | some Q-rank probability of x exceeds 1 / E} ≤ 2 * akC E * t`, and a
+   rational sequence `r` with `r 0 ≥ 1 / 6000`,
+   `r (k + 1) ≥ (1 + 1 / (4 * akKBL2 E + 5)) * r k` for `k + 2 < t`, and `r k < 3 * E` for
+   `k + 1 < t`.
+In AK25b §4 these consequences come from a maximal separated covering of heavy modes with
+stepwise slope growth; that covering, its maximality and its separation are neither defined
+nor verified in Lean 4. The hypothesis assumes only the cardinality inequality and the
+sequence bounds displayed above. -/
 structure AK25bQuantitativeHyp {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (K : ℕ) (ε₀ : ℚ) (E : ℕ) : Prop where
   stanley_and_modal_mass :

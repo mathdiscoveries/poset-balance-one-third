@@ -2,9 +2,9 @@
   "schema_version": 2,
   "target": "PosetBalance",
   "spec_module": "Challenge",
-  "sources_sha256": "1b1719b9542c44339d17ef79ff60b37b348cb4411e0c5d5a450f18016fcc462c",
-  "scope": "Statement fidelity of the 69 compared and six helper declarations against the primary claim ledger, the 116 packet definitions, witnesses, tests and 132 merged arithmetic or naming flags.",
-  "out_of_scope_note": "B03 is an external computation. Conjecture 1 remains open and is omitted from the denominator. The source classifications describe theorem parameters. No independent execution, literature verification or fresh kernel build was performed.",
+  "sources_sha256": "7bfb80b26ab6c56b7b955f3602b9cb1b94161bbc23830c3cd5aa06767b8d7576",
+  "scope": "Statement fidelity of the 69 compared and six helper declarations against the primary claim ledger, the 116 packet definitions, witnesses, tests and 132 merged arithmetic or naming flags. Coverage is reported both by claim entry (headline compared theorems plus the external main result B03) and by numbered non-open result of draft 3.",
+  "out_of_scope_note": "B03 is an external computation. Conjecture 1 remains open and is omitted from the denominator. The source classifications describe theorem parameters. No independent execution, literature verification or fresh kernel build was performed. Proposition 16 is in the paper denominator with certificate-only status. Conditional declarations count as Lean at their stated premises. Paper tiers describe whole numbered results.",
   "external_hypotheses": [
     {
       "name": "PosetBalance.KahnSaksRangeBound",
@@ -784,7 +784,7 @@
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "is_main": false,
+      "is_main": true,
       "outside_lean_class": "external_compute_scale",
       "outside_lean_barrier": "Proposition 16 certifies an external exact-arithmetic program run, including a 205,686-composition-pair enumeration, 1,300 interval orders and 11,756 SP posets. Its execution, AST restrictions and full output have no kernel certificate in the Spec."
     }
@@ -1582,5 +1582,6 @@
       "justification": "b≥2 protects b−1, both adjacent indices, and the real divisor b.",
       "blocking": false
     }
-  ]
+  ],
+  "shipped_source_files": 17
 }
