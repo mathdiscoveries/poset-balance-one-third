@@ -3126,7 +3126,7 @@ theorem acpp_rigid_claim43_displacement_bound {V : Type u} [Fintype V] [Decidabl
     exact h
   exact ⟨hk₀_eq, hp_le_bal, hp'_le_bal, ⟨hdz_ge, hdx_le⟩, h0_le_max, le_trans h0_le_max hmax_le⟩
 
-/-- Atomic external ACPP (`arXiv:2609.30888v2`) extremal-configuration classification for a
+/-- Explicit conditional hypothesis based on the ACPP (`arXiv:2609.30888v2`) extremal-configuration classification for a
 finite poset `P` with `posetBalance P < 1 / 3` (non-circular: the Claim 4.3 displacement
 inequality is NOT assumed, and is instead derived in pure-kernel Lean 4 via
 `acpp_rigid_claim43_displacement_bound`):
@@ -3166,7 +3166,7 @@ inductive ACPPExtremalTripleHyp {V : Type u} [Fintype V] [DecidableEq V]
 
 /-- **Theorem 1.1 & Theorem 7(1) End-to-End Finite-Poset Small-Range Bridge**:
 For any finite poset `P` of range $\pi(P) \le D$ ($D \ge 7$), if either $\delta(P) \ge \frac{1}{3}$
-or the non-circular atomic external ACPP classification `ACPPExtremalTripleHyp P` holds, then
+or the explicit conditional ACPP extremal-configuration hypothesis `ACPPExtremalTripleHyp P` holds, then
 $\delta(P) > C_{\mathrm{BFT}} + \eta_D^\dagger$ and $\delta(P) > C_{\mathrm{BFT}} + \eta_D^\star$.
 The nonrigid branch applies `acppClaim25F_strictMono_and_antitone_R` to substitute ACPP eq. (2.6)'s
 triple probability into `F(1 - R / S)`, and the rigid branch derives the Claim 4.3 displacement

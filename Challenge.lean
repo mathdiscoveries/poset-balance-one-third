@@ -35,7 +35,7 @@ set_option autoImplicit false
 /-!
 # Palomar Challenge Specification: `PosetBalance`
 
-Self-contained mathematical specification (Mathlib imports only) of all 67 compared theorems
+Self-contained mathematical specification (Mathlib imports only) of all 69 compared theorems
 for the 1/3-2/3 poset balance conjecture package.
 Generated and checked by AI systems.
 -/
@@ -431,7 +431,7 @@ structure AK25bQuantitativeHyp {V : Type u} [Fintype V] [DecidableEq V]
               (∀ k : ℕ, k + 2 < t →
                 (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) * r k ≤ r (k + 1)) ∧
               (∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ))))
-/-- Theorem 1.2 / AK25b: Rank-tail variance bound with coefficient `22` from log-concavity. -/
+/-- Corollary 6(3) / AK25b: Rank-tail variance bound with coefficient `22` from log-concavity. -/
 theorem rankVar_le_of_logConcave_mode {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x : V) (m : Fin (Fintype.card V)) {ε₁ : ℚ} (hε : 0 < ε₁) (hm : ε₁ ≤ rankProb P x m) (hmode : ∀ k : Fin (Fintype.card V), rankProb P x k ≤ rankProb P x m) (hlc : IsLogConcaveSeq (rankProb P x)) :
     ∃ r₀ : ℕ, 1 ≤ r₀ ∧
       (2 : ℚ) ≤ rankProb P x m * (r₀ : ℚ) ∧
@@ -439,26 +439,26 @@ theorem rankVar_le_of_logConcave_mode {V : Type u} [Fintype V] [DecidableEq V] (
       rankVar P x ≤ (r₀ : ℚ) ^ 2 + 22 * rankProb P x m * (r₀ : ℚ) ^ 3 ∧
       rankVar P x ≤ 67 * (r₀ : ℚ) ^ 2 ∧
       rankVar P x ≤ 603 / ε₁ ^ 2 := by sorry
-/-- Theorem 1.2 / AK25b: Chebyshev anti-concentration variance lower bound `1 / (288 * ε₂^2)`. -/
+/-- Corollary 6(3) / AK25b: Chebyshev anti-concentration variance lower bound `1 / (288 * ε₂^2)`. -/
 theorem rankVar_gt_of_max_rankProb_le {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x : V) {ε₂ : ℚ} (hε_pos : 0 < ε₂) (hε_hi : ε₂ ≤ (1 : ℚ) / 12) (hmax : ∀ k : Fin (Fintype.card V), rankProb P x k ≤ ε₂) :
     1 / (288 * ε₂ ^ 2) < rankVar P x := by sorry
-/-- Theorem 1.2 / AK25b: Factor-of-two `4 * V_max + 4` conditioning averaging contradiction. -/
+/-- Corollary 6(3) / AK25b: Factor-of-two `4 * V_max + 4` conditioning averaging contradiction. -/
 theorem variance_averaging_exists_heavy_mode {V : Type u} [Fintype V] [DecidableEq V] (Q : FinPoset V) (A₀ A' : Finset V) {ε₁ : ℚ} {E : ℕ} (hε_pos : 0 < ε₁) (hε_le : ε₁ ≤ 1) (hE : (1680 : ℚ) / ε₁ ≤ (E : ℚ)) (hA'_ne : A'.Nonempty) (hcard : A₀.card ≤ 2 * A'.card) (hvar : (1 / 2 : ℚ) * (∑ x ∈ A', rankVar Q x) ≤ (A₀.card : ℚ) * (603 / ε₁ ^ 2)) :
     2 * (4 * (603 / ε₁ ^ 2) + 4) < 1 / (288 * (ε₁ / 1680) ^ 2) ∧
     2 * (A'.filter (fun x => ∀ k : Fin (Fintype.card V),
         rankProb Q x k ≤ 1 / (E : ℚ))).card < A'.card := by sorry
-/-- Theorem 1.2 / AK25b §4: Scalar constants, doubling-epoch cap `t < akTUpper E`, and monotonicity. -/
+/-- Corollary 6(3) / AK25b §4: Scalar constants, doubling-epoch cap `t < akTUpper E`, and monotonicity. -/
 theorem ak_constants_quantitative_bounds (E : ℕ) (hE : 1 ≤ E) : (1 - 1 / (8 * (E : ℚ)) <
       4 * (8 * (E : ℚ)) * (4 * (8 * (E : ℚ)) - 1) / (4 * (8 * (E : ℚ)) + 1) ^ 2) ∧ ((1 / 4 : ℚ) ≤ (1 - 1 / (8 * (E : ℚ))) ^ (8 * E)) ∧ (4 / (8 * (E : ℚ)) ≤ (1 / (E : ℚ)) / 2) ∧ (4 * (akS0 E : ℚ) / (2 : ℚ) ^ (akK0 E) ≤ (1 / (E : ℚ)) / 4) ∧ (∀ t : ℕ, (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) ^ (t - 2) < (18000 * E : ℚ) →
       t < akTUpper E) ∧ (16 * akC E * akTUpper E ≤ akKML E) ∧ (∀ E' : ℕ, E ≤ E' → akRangeL E ≤ akRangeL E') := by sorry
-/-- Theorem 1.2 / AK25b: Exact integer roundings of `E_one_third_at` and `E_BFT_at`. -/
+/-- Corollary 6(3) / AK25b: Exact integer roundings of `E_one_third_at` and `E_BFT_at`. -/
 theorem E_BFT_at_exact_ceil (K2 : ℕ) : (E_one_third_at K2 : ℚ) = 1680 / (2 * (1 / 6 : ℚ)) ^ K2 ∧ ((E_BFT_at K2 - 1 : ℕ) : ℚ) < 1680 / (2 * (2 / 9 : ℚ)) ^ K2 ∧
     1680 / (2 * (2 / 9 : ℚ)) ^ K2 ≤ (E_BFT_at K2 : ℚ) := by sorry
-/-- Theorem 1.2 / AK25b §4: Slope-growth iteration cap `t < akTUpper E` from stepwise geometric growth. -/
+/-- Corollary 6(3) / AK25b §4: Slope-growth iteration cap `t < akTUpper E` from stepwise geometric growth. -/
 theorem ak25b_slope_growth_cap (E : ℕ) (hE : 1 ≤ E) (t : ℕ) (r : ℕ → ℚ) (hr0 : (1 / 6000 : ℚ) ≤ r 0) (hstep : ∀ k : ℕ, k + 2 < t →
       (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) * r k ≤ r (k + 1)) (hhi : ∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ)) : (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) ^ (t - 2) < (18000 * E : ℚ) ∧
     t < akTUpper E := by sorry
-/-- Theorem 1.2 / AK25b §3–4: Pure-kernel quarter-pair conditional deductions from exact integer guards. -/
+/-- Corollary 6(3) / AK25b §3–4: Pure-kernel quarter-pair conditional deductions from exact integer guards. -/
 theorem ak25b_quarter_pair_range_bound {V : Type u} [Fintype V] [DecidableEq V] (P Q : FinPoset V) (A₀ B₀ A' B' I_A I_B : Finset V) {ε₁ : ℚ} {E : ℕ} (hε₁_pos : 0 < ε₁) (hε₁_le : ε₁ ≤ 1) (hE : (1680 : ℚ) / ε₁ ≤ (E : ℚ)) (hA₀_ne : A₀.Nonempty) (hA₀_le_B₀ : A₀.card ≤ B₀.card) (hA'_sub : A' ⊆ A₀) (hA_guard : A₀.card ≤ 2 * A'.card) (hB_guard : B₀.card ≤ 2 * B'.card) (hIB_sub : B' ⊆ I_B) (hqpair : I_A.card * I_B.card ≤ 4 * (A'.card * B'.card)) (hvar_P : ∀ x ∈ A₀, rankVar P x ≤ 603 / ε₁ ^ 2) (hvar_cond : (1 / 2 : ℚ) * (∑ x ∈ A', rankVar Q x) ≤ ∑ x ∈ A', rankVar P x) (hsec4 : 2 * akKML E < B'.card →
       (80 * E * I_A.card ≤ I_B.card →
         ∀ x ∈ A', ∀ k : Fin (Fintype.card V), rankProb Q x k ≤ 1 / (E : ℚ)) ∧
@@ -472,7 +472,7 @@ theorem ak25b_quarter_pair_range_bound {V : Type u} [Fintype V] [DecidableEq V] 
           (∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ)))) :
     A'.Nonempty ∧ B'.Nonempty ∧ I_A.card ≤ 4 * A'.card ∧
     B₀.card ≤ 2 * I_B.card ∧ B₀.card ≤ 4 * akKML E := by sorry
-/-- Theorem 1.2 / Corollary 6(3): Explicit quantitative AK25b finite-poset range bridge. -/
+/-- Corollary 6(3): Explicit quantitative AK25b finite-poset range bridge. -/
 theorem ak25b_quantitative_range_bridge {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (K : ℕ) {ε₀ : ℚ} (E : ℕ) (hε₀_pos : 0 < ε₀) (hε₀_hi : ε₀ ≤ (1 : ℚ) / 2) (hE : (1680 : ℚ) / (2 * ε₀) ^ (K ^ 2) ≤ (E : ℚ)) (hw : posetWidthLe P K) (hbal : posetBalance P ≤ (1 : ℚ) / 2 - ε₀) (hAK : AK25bQuantitativeHyp P K ε₀ E) :
     ∀ v : V, incompDeg P v ≤ akRangeL E := by sorry
 /-- Corollary 6(3) & Theorem 7(2): Specializations of `ak25b_quantitative_range_bridge` at all four width thresholds. -/
@@ -533,22 +533,22 @@ theorem canopy_deficit_from_antichain_telescoping {b : ℕ} (hb : 2 ≤ b) (h a 
     Real.exp (-1) - canopyDeficit G τ c_ell η ≤ δ := by sorry
 noncomputable def acppClaim25F (s : ℝ) : ℝ :=
   max ((7 / 2 : ℝ) * Real.sqrt (s ^ 2 + 1 / 4) - 1 / 4) ((7 / 2 : ℝ) * s)
-/-- Theorem 1.1 / 7(1): Strict monotonicity of `acppClaim25F` on `[0, ∞)` and antitonicity of `R ↦ acppClaim25F (1 - R / S)`. -/
+/-- Corollary 6(1) & Theorem 7(1): Strict monotonicity of `acppClaim25F` on `[0, ∞)` and antitonicity of `R ↦ acppClaim25F (1 - R / S)`. -/
 theorem acppClaim25F_strictMono_and_antitone_R : (∀ s₁ s₂ : ℝ, 0 ≤ s₁ → s₁ < s₂ → acppClaim25F s₁ < acppClaim25F s₂) ∧ (∀ R₁ R₂ S : ℝ, 0 < S → 0 ≤ R₁ → R₁ ≤ R₂ → R₂ ≤ S →
       acppClaim25F (1 - R₂ / S) ≤ acppClaim25F (1 - R₁ / S)) := by sorry
-/-- Theorem 1.1 / 7(1): Unrelaxed ACPP Claim 2.5 implies `caseDQuad R S ≤ 0` and linear gain `309/2500 > 1/(5+3√5)`. -/
+/-- Corollary 6(1) & Theorem 7(1): Unrelaxed ACPP Claim 2.5 implies `caseDQuad R S ≤ 0` and linear gain `309/2500 > 1/(5+3√5)`. -/
 theorem acpp_claim25_imp_caseDQuad {R S : ℚ} (hS_pos : 0 < S) (hS_hi : S < (4 : ℚ) / 5) (hR_nn : 0 ≤ R) (hR_le : R ≤ S) (hclaim : (7 : ℝ) ≤ (S : ℝ) * (9 + acppClaim25F (1 - (R : ℝ) / (S : ℝ)))) :
     acppClaim25F (1 - (R : ℝ) / (S : ℝ)) =
       (7 / 2 : ℝ) * Real.sqrt ((1 - (R : ℝ) / (S : ℝ)) ^ 2 + 1 / 4) - 1 / 4 ∧
     caseDQuad R S ≤ 0 ∧ (1 : ℝ) / (5 + 3 * Real.sqrt 5) < (309 / 2500 : ℝ) := by sorry
-/-- Theorem 1.1 / 7(1): Pure-kernel adjacent-inversion rigid-structure recovery. -/
+/-- Corollary 6(1) & Theorem 7(1): Pure-kernel adjacent-inversion rigid-structure recovery. -/
 theorem adjacent_inversions_imp_rigid_structure {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) {x y z : V} (hxz : P.lt x z) (hxy : P.incomp x y) (hyz : P.incomp y z) (hcov : ∀ w : V, ¬ (P.lt x w ∧ P.lt w z)) (htrip : ∀ w : V, tripleBefore P y w x = 0 ∧ tripleBefore P z w y = 0) : (∀ w : V, P.lt y w → P.lt x w) ∧ (∀ w : V, P.lt w x → P.lt w y) ∧ (∀ w : V, P.lt z w → P.lt y w) ∧ (∀ w : V, P.lt w y → P.lt w z) ∧
     incompNbhd P y = {x, z} ∧
     avgRank0 P y = ((lowerSet P y).card : ℚ) + 1 - pairProb P y x + pairProb P z y := by sorry
-/-- Theorem 1.1 / 7(1): ACPP Lemma 4.2 `M / 6` recovery across the full `a < 1/3` interval. -/
+/-- Corollary 6(1) & Theorem 7(1): ACPP Lemma 4.2 `M / 6` recovery across the full `a < 1/3` interval. -/
 theorem acpp_rigid_displacement_imp_M_div_six {a M : ℚ} (ha : a < (1 : ℚ) / 3) (hM_pos : 0 < M) (hM_le : M ≤ a - (1 - a) * (1 - 3 * a) / (1 - 2 * a)) :
     cBFT + (M : ℝ) / 6 < (a : ℝ) := by sorry
-/-- Theorem 1.1 / 7(1): ACPP Claim 4.3 & Lemma 4.2 pure-kernel rigid-triple displacement recovery. -/
+/-- Corollary 6(1) & Theorem 7(1): ACPP Claim 4.3 & Lemma 4.2 pure-kernel rigid-triple displacement recovery. -/
 theorem acpp_rigid_claim43_displacement_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (v : Fin (Fintype.card V) ≃ V) (i₀ k₀ k₁ k₂ : Fin (Fintype.card V)) (hi₀ : i₀.val = 0) (hk₁ : k₁.val = k₀.val + 1) (hk₂ : k₂.val = k₀.val + 2) (hmono : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v i) ≤ avgRank0 P (v j)) (hxz : P.lt (v k₀) (v k₂)) (hxy : P.incomp (v k₀) (v k₁)) (hyz : P.incomp (v k₁) (v k₂)) (hcov : ∀ w : V, ¬ (P.lt (v k₀) w ∧ P.lt w (v k₂))) (htrip : ∀ w : V,
       tripleBefore P (v k₁) w (v k₀) = 0 ∧ tripleBefore P (v k₂) w (v k₁) = 0) (hspan : avgRank0 P (v k₂) ≤ avgRank0 P (v k₀) + 2) (hext : ∀ i : Fin (Fintype.card V),
       |avgRank0 P (v i) - (i.val : ℚ)| ≤
@@ -566,6 +566,13 @@ theorem acpp_rigid_claim43_displacement_bound {V : Type u} [Fintype V] [Decidabl
     avgRank0 P (v i₀) ≤
       posetBalance P -
         (1 - posetBalance P) * (1 - 3 * posetBalance P) / (1 - 2 * posetBalance P) := by sorry
+/-- Explicit conditional hypothesis on `P` itself, based on the BFT/ACPP extremal-configuration classification
+(Brightwell–Felsner–Trotter 1995; Aires–Chan–Pak–Panova arXiv:2609.30888v2 §§2–4). The `caseD_rigid` branch carries
+`hmin2 : 2 ≤ (minElems P).card`; the cited classification supplies that branch directly only for
+posets with at least two minimal elements (e.g. every poset whose incomparability graph has no
+isolated vertex). The paper's reduction to a maximizing non-singleton component of the
+incomparability graph is not formalized, so for posets with a unique minimum (such as `1 ⊕ P₀`)
+this hypothesis is stronger than the cited literature. -/
 inductive ACPPExtremalTripleHyp {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) : Prop where
   | casesABC (h : (67 : ℚ) / 242 ≤ posetBalance P)
@@ -592,7 +599,7 @@ inductive ACPPExtremalTripleHyp {V : Type u} [Fintype V] [DecidableEq V]
           max |avgRank0 P (v k₀) - (k₀.val : ℚ)|
               |avgRank0 P (v k₂) - (k₂.val : ℚ)|)
       (hmin2 : 2 ≤ (minElems P).card)
-/-- Theorem 1.1 & Theorem 7(1): End-to-end finite-poset small-range bridge under atomic external ACPP classification. -/
+/-- Corollary 6(1) & Theorem 7(1): End-to-end finite-poset small-range bridge under the explicit conditional ACPP extremal-configuration hypothesis. -/
 theorem acpp_small_range_poset_bridge {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (D : ℕ) (hD : 7 ≤ D) (hdeg : ∀ v : V, incompDeg P v ≤ D) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P) :
     cBFT + (etaDagger D : ℝ) < (posetBalance P : ℝ) ∧
     cBFT + (etaStar D : ℝ) < (posetBalance P : ℝ) := by sorry
@@ -782,6 +789,12 @@ theorem extCount_parallelSum (P : FinPoset V₁) (Q : FinPoset V₂) :
     extCount (P.parallelSum Q) =
       (Fintype.card V₁ + Fintype.card V₂).choose (Fintype.card V₁) *
       extCount P * extCount Q := by sorry
+/-- Proposition 8: pair balances inside the lower summand `P` are invariant under `P ⊕ Q`. -/
+theorem pairBalance_ordinalSum_inl (P : FinPoset V₁) (Q : FinPoset V₂) (x y : V₁) :
+    pairBalance (P.ordinalSum Q) (Sum.inl x) (Sum.inl y) = pairBalance P x y := by sorry
+/-- Proposition 8: pair balances inside the summand `P` are invariant under `P + Q`. -/
+theorem pairBalance_parallelSum_inl (P : FinPoset V₁) (Q : FinPoset V₂) (x y : V₁) :
+    pairBalance (P.parallelSum Q) (Sum.inl x) (Sum.inl y) = pairBalance P x y := by sorry
 end SumFormulaStatements
 /-- Lemma 9: Uniform Beta-mode bound for $a \ge 4$, $b \ge \max(a, 31)$. -/
 theorem all_a_ge_4_beta_mode_bound {a b i : ℕ} (ha : 4 ≤ a) (hb : max a 31 ≤ b) (hi_lo : max 2 ((a + 1) / 2 - 2) ≤ i) (hi_hi : i ≤ min (a - 1) ((a + 1) / 2 + 2)) :

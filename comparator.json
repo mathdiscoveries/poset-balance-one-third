@@ -27,6 +27,8 @@
     "PosetBalance.posetBalance_spWitness7",
     "PosetBalance.extCount_ordinalSum",
     "PosetBalance.extCount_parallelSum",
+    "PosetBalance.pairBalance_ordinalSum_inl",
+    "PosetBalance.pairBalance_parallelSum_inl",
     "PosetBalance.all_a_ge_4_beta_mode_bound",
     "PosetBalance.series_parallel_gap_theorem",
     "PosetBalance.tFamilyCompositions_count_eq_narayanaA_sub_one",

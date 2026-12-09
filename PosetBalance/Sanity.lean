@@ -117,6 +117,20 @@ theorem extCount_parallelSum_nonvacuous :
   ⟨Fin 1, Fin 1, inferInstance, inferInstance, inferInstance, inferInstance,
     FinPoset.singleton, FinPoset.singleton, trivial⟩
 
+theorem pairBalance_ordinalSum_inl_nonvacuous :
+    ∃ (V₁ : Type) (V₂ : Type) (_ : Fintype V₁) (_ : DecidableEq V₁)
+      (_ : Fintype V₂) (_ : DecidableEq V₂) (P : FinPoset V₁) (Q : FinPoset V₂)
+      (x : V₁) (y : V₁), True :=
+  ⟨Fin 3, Fin 1, inferInstance, inferInstance, inferInstance, inferInstance,
+    posetT, FinPoset.singleton, 0, 1, trivial⟩
+
+theorem pairBalance_parallelSum_inl_nonvacuous :
+    ∃ (V₁ : Type) (V₂ : Type) (_ : Fintype V₁) (_ : DecidableEq V₁)
+      (_ : Fintype V₂) (_ : DecidableEq V₂) (P : FinPoset V₁) (Q : FinPoset V₂)
+      (x : V₁) (y : V₁), True :=
+  ⟨Fin 3, Fin 1, inferInstance, inferInstance, inferInstance, inferInstance,
+    posetT, FinPoset.singleton, 0, 1, trivial⟩
+
 theorem all_a_ge_4_beta_mode_bound_nonvacuous :
     ∃ (a : ℕ) (b : ℕ) (i : ℕ) (_ : 4 ≤ a) (_ : max a 31 ≤ b)
       (_ : max 2 ((a + 1) / 2 - 2) ≤ i) (_ : i ≤ min (a - 1) ((a + 1) / 2 + 2)),

@@ -3012,6 +3012,16 @@
       "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 2 ≤ D → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → ∀ {x y w : V}, P.incomp x y → 0 < PosetBalance.tripleBefore P y w x → (PosetBalance.oneNbhdDeletionSet P x y w).card ≤ D ∧ PosetBalance.extCount P ≤ PosetBalance.totalSlotBound D * PosetBalance.tripleBefore P y w x ∧ 1 / (↑(PosetBalance.totalSlotBound D) : ℚ) ≤ (↑(PosetBalance.tripleBefore P y w x) : ℚ) / (↑(PosetBalance.extCount P) : ℚ)"
     },
     {
+      "name": "PosetBalance.pairBalance_ordinalSum_inl",
+      "statement": "∀ {V₁ : Type u} {V₂ : Type v} [inst : Fintype V₁] [inst_1 : DecidableEq V₁] [inst_2 : Fintype V₂] [inst_3 : DecidableEq V₂] (P : PosetBalance.FinPoset V₁) (Q : PosetBalance.FinPoset V₂) (x y : V₁), PosetBalance.pairBalance (P.ordinalSum Q) (Sum.inl x) (Sum.inl y) = PosetBalance.pairBalance P x y",
+      "statement_sha256": "583b69eb11a48793b4c2b12ca0fb1d9dfa153384c743479447008edeabc496b8"
+    },
+    {
+      "name": "PosetBalance.pairBalance_parallelSum_inl",
+      "statement": "∀ {V₁ : Type u} {V₂ : Type v} [inst : Fintype V₁] [inst_1 : DecidableEq V₁] [inst_2 : Fintype V₂] [inst_3 : DecidableEq V₂] (P : PosetBalance.FinPoset V₁) (Q : PosetBalance.FinPoset V₂) (x y : V₁), PosetBalance.pairBalance (P.parallelSum Q) (Sum.inl x) (Sum.inl y) = PosetBalance.pairBalance P x y",
+      "statement_sha256": "1e0919ad4edfefb4abdfab9d14affa486fd94a85970bf0ffd2112cfb1b058b23"
+    },
+    {
       "cast_targets": [
         "Nat.cast : ℕ → ℚ"
       ],
