@@ -4068,13 +4068,15 @@ private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
 /-- **Pure-Kernel ACPP Canopy Cut, Tail Concentration, Conditional Height Loss, and `2b - 1 ≥ (1 - η) G`
 (`acpp_canopy_cond_height_loss`)**:
 Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P dev win`, a height-sorted
-enumeration `v_ord` with maximal adjacent gap `G > 0` attained at `(u, v) = (v_ord k₀, v_ord (k₀ + 1))`,
-low balance `δ(P) ≤ e⁻¹ - τ`, and ANY cut length `ℓ > 0`, integer `j₀` with `j₀ G ≤ ℓ`, and free
-parameter `η ∈ (0, 1)` satisfying `canopyConcentrationAt G τ j₀ < η² τ² / (1 + η² τ²)`, constructs
-the genuine canopy-cut extension poset `Q` on `P` and proves in pure-kernel Lean 4:
-1. `Q` extends `P` with exact conditioning event `E = linearExtensions Q`;
+enumeration `v_ord` with maximal adjacent gap `G > 0` attained at `(u, v) = (v_ord k₀, v_ord (k₀ + 1))`
+(`k₀ + 1 < |V|`), real parameters `τ > 0`, `0 < η < 1`, and cut length `ℓ > 0`, a nonnegative integer
+`j₀ : ℕ` with `(j₀ : ℝ) * G ≤ ℓ`, low balance `(posetBalance P : ℝ) ≤ e⁻¹ - τ`, and the concentration
+certificate `canopyConcentrationAt G τ j₀ < η² τ² / (1 + η² τ²)`, constructs the genuine canopy-cut
+extension poset `Q` on `P` and canopy antichain `B` of `P` (with `I = {z : h_P(z) ≤ h_P(u)}`) and
+proves in pure-kernel Lean 4:
+1. `Q` extends `P` with exact conditioning event `E = linearExtensions Q` and `0 < extCount Q`;
 2. `1 - extCount Q / extCount P ≤ canopyConcentrationAt G τ j₀` (ACPP Lemmas 6.5–6.7);
-3. Conditional height loss: `∀ s ∈ I, ∀ t ∈ J, (1 - η) G ≤ h_Q(t) - h_Q(s)` (free-`η` ACPP Lemma 6.4);
+3. Conditional height loss: `∀ s ∈ I, ∀ t ∈ V \ I, (1 - η) G ≤ h_Q(t) - h_Q(s)` (free-`η` ACPP Lemma 6.4);
 4. Canopy antichain `B` of `P` with `(1 - η) G ≤ 2 |B| - 1` and `h_P`-span `≤ ℓ` (free-`η` ACPP Prop. 6.3). -/
 theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
@@ -4460,9 +4462,9 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
 
 /-- **Pure-Kernel Adjacent-Pair Transfer from Canopy Antichain Back to `P`
 (`acpp_canopy_antichain_pair_transfer`)**:
-Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P dev win`, parameters satisfying
-`0 < (1 - η)² G² - 1` (together with `0 < G`, `0 < τ`, `0 < c_ell`, `0 < η < 1`), and ANY antichain
-`B` of `P` with `2 ≤ |B|`, `(1 - η) G ≤ 2 |B| - 1`, and `h_P`-span `≤ c_ell G (log G)² / τ²`,
+Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P dev win`, real parameters satisfying
+`0 < τ`, `η < 1`, `1 < G`, and `0 < (1 - η)² G² - 1`, and ANY `P`-antichain `B` with `2 ≤ |B|`,
+`(1 - η) G ≤ 2 |B| - 1`, and `h_P`-span `∀ x ∈ B, ∀ y ∈ B, h_P(y) - h_P(x) ≤ c_ell G (log G)² / τ²`,
 sorts `B` by `avgRank0 P`, applies `exists_adjacent_antichain_pair_bound` (weighted telescoping)
 and ACPP Lemmas 5.2–5.3, and produces an actual incomparable pair `(x, y)` in `B` satisfying
 `e⁻¹ - canopyDeficit G τ c_ell η ≤ pairBalance P x y ≤ posetBalance P`. -/
@@ -4587,13 +4589,15 @@ theorem acpp_canopy_antichain_pair_transfer {V : Type u} [Fintype V] [DecidableE
   exact ⟨x i₁, huB, x i₂, hwB, hinc, hpb_ge, hpos_ge⟩
 
 /-- **Unified Pure-Kernel Large-Width Canopy Dichotomy (`acpp_large_width_canopy_lower_bound`)**:
-For ANY canopy parameter tuple `(K, G₀, τ, c_ell, η)` satisfying the scalar canopy certificates
-(`2√3 G₀ / τ ≤ K`, `canopyConcentrationAt G τ j₀ < η² τ² / (1 + η² τ²)`,
-`canopyDeficit G τ c_ell η < τ`, and `1 < (1 - η) G` for all `G ≥ G₀`), proves from the
-parameter-free atomic external order-polytope inequalities `ACPPOrderPolytopeHyp P dev win`
-that either `posetWidthLe P K` or `Real.exp (-1) - τ < posetBalance P`. Wires ACPP Prop. 6.1,
-`acpp_canopy_cond_height_loss`, and `acpp_canopy_antichain_pair_transfer` end-to-end in pure-kernel
-Lean 4 for both Corollary 6's base regimes and Theorem 7's tightened regimes. -/
+For ANY integer `K ≥ 1` and real parameters `0 < τ < e⁻¹`, `0 < η < 1`, `0 < c_ell`, `1 < G₀`
+satisfying `2√3 G₀ / τ ≤ K` and the uniform `∀ G ≥ G₀` canopy certificates — namely, a nonnegative
+integer cut witness `∃ j₀ : ℕ` with cut-length bound `(j₀ : ℝ) * G ≤ c_ell * G * (log G)² / τ²`
+and concentration bound `canopyConcentrationAt G τ j₀ < η² τ² / (1 + η² τ²)`, together with
+`canopyDeficit G τ c_ell η < τ` and `1 < (1 - η) G` — proves from the parameter-free atomic external
+order-polytope inequalities `ACPPOrderPolytopeHyp P dev win` that either `posetWidthLe P K` or
+`Real.exp (-1) - τ < posetBalance P`. Wires ACPP Prop. 6.1, `acpp_canopy_cond_height_loss`, and
+`acpp_canopy_antichain_pair_transfer` end-to-end in pure-kernel Lean 4 for both Corollary 6's base
+regimes and Theorem 7's tightened regimes. -/
 theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
     (hOP : ACPPOrderPolytopeHyp P dev win)
@@ -4870,20 +4874,25 @@ private theorem seven_le_akRangeL_E_BFT_at (K2 : ℕ) :
   omega
 
 /-- **Conditional Global BFT Tower Assembly (Theorem 7(2) Three-Way Global Case Split)**:
-Assembles the full global case split inside pure-kernel Lean 4 for any finite non-chain poset `P`
-at the tightened Theorem 7 BFT parameter tuple `(K_BFT_dagger, G₀ = 40,800,000, L_BFT_dagger)`:
+Assembles the full three-way global case split inside pure-kernel Lean 4 for any finite non-chain
+poset `P` at the tightened Theorem 7 BFT parameter tuple `(K_BFT_dagger, G₀ = 40,800,000, L_BFT_dagger)`
+to establish `cBFT + etaDagger L_BFT_dagger < posetBalance P`:
 1. Large width (`¬ posetWidthLe P K_BFT_dagger`): wires `tightened_canopy_uniform` and
    `acpp_large_width_canopy_lower_bound` directly from the parameter-free atomic order-polytope
    inequalities `ACPPOrderPolytopeHyp P dev win` (proving Prop. 6.1, Lemmas 6.5–6.7, conditional
-   height loss, `2b - 1 ≥ (1 - η) G`, and adjacent-pair transfer back to `P` in pure-kernel Lean 4);
-2. Bounded width (`posetWidthLe P K_BFT_dagger`) with `posetBalance P ≤ 5 / 18`: wires
+   height loss, `2b - 1 ≥ (1 - η) G`, and adjacent-pair transfer back to `P` in pure-kernel Lean 4)
+   to obtain `cBFT + etaDagger L_BFT_dagger < cBFT + 1 / 1024 < cBFT + 1 / 700 < e⁻¹ - 90057/1000000 < δ(P)`;
+2. Bounded width (`posetWidthLe P K_BFT_dagger`) with `posetBalance P > 5 / 18`: closes directly
+   by the numerical comparison `cBFT + etaDagger L_BFT_dagger < cBFT + 1 / 1024 < 5 / 18 < δ(P)`;
+3. Bounded width (`posetWidthLe P K_BFT_dagger`) with `posetBalance P ≤ 5 / 18`: wires
    `ak25b_range_bridge_specializations` under the hypothesized quantitative instantiation
    `AK25bQuantitativeHyp` of AK25b Theorem 3.2 to bound `∀ v, incompDeg P v ≤ L_BFT_dagger`,
    then applies `acpp_small_range_poset_bridge` at `D = L_BFT_dagger ≥ 7` under
-   `ACPPExtremalTripleHyp` (eliminating any redundant `D ≤ 6` premise);
-3. Wires `eps_dagger_three_level_tower` to conclude both
-   `cBFT + etaDagger L_BFT_dagger < posetBalance P` and
-   `cBFT + 1 / 2 ^ (2 ^ (2 ^ 66)) < posetBalance P`. -/
+   `ACPPExtremalTripleHyp` (eliminating any redundant `D ≤ 6` premise).
+After the three-way case split, applies the common tower conversion `eps_dagger_three_level_tower`
+(`1 / 2 ^ (2 ^ (2 ^ 66)) < etaDagger L_BFT_dagger`) to conclude both
+`cBFT + etaDagger L_BFT_dagger < posetBalance P` and
+`cBFT + 1 / 2 ^ (2 ^ (2 ^ 66)) < posetBalance P`. -/
 theorem global_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
     (hnc : ∃ x y : V, P.incomp x y)
@@ -4938,18 +4947,23 @@ theorem global_bft_tower_conditional_assembly {V : Type u} [Fintype V] [Decidabl
   · linarith
 
 /-- **Corollary 6 Base-Parameter Global Case-Split Assembly (`global_base_bft_tower_conditional_assembly`)**:
-Assembles the full global case split inside pure-kernel Lean 4 for any finite non-chain poset `P`
-at Corollary 6's base BFT parameter tuple `(K_BFT, G₀ = (19 / 7)^22, L_BFT)`:
+Assembles the full three-way global case split inside pure-kernel Lean 4 for any finite non-chain
+poset `P` at Corollary 6's base BFT parameter tuple `(K_BFT, G₀ = (19 / 7)^22, L_BFT)` to
+establish `cBFT + etaStar L_BFT < posetBalance P`:
 1. Large width (`¬ posetWidthLe P K_BFT`): wires `base_canopy_uniform` and
    `acpp_large_width_canopy_lower_bound` from the parameter-free atomic order-polytope
-   inequalities `ACPPOrderPolytopeHyp P dev win`;
-2. Bounded width (`posetWidthLe P K_BFT`) with `posetBalance P ≤ 5 / 18`: wires
+   inequalities `ACPPOrderPolytopeHyp P dev win` to obtain
+   `cBFT + etaStar L_BFT < cBFT + 1 / 1024 < cBFT + 1 / 700 < e⁻¹ - 9/100 < δ(P)`;
+2. Bounded width (`posetWidthLe P K_BFT`) with `posetBalance P > 5 / 18`: closes directly by the
+   numerical comparison `cBFT + etaStar L_BFT < cBFT + 1 / 1024 < 5 / 18 < δ(P)`;
+3. Bounded width (`posetWidthLe P K_BFT`) with `posetBalance P ≤ 5 / 18`: wires
    `ak25b_range_bridge_specializations` under the hypothesized quantitative instantiation
    `AK25bQuantitativeHyp` of AK25b Theorem 3.2 to bound `∀ v, incompDeg P v ≤ L_BFT`,
-   then applies `acpp_small_range_poset_bridge` at `D = L_BFT ≥ 7` under `ACPPExtremalTripleHyp`;
-3. Wires `eps_star_three_level_tower_and_refute_two_level` to conclude both
-   `cBFT + etaStar L_BFT < posetBalance P` and
-   `cBFT + 1 / 2 ^ (2 ^ (2 ^ 79)) < posetBalance P`. -/
+   then applies `acpp_small_range_poset_bridge` at `D = L_BFT ≥ 7` under `ACPPExtremalTripleHyp`.
+After the three-way case split, applies the common tower conversion
+`eps_star_three_level_tower_and_refute_two_level` (`1 / 2 ^ (2 ^ (2 ^ 79)) < etaStar L_BFT`) to
+conclude both `cBFT + etaStar L_BFT < posetBalance P` and
+`cBFT + 1 / 2 ^ (2 ^ (2 ^ 79)) < posetBalance P`. -/
 theorem global_base_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
     (hnc : ∃ x y : V, P.incomp x y)

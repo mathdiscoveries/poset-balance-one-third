@@ -10,10 +10,12 @@ public import PosetBalance
 /-!
 # Kernel Type and Axiom Verification Audit for `PosetBalance`
 
-Verifies via `#check` and `#print axioms` that 607 named public declarations (structures,
-inductives, definitions, instances, calibration witnesses, fiber maps, and theorems, excluding
-auto-generated structure projections) spanning the fourteen implementation modules of `PosetBalance`
-compile cleanly and depend only on standard axioms (`propext`, `Classical.choice`, `Quot.sound`; Sanity checked separately).
+Verifies via 607 explicit `#check` and `#print axioms` queries (covering named declarations across
+the fourteen implementation modules of `PosetBalance`, excluding compiler-generated structure
+projections and recursors such as `PosetBalance.SPPoset.rec`; `Sanity.lean` is checked separately)
+that these declarations compile cleanly and depend only on standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`). `Challenge.lean` intentionally holds 69 Palomar Comparator proof
+placeholders, while `Solution.lean` and the audited library use standard axioms only.
 Generated and checked by AI systems.
 -/
 
@@ -652,7 +654,7 @@ Generated and checked by AI systems.
 #check @PosetBalance.fibPoset_boundary_slaveSets
 #check @PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary
 
--- Axiom checks across the 607 named public declarations listed above (structures, inductives, definitions, instances, calibration witnesses, fiber maps, and theorems across the 14 implementation modules, excluding auto-generated structure projections; Sanity checked separately)
+-- 607 explicit `#print axioms` queries matching the `#check` queries listed above (spanning the 14 implementation modules, excluding compiler-generated structure projections and recursors such as `PosetBalance.SPPoset.rec`; Sanity checked separately)
 #print axioms PosetBalance.FinPoset
 #print axioms PosetBalance.FinPoset.ofPartialOrder
 #print axioms PosetBalance.FinPoset.ofPartialOrder_lt

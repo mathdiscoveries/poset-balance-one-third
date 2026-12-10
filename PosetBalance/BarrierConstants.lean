@@ -2223,12 +2223,18 @@ structure AK25bQuantitativeHyp {V : Type u} [Fintype V] [DecidableEq V]
               (∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ))))
 
 /-- **AK25b Quarter-Pair Conditional Deductions (`ak25b_quarter_pair_range_bound`)**:
-Cleanly separates all pure-kernel conditional deductions from `AK25bQuantitativeHyp`:
-given `A' ⊆ A₀`, exact integer guards `|A₀| ≤ 2 |A'|` and `|B₀| ≤ 2 |B'|`, span enclosure
-`B' ⊆ I_B`, `(1/4)`-pair bound `|I_A| * |I_B| ≤ 4 * |A'| * |B'|`, per-element variance bound
-`Var_P(x) ≤ 603 / ε₁²`, conditioning bound `(1/2) ∑_{A'} Var_Q ≤ ∑_{A'} Var_P`, and the §4
-heavy-mode dichotomy when `2 * akKML E < |B'|`, proves in pure-kernel Lean 4:
-`A'.Nonempty`, `B'.Nonempty`, `|I_A| ≤ 4 |A'|`, `|B₀| ≤ 2 |I_B|`, and `|B₀| ≤ 4 * akKML E`. -/
+Cleanly separates the standalone pure-kernel conditional deductions from the enclosing
+`AK25bQuantitativeHyp` witness. Given finite posets `P, Q` on `V`, finsets `A₀, B₀, A', B', I_A, I_B`,
+calibrated variance parameters `0 < ε₁ ≤ 1` (`ε₁ : ℚ`) and `E : ℕ` with `1680 / ε₁ ≤ E`,
+nonemptiness `A₀.Nonempty`, cardinality order `|A₀| ≤ |B₀|`, subset and exact integer half-size
+guards `A' ⊆ A₀`, `|A₀| ≤ 2 |A'|`, `|B₀| ≤ 2 |B'|`, span enclosure `B' ⊆ I_B`, `(1/4)`-pair bound
+`|I_A| * |I_B| ≤ 4 * |A'| * |B'|`, per-element variance bound `∀ x ∈ A₀, Var_P(x) ≤ 603 / ε₁²`,
+conditioning variance bound `(1/2) ∑_{x ∈ A'} Var_Q(x) ≤ ∑_{x ∈ A'} Var_P(x)`, and the §4
+heavy-mode dichotomy triggered when `2 * akKML E < |B'|`, proves in pure-kernel Lean 4:
+`A'.Nonempty`, `B'.Nonempty`, `|I_A| ≤ 4 |A'|`, `|B₀| ≤ 2 |I_B|`, and `|B₀| ≤ 4 * akKML E`.
+(In `ak25b_quantitative_range_bridge`, the enclosing `AK25bQuantitativeHyp` witness additionally
+supplies `B' ⊆ B₀`, `A' ⊆ I_A`, and `Q`-incomparability between `I_A` and `I_B`, which are not
+required as standalone hypotheses of this theorem.) -/
 theorem ak25b_quarter_pair_range_bound {V : Type u} [Fintype V] [DecidableEq V]
     (P Q : FinPoset V) (A₀ B₀ A' B' I_A I_B : Finset V) {ε₁ : ℚ} {E : ℕ}
     (hε₁_pos : 0 < ε₁) (hε₁_le : ε₁ ≤ 1)

@@ -43,10 +43,12 @@ Generated and checked by AI systems.
    - Inductive proof for **all $n$ and $i$** (`2 * i + 2 ≤ n`) of the exact Vajda–Lucas identity
      $5 F_{i + 1} F_{n - 1 - i} = L_n - (-1)^{i + 1} L_{n - 2 - 2i}$ (`vajda_lucas_identity`) and
      strict interior inequality $F_{i + 1} F_{n - 1 - i} < F_{n - 1}$ for $1 \le i \le n - 3$.
-   - Genuine finite poset `fibPoset n` on `Fin n` ($i <_{F_n} j \iff i + 2 \le j$), proving for all $n$
-     that `extCount (fibPoset n) = Nat.fib (n + 1)`, exact adjacent `pairBefore` and `pairBalance`
-     formulas, and boundary extremality $\delta(F_n) = \frac{F_{n - 1}}{F_{n + 1}} \ge \frac{1}{3}$
-     ($\ge \frac{3}{8}$ for $n \ge 4$).
+   - Genuine finite poset `fibPoset n` on `Fin n` ($i <_{F_n} j \iff i + 2 \le j$), proving
+     `extCount (fibPoset n) = Nat.fib (n + 1)` for all $n \ge 0$, exact adjacent `pairBefore` for
+     all $i + 1 < n$, exact order-ideal count $|\mathcal{J}(F_n)| = 2n$ for all $n \ge 1$, and
+     for all $n \ge 3$ the exact adjacent `pairBalance` formula (for $i + 1 < n$), boundary slave
+     sets $S_{F_n}(0, 1) = \{2\}$ and $S_{F_n}(1, 0) = \varnothing$, and unique boundary extremality
+     $\delta(F_n) = \frac{F_{n - 1}}{F_{n + 1}} \ge \frac{1}{3}$ ($\ge \frac{3}{8}$ for $n \ge 4$).
 -/
 
 @[expose] public section
