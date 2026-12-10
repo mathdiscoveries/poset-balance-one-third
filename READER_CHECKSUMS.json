@@ -19,15 +19,6 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "PosetBalance/BarrierConstants.lean",
-      "source_sha256": "8ade7afe4782f967d43b5f4475082e289e0ced7dee60de74d2ba03058a7b4278",
-      "source_lines": 2400,
-      "reader_sha256": "8ade7afe4782f967d43b5f4475082e289e0ced7dee60de74d2ba03058a7b4278",
-      "reader_lines": 2400,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "f9a974ee027b83ee90da49a9e4846847a91902e995765fa562d1210a40e53cfa"
-    },
-    {
       "path": "PosetBalance/fidelity.json",
       "source_sha256": "88ec0db830215454ab2e27eef13320b6c2482a08cf9e6a561c5d423697931833",
       "source_lines": 1993,
@@ -47,7 +38,7 @@
       "path": "README.md",
       "source_sha256": "4c2db8d5ede29a9c9c90af1da9ea57be5e06a0ddafac2d4d5fe377583e30ad97",
       "source_lines": 41,
-      "reader_sha256": "77ce3a8c321aac98a1df649c6ad2e9b82efc2b99293abe8cb583fe4d86572d71",
+      "reader_sha256": "b2063bec5076e41a81f061438dd83a0b4b4814f7b1e55332f059a44e2ebfae81",
       "reader_lines": 43,
       "summary": "reader checksum note added"
     },
