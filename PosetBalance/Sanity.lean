@@ -15,16 +15,22 @@ set_option autoImplicit false
 # Kernel-Checked Sanity Tests, Non-Vacuity Witnesses, and Negative Mutations
 
 Every test in this file is a named `theorem` with zero `sorry` and zero `native_decide`:
-1. Canonical `∃ ..., True` non-vacuity witnesses for all parameterized `Challenge.lean` theorems
-   (with cited-stripped dual witnesses for `ak25b_quantitative_range_bridge`,
+1. Canonical `∃ ..., True` non-vacuity witnesses for all parameterized `Challenge.lean` theorems.
+   Of the four external theorem-parameter declarations registered in `fidelity.json`, two are
+   cited external-literature declarations (`KahnSaksRangeBound`, stripped rather than calibrated,
+   and `ACPPOrderPolytopeHyp`, stripped in the registered cited-stripped witnesses for
    `acpp_canopy_cond_height_loss`, `acpp_canopy_antichain_pair_transfer`,
    `acpp_large_width_canopy_lower_bound`, `global_bft_tower_conditional_assembly`, and
-   `global_base_bft_tower_conditional_assembly`; of the four cited external declarations registered
-   in `fidelity.json`, the closed `KahnSaksRangeBound` premise is stripped rather than calibrated).
+   `global_base_bft_tower_conditional_assembly`) and two are explicit conditional hypotheses
+   (`ACPPExtremalTripleHyp` and `AK25bQuantitativeHyp`, both retained in the registered
+   non-vacuity witnesses; `ak25b_quantitative_range_bridge_cited_nonvacuous` and the `_cited_ak_`
+   and `_cited_` variants on the global assemblies are auxiliary tests that omit those hypotheses,
+   distinct from the registered witnesses in `fidelity.json`).
 2. Affirmative and negative calibration theorems for `Challenge.lean` definitions and the three
    calibrated external predicates (`ACPPExtremalTripleHyp`, `ACPPOrderPolytopeHyp`,
-   `AK25bQuantitativeHyp`), including genuine order-polytope witnesses on `FinPoset.chain 2` and
-   `posetT`.
+   `AK25bQuantitativeHyp`), including abstract-predicate satisfiability calibration tests for
+   `ACPPOrderPolytopeHyp` on `FinPoset.chain 2` and `posetT` (using constant `dev` and `win` maps
+   rather than computing the geometric order-polytope quantities from the cited literature).
 3. Six negative-mutation checks paired with the paper's named checks (`mut-eta7-num`,
    `mut-tower-2level`, `mut-sp-gap-9-21`, `mut-slot-d2-7`, `mut-packing-hamming`, `mut-fib-interior`;
    each scoped as stated on its theorem) plus `mut_tower_dagger_2level_rejected` and `mut_sDagger_three_40_rejected`.
@@ -1483,6 +1489,7 @@ theorem ak25b_quantitative_range_bridge_nonvacuous :
     by norm_num, by norm_num, le_of_eq (E_BFT_at_exact_ceil 4).1.symm,
     posetWidthLe_posetT, by rw [posetBalance_posetT]; norm_num, posetT_ak25b_hyp, (0 : Fin 3), trivial⟩
 
+-- Auxiliary test omitting `AK25bQuantitativeHyp` (distinct from the registered witness `ak25b_quantitative_range_bridge_nonvacuous` above, which retains it).
 theorem ak25b_quantitative_range_bridge_cited_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
       (P : FinPoset V) (K : ℕ) (ε₀ : ℚ) (E : ℕ)
