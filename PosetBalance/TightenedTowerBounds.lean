@@ -412,9 +412,11 @@ theorem etaDagger_seven_ratios :
   rw [totalSlotBound_seven, sDagger_seven, etaACPP_seven]
   norm_num
 
-/-- **Theorem 7(1) Five-Branch $D \ge 7$ Tightened Envelope (`acpp_sharpened_eta_dagger_bound`)**:
-Across all $D \ge 7$ and all five BFT/ACPP branches with $r_D^\dagger = 1 / S^\dagger(D)$,
-$\delta > C_{\mathrm{BFT}} + \eta_D^\dagger$. -/
+/-- **Theorem 7(1) Scalar Five-Branch $D \ge 7$ Tightened Envelope (`acpp_sharpened_eta_dagger_bound`)**:
+For every $D \ge 7$ and every real $\delta$ satisfying the scalar premise `Theorem11CaseDagger D δ`
+with $r_D^\dagger = 1 / S^\dagger(D)$, proves $C_{\mathrm{BFT}} + \eta_D^\dagger < \delta$.
+For the conditional finite-poset application under $\pi(P) \le D$ and
+`1 / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P`, see `acpp_small_range_poset_bridge`. -/
 theorem acpp_sharpened_eta_dagger_bound (D : ℕ) (hD : 7 ≤ D) (δ : ℝ)
     (hbranch : Theorem11CaseDagger D δ) :
     cBFT + (etaDagger D : ℝ) < δ := by

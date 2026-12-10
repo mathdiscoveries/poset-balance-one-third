@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "PosetBalance",
   "spec_module": "Challenge",
-  "sources_sha256": "58c4a627a79958b24c30aed7e1e270f7b13c6865beca048b1512760b4a10563e",
+  "sources_sha256": "6a56e53c2430671394fbc67560648e82ce8631bade7b9c0601a1ec75e93556fe",
   "scope": "Statement fidelity of the 69 compared and six helper declarations against the primary claim ledger, the 116 packet definitions, witnesses, tests and 132 merged arithmetic or naming flags. Coverage is reported both by claim entry (headline compared theorems plus the external main result B03) and by numbered non-open result of draft 3.",
   "out_of_scope_note": "B03 is an external computation. Conjecture 1 remains open and is omitted from the denominator. The source classifications describe theorem parameters. No independent execution, literature verification or fresh kernel build was performed. Proposition 16 is in the paper denominator with certificate-only status. Conditional declarations count as Lean at their stated premises. Paper tiers describe whole numbered results.",
   "external_hypotheses": [

@@ -343,7 +343,11 @@ theorem caseD_d7_rigid_exact_root :
   unfold cBFTHi sqrt5Lo
   norm_num
 
-/-- The five exhaustive BFT triple-configuration branches of Theorem 1.1 for range $\pi(P) \le D$. -/
+/-- Five scalar BFT/ACPP balance branches paired with parameter $D$ (Cases A, B, C, Case D
+non-rigid with $r_D \le R \le 1$, and Case D rigid with $1 / (D + 1) \le M$). On finite posets
+with $\pi(P) \le D$, supplying one of these branches when $\delta(P) < 1 / 3$ is handled
+conditionally by `acpp_small_range_poset_bridge` under `ACPPExtremalTripleHyp P` (the reduction
+to a maximizing non-singleton component of the incomparability graph is not formalized in Lean). -/
 inductive Theorem11Case (D : ℕ) (δ : ℝ) : Prop where
   | caseA (h : (1 : ℝ) / 3 ≤ δ)
   | caseB (h : (1 : ℝ) / 3 ≤ δ)
@@ -352,9 +356,11 @@ inductive Theorem11Case (D : ℕ) (δ : ℝ) : Prop where
       (hS_hi : S < 4 / 5) (hquad : caseDQuad R S ≤ 0) (hδ : (S : ℝ) / 2 ≤ δ)
   | caseD_rigid (M : ℚ) (hM : (1 : ℚ) / (D + 1 : ℚ) ≤ M) (hδ : cBFT + (M : ℝ) / 6 ≤ δ)
 
-/-- **Theorem 1.1 Universal Branch Inequality (`acpp_sharpened_eta_bound`)**:
-Across **all** $D \ge 7$ and **all** five branches (Cases A, B, C, Case D non-rigid, Case D rigid),
-the guaranteed poset balance strictly exceeds $\frac{5 - \sqrt{5}}{10} + \eta_D^\star$. -/
+/-- **Theorem 4 Scalar Five-Branch Envelope (`acpp_sharpened_eta_bound`)**:
+For every $D \ge 7$ and every real $\delta$ satisfying the scalar premise `Theorem11Case D δ`
+(Cases A, B, C, Case D non-rigid, or Case D rigid), proves $\frac{5 - \sqrt{5}}{10} + \eta_D^\star < \delta$.
+For the conditional finite-poset application under $\pi(P) \le D$ and
+`1 / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P`, see `acpp_small_range_poset_bridge`. -/
 theorem acpp_sharpened_eta_bound (D : ℕ) (hD : 7 ≤ D) (δ : ℝ)
     (hbranch : Theorem11Case D δ) :
     cBFT + (etaStar D : ℝ) < δ := by

@@ -10,12 +10,13 @@ public import PosetBalance
 /-!
 # Kernel Type and Axiom Verification Audit for `PosetBalance`
 
-Verifies via 607 explicit `#check` and `#print axioms` queries (covering named declarations across
-the fourteen implementation modules of `PosetBalance`, excluding compiler-generated structure
-projections and recursors such as `PosetBalance.SPPoset.rec`; `Sanity.lean` is checked separately)
-that these declarations compile cleanly and depend only on standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`). `Challenge.lean` intentionally holds 69 Palomar Comparator proof
-placeholders, while `Solution.lean` and the audited library use standard axioms only.
+Verifies via 607 explicit `#check` commands and 607 paired explicit `#print axioms` commands
+(on the same 607 named declarations across the fourteen implementation modules of `PosetBalance`,
+excluding compiler-generated structure projections and recursors such as `PosetBalance.SPPoset.rec`;
+`Sanity.lean` is checked separately) that these declarations compile cleanly and depend only on
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `Challenge.lean` intentionally holds
+69 Palomar Comparator proof placeholders, while `Solution.lean` and the audited library use standard
+axioms only.
 Generated and checked by AI systems.
 -/
 
@@ -654,7 +655,7 @@ Generated and checked by AI systems.
 #check @PosetBalance.fibPoset_boundary_slaveSets
 #check @PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary
 
--- 607 explicit `#print axioms` queries matching the `#check` queries listed above (spanning the 14 implementation modules, excluding compiler-generated structure projections and recursors such as `PosetBalance.SPPoset.rec`; Sanity checked separately)
+-- 607 explicit `#print axioms` commands paired with the 607 `#check` commands listed above (on the same 607 named declarations spanning the 14 implementation modules, excluding compiler-generated structure projections and recursors such as `PosetBalance.SPPoset.rec`; Sanity checked separately)
 #print axioms PosetBalance.FinPoset
 #print axioms PosetBalance.FinPoset.ofPartialOrder
 #print axioms PosetBalance.FinPoset.ofPartialOrder_lt
