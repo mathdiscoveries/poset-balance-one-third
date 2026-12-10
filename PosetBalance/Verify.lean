@@ -11,9 +11,9 @@ public import PosetBalance
 # Kernel Type and Axiom Verification Audit for `PosetBalance`
 
 Verifies via `#check` and `#print axioms` that 607 named public declarations (structures,
-inductives, definitions, instances, calibration witnesses, fiber maps, and theorems)
-spanning the fourteen implementation modules of `PosetBalance` compile cleanly and depend
-only on standard axioms (`propext`, `Classical.choice`, `Quot.sound`; Sanity checked separately).
+inductives, definitions, instances, calibration witnesses, fiber maps, and theorems, excluding
+auto-generated structure projections) spanning the fourteen implementation modules of `PosetBalance`
+compile cleanly and depend only on standard axioms (`propext`, `Classical.choice`, `Quot.sound`; Sanity checked separately).
 Generated and checked by AI systems.
 -/
 
@@ -652,7 +652,7 @@ Generated and checked by AI systems.
 #check @PosetBalance.fibPoset_boundary_slaveSets
 #check @PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary
 
--- Axiom checks across all public declarations
+-- Axiom checks across the 607 named public declarations listed above (structures, inductives, definitions, instances, calibration witnesses, fiber maps, and theorems across the 14 implementation modules, excluding auto-generated structure projections; Sanity checked separately)
 #print axioms PosetBalance.FinPoset
 #print axioms PosetBalance.FinPoset.ofPartialOrder
 #print axioms PosetBalance.FinPoset.ofPartialOrder_lt

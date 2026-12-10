@@ -11,27 +11,28 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CITATION.cff",
-      "source_sha256": "08a652320fc98a43ba794c0f751b5e6d6a6406a79822aa9d0b53aa491002c50a",
-      "source_lines": 11,
-      "reader_sha256": "e76e62027cb1aba1161e9b5cfedbbb4b645e2946ba9d6fd31b69e23e81fd7ee7",
-      "reader_lines": 10,
-      "summary": "standalone reader metadata export"
+      "path": "PosetBalance/Verify.lean",
+      "source_sha256": "2b10bb10b6fa01dcc704a11f426b7a6b2950b9d9bd1e50f76488678a4a3ccddf",
+      "source_lines": 1262,
+      "reader_sha256": "2b10bb10b6fa01dcc704a11f426b7a6b2950b9d9bd1e50f76488678a4a3ccddf",
+      "reader_lines": 1262,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b871894bd4e84761c9f7a4b52ff2b33210b56a8990b77cb441d2791557f5f147"
     },
     {
       "path": "PosetBalance/fidelity.json",
       "source_sha256": "88ec0db830215454ab2e27eef13320b6c2482a08cf9e6a561c5d423697931833",
       "source_lines": 1993,
-      "reader_sha256": "f5bfe759348dc5e9df5d2c8649e42e11f9969f7a9e34712d3d18d0e5003e2cad",
+      "reader_sha256": "bbc69a99705bc4ee3396a9633cacd3e11a1606c124064e8da777e9485d4add7f",
       "reader_lines": 1587,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "PosetBalance/receipt.json",
-      "source_sha256": "5204fc824d305bb5f4af9a28653614555cdd4feed1b281d207a1737e69902c5f",
-      "source_lines": 11440,
-      "reader_sha256": "d4f82988f9263b857f3bd1fbc08cd252c1f3e42676726fe6d3ed0e73bb10c402",
-      "reader_lines": 10910,
+      "source_sha256": "f1b9ca728df1d0f333dbc4913319b043b4d60fac83e157468a61ef0d0da64ae1",
+      "source_lines": 11427,
+      "reader_sha256": "a0432087833df15e39aee5cc2a5d13a3d2bc7f04e6d1338dbaeea5393da1fbe6",
+      "reader_lines": 10893,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
@@ -41,6 +42,14 @@
       "reader_sha256": "b2063bec5076e41a81f061438dd83a0b4b4814f7b1e55332f059a44e2ebfae81",
       "reader_lines": 43,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "c0e7d1f8d10f9453db7ebfae407feb363bb583e8b562227f1f9af55f0f86254c",
+      "source_lines": 348,
+      "reader_sha256": "1a68c2546792ba63c96236a26b29a63fbfe15aa5b996b2b81e7c46f10048f385",
+      "reader_lines": 348,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",
