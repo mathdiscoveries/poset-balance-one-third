@@ -386,7 +386,7 @@ theorem sp_balance_eq_parallelSum_witness (P : SPPoset) (hpos : 0 < posetBalance
 
 /-- **Proposition 11 (Finiteness of $\delta(\mathcal{SP}) \cap (0, \frac{1}{2} - \varepsilon]$ under Kahn-Saks)**:
 Assuming `KahnSaksRangeBound`, for every $\varepsilon > 0$ the set
-$\{q \in \mathbb{Q} : \exists P \in \mathcal{SP},\; 0 < \delta(P) \le \frac{1}{2} - \varepsilon\}$ is finite. -/
+$\{q \in \mathbb{Q} : \exists P \in \mathcal{SP},\; 0 < \delta(P) \le \frac{1}{2} - \varepsilon \land q = \delta(P)\}$ is finite. -/
 theorem series_parallel_spectrum_below_half_finite (hKS : KahnSaksRangeBound)
     (ε : ℚ) (hε : 0 < ε) :
     Set.Finite {q : ℚ | ∃ P : SPPoset,

@@ -29,6 +29,15 @@
       "dossier_sha256": "3ea1d1c50a171d19149dfef0799831101c1f12d61b4a1f6cc734c38ba00764bf"
     },
     {
+      "path": "PosetBalance/SeriesParallelComplete.lean",
+      "source_sha256": "9fa6fdb6c8d321ea03ef8950aa83c7513573cdd6f7a21cb24e8c9650d6316701",
+      "source_lines": 1059,
+      "reader_sha256": "9fa6fdb6c8d321ea03ef8950aa83c7513573cdd6f7a21cb24e8c9650d6316701",
+      "reader_lines": 1059,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "48d7fccb935145164a7a00bbe2eb801fd00248626a5ffe23e2503893e45bd102"
+    },
+    {
       "path": "PosetBalance/TightenedTower.lean",
       "source_sha256": "c9ca7040acc430dab1cfe6bb649b1bd97a1f86608f5725de4c774f4b80f22350",
       "source_lines": 5033,
@@ -59,15 +68,15 @@
       "path": "PosetBalance/fidelity.json",
       "source_sha256": "88ec0db830215454ab2e27eef13320b6c2482a08cf9e6a561c5d423697931833",
       "source_lines": 1993,
-      "reader_sha256": "9d8d999b1c682cc10489ae8d35f44d053c6f59f0c6d099cbc1b0a7089e100fae",
+      "reader_sha256": "3fbe9f49c55b78a75c2f4548955ffd3cd718c67b34af94059a516701aaf33040",
       "reader_lines": 1587,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "PosetBalance/receipt.json",
-      "source_sha256": "dc34a2611ae808ac83a425bbb1d51b33849cf1804d8fdf9e5e31db9bab0a967f",
-      "source_lines": 11431,
-      "reader_sha256": "8311a91f9d769a18e1ec3faaa01e80ff549d79f0ead44cff7b68ecbfa6f213c6",
+      "source_sha256": "fa3f5ea2284fdd41769119a8c95d226aabd2166077bca27c62d9b482f7002456",
+      "source_lines": 11430,
+      "reader_sha256": "622175ad1e11fccdc8932a1806101a8eab794027ce5c33c1bf17b58d58e820cd",
       "reader_lines": 10893,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
