@@ -11,67 +11,12 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "PosetBalance/BarrierConstants.lean",
-      "source_sha256": "b0202c6d9f9af4f0da7cbec403b630425345d49eb8d2ca06e25e9c86e056ad5c",
-      "source_lines": 2412,
-      "reader_sha256": "b0202c6d9f9af4f0da7cbec403b630425345d49eb8d2ca06e25e9c86e056ad5c",
-      "reader_lines": 2412,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "8ade7afe4782f967d43b5f4475082e289e0ced7dee60de74d2ba03058a7b4278"
-    },
-    {
-      "path": "PosetBalance/PackingFibonacci.lean",
-      "source_sha256": "4e760a4448c1c53d9d4620f322323a6564d6b331fa0cae7b45510f6e54bd8ca7",
-      "source_lines": 2122,
-      "reader_sha256": "4e760a4448c1c53d9d4620f322323a6564d6b331fa0cae7b45510f6e54bd8ca7",
-      "reader_lines": 2122,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "3ea1d1c50a171d19149dfef0799831101c1f12d61b4a1f6cc734c38ba00764bf"
-    },
-    {
-      "path": "PosetBalance/Sanity.lean",
-      "source_sha256": "62c2c53ffe6591faee00ff03f897da9ec397f02ec8558cc20a5413b8c5f6b1d2",
-      "source_lines": 2614,
-      "reader_sha256": "62c2c53ffe6591faee00ff03f897da9ec397f02ec8558cc20a5413b8c5f6b1d2",
-      "reader_lines": 2614,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "bb9b40588aca932ff49d66b6ac451ef56e9b6ccb6cd01ada18db1193a293e9e6"
-    },
-    {
-      "path": "PosetBalance/SeriesParallelComplete.lean",
-      "source_sha256": "9fa6fdb6c8d321ea03ef8950aa83c7513573cdd6f7a21cb24e8c9650d6316701",
-      "source_lines": 1059,
-      "reader_sha256": "9fa6fdb6c8d321ea03ef8950aa83c7513573cdd6f7a21cb24e8c9650d6316701",
-      "reader_lines": 1059,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "48d7fccb935145164a7a00bbe2eb801fd00248626a5ffe23e2503893e45bd102"
-    },
-    {
-      "path": "PosetBalance/TightenedTower.lean",
-      "source_sha256": "c9ca7040acc430dab1cfe6bb649b1bd97a1f86608f5725de4c774f4b80f22350",
-      "source_lines": 5033,
-      "reader_sha256": "c9ca7040acc430dab1cfe6bb649b1bd97a1f86608f5725de4c774f4b80f22350",
-      "reader_lines": 5033,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6b642cd4cb94b5d55af29d1c3501ce70eb44fd0210fa199743b97a85b1357cb4"
-    },
-    {
-      "path": "PosetBalance/TightenedTowerBounds.lean",
-      "source_sha256": "9b83cf5d22e8db9a19e74ed34f0d0e8820125f45cfc58f35f87784a6fbd61b2f",
-      "source_lines": 577,
-      "reader_sha256": "9b83cf5d22e8db9a19e74ed34f0d0e8820125f45cfc58f35f87784a6fbd61b2f",
-      "reader_lines": 577,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "1c0b3b19617e70981c5173d1e7ae152fc0c2bb0ba6206e1b7dadc784c4dc30a5"
-    },
-    {
-      "path": "PosetBalance/Verify.lean",
-      "source_sha256": "27a94163163616d7bd50ecf5faba240b522eafe15b8e989b3deac6eca3d2358a",
-      "source_lines": 1265,
-      "reader_sha256": "27a94163163616d7bd50ecf5faba240b522eafe15b8e989b3deac6eca3d2358a",
-      "reader_lines": 1265,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "b871894bd4e84761c9f7a4b52ff2b33210b56a8990b77cb441d2791557f5f147"
+      "path": "CITATION.cff",
+      "source_sha256": "08a652320fc98a43ba794c0f751b5e6d6a6406a79822aa9d0b53aa491002c50a",
+      "source_lines": 11,
+      "reader_sha256": "e76e62027cb1aba1161e9b5cfedbbb4b645e2946ba9d6fd31b69e23e81fd7ee7",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "PosetBalance/fidelity.json",
@@ -93,7 +38,7 @@
       "path": "README.md",
       "source_sha256": "71f19327a17cc9ace53a3f67d8739c7870eecf05a7066cfa827c341c7e53a4b9",
       "source_lines": 43,
-      "reader_sha256": "8e4c69887199c887eeb1ae22d6397db4e68d4f510096248441644e4c03fa903a",
+      "reader_sha256": "68f4dbfd23b248d386c3aedfeece806ba4527e619dc2cea169039e25e93dc84d",
       "reader_lines": 45,
       "summary": "reader checksum note added"
     },
