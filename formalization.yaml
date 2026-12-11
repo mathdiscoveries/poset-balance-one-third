@@ -36,7 +36,7 @@ sources:
     location: "https://mathdiscoveries.org/results/poset-balance-one-third"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states the results formalized here across 69 compared theorems (75 Spec theorems total in Challenge.lean including 6 foundational well-formedness helpers, plus 5 internal constant-arithmetic helper lemmas in the library; 607 explicit #print axioms queries in Verify.lean spanning the 14 implementation modules within the 19-file Lean package, with 276 public Sanity.lean theorems checked separately by the kernel; 11 of 15 non-open main results proved unconditionally and 3 of 15 conditionally (Proposition 11 given KahnSaksRangeBound; Corollary 6 and Theorem 7 given the ACPP/AK25b hypotheses), with Proposition 16 certified only outside Lean; pure-kernel canopy cut / height-loss / adjacent-pair transfer / large-width dichotomy from atomic ACPPOrderPolytopeHyp, base and tightened uniform G >= G_0 canopy certificates, adapted ACPP Claim 2.5 monotonicity / Claim 4.3 displacement, conditional quantitative AK25b quarter-pair / slope-growth / range bridges, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states the results formalized here across 69 compared theorems (75 Spec theorems total in Challenge.lean including 6 foundational well-formedness helpers, plus 5 internal constant-arithmetic helper lemmas in the library; 607 explicit #print axioms queries in Verify.lean spanning the 14 implementation modules within the 19-file Lean package, with 276 public Sanity.lean theorems checked separately by the kernel; 11 of 15 non-open main results (73%; 8 of 11 abstract claims, 73%) proved unconditionally in pure-kernel Lean 4, 2 of 15 (2 abstract) proved in Lean given the ACPP/AK25b hypotheses (Corollary 6 and Theorem 7), 1 of 15 (1 abstract) proved in Lean given the Kahn-Saks/AK25b range hypothesis KahnSaksRangeBound (Proposition 11), 1 of 15 (0 abstract) certified only outside Lean (Proposition 16), and 1 open conjecture (Conjecture 1, excluded from proved denominators); Theorem 4 (acpp_sharpened_eta_bound) is the five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally, while its consequence for actual posets is Corollary 6 via acpp_small_range_poset_bridge conditional on ACPPExtremalTripleHyp; sDagger_three holds by definition with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; pure-kernel canopy cut / height-loss / adjacent-pair transfer / large-width dichotomy from atomic ACPPOrderPolytopeHyp, base and tightened uniform G >= G_0 canopy certificates, adapted ACPP Claim 2.5 monotonicity / Claim 4.3 displacement, conditional quantitative AK25b quarter-pair / slope-growth / range bridges, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Balancing extensions in posets of large width"
     authors:
       - "M. Aires"
@@ -193,11 +193,59 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source whose Lemma 2.3 and Corollary 2.7 establish the lexicographic-sum extension-count and pair-balance invariance identities formalized in Proposition 8's four compared sum identities (extCount_ordinalSum, extCount_parallelSum, pairBalance_ordinalSum_inl, pairBalance_parallelSum_inl), distinct from the equality classification, enumeration, and sharp 8/21 gap (Prop. 8, Sec. 5)."
+  - title: "A finite partially ordered set and its corresponding set of permutations"
+    authors:
+      - "S. S. Kislitsyn"
+    id: "https://doi.org/10.1007/bf01111312"
+    type: paper
+    location: "Mathematical Notes of the Academy of Sciences of the USSR 4 (1968), 798–801"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Original formulation of the 1/3-2/3 conjecture (Secs. 1, 5)."
+  - title: "How good is the information theory bound in sorting?"
+    authors:
+      - "M. L. Fredman"
+    id: "https://doi.org/10.1016/0304-3975(76)90078-5"
+    type: paper
+    location: "Theoret. Comput. Sci. 1 (1976), 355–361; Zbl 0327.68056"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Independent formulation of the 1/3-2/3 conjecture (Secs. 1, 5)."
+  - title: "The 1/3-2/3 conjecture for 5-thin posets"
+    authors:
+      - "G. Brightwell"
+      - "C. Wright"
+    id: "https://doi.org/10.1137/0405037"
+    type: paper
+    location: "SIAM J. Discrete Math. 5 (1992), 467–474; Zbl 0777.06001"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Small-range D <= 5 baseline cited in Sec. 1 (Cor. 6) and Sec. 5."
+  - title: "Counting linear extension majority cycles in partially ordered sets on up to 13 elements"
+    authors:
+      - "K. De Loof"
+      - "B. De Baets"
+      - "H. De Meyer"
+    id: "https://doi.org/10.1016/j.camwa.2009.12.021"
+    type: paper
+    location: "Comput. Math. Appl. 59 (2010), 1541–1547"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Exhaustive n <= 13 linear-extension majority-cycle and balance baseline (Secs. 1, 5)."
+  - title: "Improving the 1/3-2/3 conjecture for width two posets"
+    authors:
+      - "A. Sah"
+    id: "https://doi.org/10.1007/s00493-020-4091-3"
+    type: paper
+    location: "Combinatorica 41 (2021), 99–126; Zbl 1474.06006"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Width-2 gap and thinness asymptotics context (Sec. 5)."
 
 related_formalizations: []
 
 status:
-  scope: "11 of 15 non-open main results unconditionally (including full Theorem 10 unlabeled isomorphism-class enumeration and Theorem 15 signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), 3 of 15 conditionally (Proposition 11 given KahnSaksRangeBound; Corollary 6 and Theorem 7 given the ACPP/AK25b hypotheses, through the global assemblies), with Proposition 16 certified only outside Lean; Lean also proves the shared original combinatorial, algebraic, real-analytic base and tightened uniform G >= G_0 canopy (with floor j_0), pure-kernel canopy cut / conditional height loss / adjacent-pair transfer / large-width dichotomy (C68-C70), adapted ACPP Claim 2.5 monotonicity / rigid-structure / Claim 4.3 displacement / M/6 glue, and quantitative AK25b quarter-pair (C67) / variance-to-range / slope-growth cap bridge components of Corollary 6 and Theorem 7, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes (unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md), across 69 compared theorems (75 Spec theorems total in Challenge.lean including 6 foundational helpers, plus 5 internal constant-arithmetic helper lemmas in the library; turan_karamata_chain_slot_bound is a theorem, not a definition) and 607 explicit #print axioms queries in Verify.lean spanning the 14 implementation modules (excluding compiler-generated projections and recursors such as PosetBalance.SPPoset.rec) within the 19-file (27,557-line) Lean package (293 theorem declarations in Sanity.lean: 276 public including 63 non-vacuity witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems) in pure-kernel Lean 4 + Mathlib (in Solution.lean and the audited library: 0 sorry, 0 native_decide, standard axioms only; Challenge.lean intentionally holds 69 Palomar Comparator proof placeholders)."
+  scope: "11 of 15 non-open main results unconditionally in Lean Kernel (73%; 8 of 11 abstract claims, 73%; including full Theorem 10 unlabeled isomorphism-class enumeration and Theorem 15 signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), 2 of 15 (2 abstract) Lean given ACPP/AK25b hypotheses (Corollary 6 and Theorem 7, through the global assemblies), 1 of 15 (1 abstract) Lean given Kahn-Saks/AK25b range (Proposition 11 given KahnSaksRangeBound), 1 of 15 (0 abstract) Cert Only outside Lean (Proposition 16), and 1 open (Conjecture 1, excluded from proved denominators). Theorem 4 (acpp_sharpened_eta_bound) is the five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally, while its consequence for actual posets is Corollary 6 via acpp_small_range_poset_bridge conditional on ACPPExtremalTripleHyp; sDagger_three holds by definition (42 hard-coded at D = 3) and turan_karamata_chain_slot_bound carries the D = 3 slot-bound content. Lean also proves the shared original combinatorial, algebraic, real-analytic base and tightened uniform G >= G_0 canopy (with floor j_0), pure-kernel canopy cut / conditional height loss / adjacent-pair transfer / large-width dichotomy (C68-C70), adapted ACPP Claim 2.5 monotonicity / rigid-structure / Claim 4.3 displacement / M/6 glue, and quantitative AK25b quarter-pair (C67) / variance-to-range / slope-growth cap bridge components of Corollary 6 and Theorem 7, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes (unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md), across 69 compared theorems (75 Spec theorems total in Challenge.lean including 6 foundational helpers, plus 5 internal constant-arithmetic helper lemmas in the library; turan_karamata_chain_slot_bound is a theorem, not a definition) and 607 explicit #print axioms queries in Verify.lean spanning the 14 implementation modules (excluding compiler-generated projections and recursors such as PosetBalance.SPPoset.rec) within the 19-file (27,557-line) Lean package (293 theorem declarations in Sanity.lean: 276 public including 63 non-vacuity witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems) in pure-kernel Lean 4 + Mathlib (in Solution.lean and the audited library: 0 sorry, 0 native_decide, standard axioms only; Challenge.lean intentionally holds 69 Palomar Comparator proof placeholders)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -235,7 +283,7 @@ alignment:
     - name: "extCount_posetF5_eq_slot_formula"
       informal: "Exact D = 2 evaluation on F_5: e(F_5) = 8 = 2(2 + 2)(2 + 1)^(2 - 2) (certifies the value e(F_5) = totalSlotBound 2 rather than sharpness of the universal D = 2 slot factor 8)."
     - name: "acpp_sharpened_eta_bound"
-      informal: "Theorem 4. For all D >= 7 and all five BFT/ACPP branches (Theorem11Case), delta > C_BFT + eta_D^*."
+      informal: "Theorem 4. Five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally: delta > C_BFT + eta_D^* (its consequence for actual posets is Corollary 6, via acpp_small_range_poset_bridge and conditional on ACPPExtremalTripleHyp)."
     - name: "L_one_third_lt_pow"
       informal: "Theorem 5 large-range 1/3 bound. L_{1/3} < 3^(13 K_{1/3}^2) and 13 K_{1/3}^2 < 6.51 * 10^26."
     - name: "L_BFT_tower_bounds"
@@ -249,7 +297,7 @@ alignment:
     - name: "etaDagger_strictAnti"
       informal: "Theorem 7(1). eta_D^dagger is strictly decreasing in D for all D >= 3."
     - name: "sDagger_three"
-      informal: "Theorem 7(1) at D = 3. S^dagger(3) = 42."
+      informal: "Theorem 7(1) at D = 3. S^dagger(3) = 42 (holds by definition with 42 hard-coded at D = 3; turan_karamata_chain_slot_bound carries the D = 3 slot-bound content)."
     - name: "sDagger_seven"
       informal: "Theorem 7(1) at D = 7. S^dagger(7) = 1,075,648."
     - name: "sDagger_eight"
@@ -331,7 +379,7 @@ alignment:
     - name: "acpp_rigid_displacement_imp_M_div_six"
       informal: "Corollary 6(1) & Theorem 7(1). For rational a < 1/3, 0 < M, and M <= a - (1 - a)(1 - 3a)/(1 - 2a), proves ACPP Lemma 4.2 M/6 recovery cBFT + M/6 < a."
     - name: "acpp_small_range_poset_bridge"
-      informal: "Corollary 6(1) & Theorem 7(1). For D >= 7, incompDeg(P, v) <= D for all v, and 1/3 <= posetBalance(P) or ACPPExtremalTripleHyp(P), proves cBFT + etaDagger(D) < posetBalance(P) and cBFT + etaStar(D) < posetBalance(P)."
+      informal: "Corollary 6(1) & Theorem 7(1). Poset consequence of Theorem 4's real-valued fiber envelope (and of Theorem 7(1)'s tightened envelope) conditional on ACPPExtremalTripleHyp: for D >= 7, incompDeg(P, v) <= D for all v, and 1/3 <= posetBalance(P) or ACPPExtremalTripleHyp(P), proves cBFT + etaDagger(D) < posetBalance(P) and cBFT + etaStar(D) < posetBalance(P)."
     - name: "spOfNonemptyBlocks_iso_iff"
       informal: "Theorem 10. Two canonical {1, T} ordinal sums are order-isomorphic iff their List Bool codes are equal."
     - name: "tFamily_existsUnique_canonical_iso"

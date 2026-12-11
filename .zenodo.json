@@ -6,7 +6,7 @@
     }
   ],
   "title": "Quantitative Barrier Sharpening, Series-Parallel Gap, Contested-Upset Packing, and Majority Cycles for the 1/3-2/3 Poset Balance Conjecture",
-  "description": "Lean 4 + Mathlib formalization (poset-balance-one-third; 11 of 15 non-open main results unconditionally and 3 of 15 conditionally (Proposition 11 given KahnSaksRangeBound; Corollary 6 and Theorem 7 given the ACPP/AK25b hypotheses), with Proposition 16 certified only outside Lean, plus the shared combinatorial, algebraic, pure-kernel canopy, adapted ACPP, conditional AK25b, tower, and conditional base and tightened BFT global assembly components of Corollary 6 and Theorem 7 across 69 compared theorems (75 Spec theorems in Challenge.lean) and 607 explicit #print axioms queries in PosetBalance/Verify.lean (paired with 607 #check commands on the same 607 named declarations across the 14 implementation modules), within a 19-file (27,557-line) Lean package; in the audited PosetBalance implementation library and its Solution.lean re-export: zero sorry, zero native_decide, and standard axioms only (the bundled receipt PosetBalance/receipt.json records the PosetBalance/Verify.lean implementation audit, excluding Solution.lean; Challenge.lean intentionally holds 69 Palomar Comparator specification sorry placeholders)). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (poset-balance-one-third; 11 of 15 non-open main results in Lean Kernel (73%; 8 of 11 abstract claims, 73%), 2 Lean given ACPP/AK25b hypotheses (Corollary 6 and Theorem 7; 2 abstract), 1 Lean given Kahn-Saks/AK25b range (Proposition 11 given KahnSaksRangeBound; 1 abstract), 1 Cert Only outside Lean (Proposition 16; 0 abstract), and 1 open (Conjecture 1, not counted); Theorem 4 (acpp_sharpened_eta_bound) is the five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally, while its consequence for actual posets is Corollary 6 via acpp_small_range_poset_bridge conditional on ACPPExtremalTripleHyp; sDagger_three holds by definition with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; plus the shared combinatorial, algebraic, pure-kernel canopy, adapted ACPP, conditional AK25b, tower, and conditional base and tightened BFT global assembly components of Corollary 6 and Theorem 7 across 69 compared theorems (75 Spec theorems in Challenge.lean) and 607 explicit #print axioms queries in PosetBalance/Verify.lean (paired with 607 #check commands on the same 607 named declarations across the 14 implementation modules), within a 19-file (27,557-line) Lean package; in the audited PosetBalance implementation library and its Solution.lean re-export: zero sorry, zero native_decide, and standard axioms only (the bundled receipt PosetBalance/receipt.json records the PosetBalance/Verify.lean implementation audit, excluding Solution.lean; Challenge.lean intentionally holds 69 Palomar Comparator specification sorry placeholders)). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -104,7 +104,32 @@
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "https://doi.org/10.1007/bf00333131",
+      "identifier": "10.1007/bf00333131",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/bf01111312",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0304-3975(76)90078-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1137/0405037",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.camwa.2009.12.021",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00493-020-4091-3",
       "relation": "references",
       "resource_type": "publication-article"
     }

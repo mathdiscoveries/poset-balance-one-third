@@ -130,7 +130,7 @@
     },
     {
       "id": "C14",
-      "informal_statement": "Theorem 7(1) at D = 3. S^dagger(3) = 42.",
+      "informal_statement": "Theorem 7(1) at D = 3. S^dagger(3) = 42 (holds by definition with 42 hard-coded at D = 3; turan_karamata_chain_slot_bound carries the D = 3 slot-bound content).",
       "lean_theorem": "PosetBalance.sDagger_three",
       "fidelity": "exact",
       "counts_as_lean": true,
