@@ -3,14 +3,6 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "08a652320fc98a43ba794c0f751b5e6d6a6406a79822aa9d0b53aa491002c50a",
-      "source_lines": 11,
-      "reader_sha256": "43c1e48f746f350a79ba90a5893d4c3465e1eb5a660d0db66d0ce59d2d411caf",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "PosetBalance/BarrierConstants.lean",
       "source_sha256": "b0202c6d9f9af4f0da7cbec403b630425345d49eb8d2ca06e25e9c86e056ad5c",
       "source_lines": 2412,
@@ -126,9 +118,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "01b075b7faa2f5e653ed935209a11b23abc8569aadb56c3f9e4235db6f0922a2",
+      "source_sha256": "2e15209af79a1351a2d0d74f2942bd23e763aac6024e363b846a8475f5529920",
       "source_lines": 417,
-      "reader_sha256": "a7584af1ddcb33c9209ce2189b13617a9d36103971d609e707eba5ea756d63bd",
+      "reader_sha256": "205725000a37c9bdbd61927e97ee63f2c0058f020778a9fcdc40cad54f5c2b34",
       "reader_lines": 415,
       "summary": "standalone reader metadata export"
     },
