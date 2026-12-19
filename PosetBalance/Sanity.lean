@@ -12,25 +12,28 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Kernel-Checked Sanity Tests, Non-Vacuity Witnesses, and Negative Mutations
+# Kernel-Checked Sanity Tests, Hypothesis-Satisfiability Witnesses, and Negative Mutations
 
 Every test in this file is a named `theorem` with zero `sorry` and zero `native_decide`:
-1. Canonical `∃ ..., True` non-vacuity witnesses for all parameterized `Challenge.lean` theorems.
-   Of the four external theorem-parameter declarations registered in `fidelity.json`, two are
-   cited external-literature declarations (`KahnSaksRangeBound`, stripped rather than calibrated,
-   and `ACPPOrderPolytopeHyp`, stripped in the registered cited-stripped witnesses for
-   `acpp_canopy_cond_height_loss`, `acpp_canopy_antichain_pair_transfer`,
-   `acpp_large_width_canopy_lower_bound`, `global_bft_tower_conditional_assembly`, and
-   `global_base_bft_tower_conditional_assembly`) and two are explicit conditional hypotheses
-   (`ACPPExtremalTripleHyp` and `AK25bQuantitativeHyp`, both retained in the registered
-   non-vacuity witnesses; `ak25b_quantitative_range_bridge_cited_nonvacuous` and the `_cited_ak_`
-   and `_cited_` variants on the global assemblies are auxiliary tests that omit those hypotheses,
-   distinct from the registered witnesses in `fidelity.json`).
-2. Affirmative and negative calibration theorems for `Challenge.lean` definitions and the three
-   calibrated external predicates (`ACPPExtremalTripleHyp`, `ACPPOrderPolytopeHyp`,
-   `AK25bQuantitativeHyp`), including abstract-predicate satisfiability calibration tests for
-   `ACPPOrderPolytopeHyp` on `FinPoset.chain 2` and `posetT` (using constant `dev` and `win` maps
-   rather than computing the geometric order-polytope quantities from the cited literature).
+1. Canonical `∃ ..., True` hypothesis-satisfiability witnesses for all parameterized `Challenge.lean` theorems.
+   Of the five external theorem-parameter declarations registered in `fidelity.json`, three are
+   cited external-literature declarations (`KahnSaksRangeBound`, concrete parameter-free
+   `ACPPOrderPolytopeHyp P`, and standalone `HaqiIdealHyp V`, stripped in the registered
+   cited-stripped witnesses for `haqi_ideal_gap_bound`, `acpp_canopy_cond_height_loss`,
+   `acpp_canopy_antichain_pair_transfer`, `acpp_large_width_canopy_lower_bound`, `cor6_large_*`,
+   `thm7_*`, and `global_*_any_nonchain`) and two are explicit conditional hypotheses
+   (`ACPPExtremalTripleCoreHyp` and `AK25bQuantitativeHyp`, both retained in the registered
+   hypothesis-satisfiability witnesses; `ak25b_quantitative_range_bridge_cited_nonvacuous` is an
+   auxiliary test that omits `AK25bQuantitativeHyp`, distinct from the registered witness in
+   `fidelity.json`).
+2. Affirmative and negative calibration theorems for all `Challenge.lean` definitions — including
+   exact concrete evaluations of `rankDiffVar`, `orderPolytopeVar`, `orderPolytopeDev`, and
+   `acppWindow` on `FinPoset.chain 2` and `posetT`, genuine concrete proofs of
+   `ACPPOrderPolytopeHyp (FinPoset.chain 2)` and `ACPPOrderPolytopeHyp posetT` with ZERO free
+   `dev`/`win` maps, and unconditional proofs of `HaqiIdealHyp (Fin 2)` and `HaqiIdealHyp (Fin 3)`
+   (note: because `ACPPOrderPolytopeHyp P` and `HaqiIdealHyp V` are universally valid external
+   literature theorems holding for all finite posets / finite types, their negative calibration
+   theorems verify consistency/non-overclaiming on `FinPoset.chain 2`, where `posetBalance = 0 < 1/3`).
 3. Six negative-mutation checks paired with the paper's named checks (`mut-eta7-num`,
    `mut-tower-2level`, `mut-sp-gap-9-21`, `mut-slot-d2-7`, `mut-packing-hamming`, `mut-fib-interior`;
    each scoped as stated on its theorem) plus `mut_tower_dagger_2level_rejected` and `mut_sDagger_three_40_rejected`.
@@ -44,7 +47,7 @@ namespace PosetBalance.Sanity
 
 open PosetBalance
 
-/-! ## Canonical Non-Vacuity Witnesses (`∃ ..., True`) for Parameterized Compared Theorems -/
+/-! ## Canonical Hypothesis-Satisfiability Witnesses (`∃ ..., True`) for Parameterized Compared Theorems -/
 
 theorem lt_irrefl_nonvacuous :
     ∃ (V : Type) (P : FinPoset V) (x : V), True :=
@@ -648,9 +651,59 @@ private theorem chain2_basic_eval :
     simp only [mem_linearExtensions, IsLinearExtension, hlt_iff]
   exact ⟨hext1, havg0, havg1, hbal0, hQ_eq⟩
 
+private theorem chain2_orderPolytope_eval :
+    rankDiffVar (FinPoset.chain 2) 0 1 = 0 ∧
+    orderPolytopeVar (FinPoset.chain 2) 0 1 = (1 : ℚ) / 2 ∧
+    acppWindow (FinPoset.chain 2) 0 = 1 ∧
+    acppWindow (FinPoset.chain 2) 1 = 1 := by
+  let id2 : Fin 2 ≃ Fin (Fintype.card (Fin 2)) := (finCongr (Fintype.card_fin 2)).symm
+  have h01 : (FinPoset.chain 2).lt 0 1 := show (0 : Fin 2) < 1 by decide
+  have hle_eq : linearExtensions (FinPoset.chain 2) = {id2} := by
+    ext σ
+    simp only [mem_linearExtensions, IsLinearExtension, Finset.mem_singleton]
+    constructor
+    · intro hσ
+      have hlt : (σ 0).val < (σ 1).val := Fin.lt_def.mp (hσ 0 1 h01)
+      have h1lt : (σ 1).val < 2 := by simpa [Fintype.card_fin] using (σ 1).isLt
+      apply Equiv.ext; intro x; apply Fin.ext
+      fin_cases x
+      · change (σ 0).val = 0; omega
+      · change (σ 1).val = 1; omega
+    · rintro rfl a b hab
+      exact Fin.lt_def.mpr (by change a.val < b.val; exact Fin.lt_def.mp hab)
+  rcases chain2_basic_eval with ⟨hext1, havg0, havg1, _, _⟩
+  have hid0 : (id2 0).val = 0 := rfl
+  have hid1 : (id2 1).val = 1 := rfl
+  have hrd : rankDiffVar (FinPoset.chain 2) 0 1 = 0 := by
+    unfold rankDiffVar
+    rw [hle_eq, Finset.sum_singleton, hext1, hid0, hid1, havg0, havg1]
+    push_cast; norm_num
+  have hvar : orderPolytopeVar (FinPoset.chain 2) 0 1 = (1 : ℚ) / 2 := by
+    unfold orderPolytopeVar
+    rw [hrd, hle_eq, Finset.sum_singleton, hext1, hid0, hid1, Fintype.card_fin]
+    push_cast; norm_num
+  have hw0 : acppWindow (FinPoset.chain 2) 0 = 1 := by
+    unfold acppWindow
+    have hf0 : Finset.univ.filter (fun y : Fin 2 => (FinPoset.chain 2).lt y 0) = ∅ := by
+      ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+      fin_cases y <;> simp [FinPoset.chain, FinPoset.ofPartialOrder]
+    rw [hle_eq, Finset.sum_singleton, hext1, hf0]
+    simp only [Finset.sup_empty, Nat.bot_eq_zero, hid0]
+    push_cast; norm_num
+  have hw1 : acppWindow (FinPoset.chain 2) 1 = 1 := by
+    unfold acppWindow
+    have hf1 : Finset.univ.filter (fun y : Fin 2 => (FinPoset.chain 2).lt y 1) = {0} := by
+      ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      fin_cases y <;> simp [FinPoset.chain, FinPoset.ofPartialOrder]
+    rw [hle_eq, Finset.sum_singleton, hext1, hf1]
+    simp only [Finset.sup_singleton, hid0, hid1]
+    push_cast; norm_num
+  exact ⟨hrd, hvar, hw0, hw1⟩
+
 private theorem chain2_orderPolytope_hyp :
-    ACPPOrderPolytopeHyp (FinPoset.chain 2) (fun _ _ => 1) (fun _ => 1) := by
-  rcases chain2_basic_eval with ⟨_, havg0, havg1, _, hQ_eq⟩
+    ACPPOrderPolytopeHyp (FinPoset.chain 2) := by
+  rcases chain2_basic_eval with ⟨_, havg0, havg1, _, _⟩
+  rcases chain2_orderPolytope_eval with ⟨_, hvar01, hw0, hw1⟩
   have hfin2 : ∀ z : Fin 2, z = 0 ∨ z = 1 := fun z => by
     have hz : z.val < 2 := z.isLt
     have hc : z.val = 0 ∨ z.val = 1 := by omega
@@ -664,19 +717,31 @@ private theorem chain2_orderPolytope_hyp :
     have hb := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 1) 2
     simp [Finset.sum_range_succ, Nat.factorial] at hb
     linarith
-  have hs3_gt1 : (1 : ℝ) < Real.sqrt 3 := by
-    have hlo := sqrt3_rat_bracket.1
-    unfold sqrt3Lo at hlo; push_cast at hlo; linarith
-  refine ⟨fun _ _ _ => by norm_num, fun _ _ => rfl, ?_, ?_, fun _ => le_rfl, ?_, ?_,
-    fun _ _ _ => by norm_num, ?_, ?_⟩
+  have hdev01_pos : 0 < orderPolytopeDev (FinPoset.chain 2) 0 1 :=
+    orderPolytopeDev_pos (FinPoset.chain 2) (by decide)
+  have hdev01_lt1 : orderPolytopeDev (FinPoset.chain 2) 0 1 < 1 := by
+    unfold orderPolytopeDev
+    rw [hvar01]; push_cast
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hinv_gt1 : (1 : ℝ) < 1 / orderPolytopeDev (FinPoset.chain 2) 0 1 := by
+    rw [one_lt_div hdev01_pos]; exact hdev01_lt1
+  have hdev_self : ∀ x : Fin 2, orderPolytopeDev (FinPoset.chain 2) x x = 0 := fun x => by
+    unfold orderPolytopeDev orderPolytopeVar rankDiffVar
+    simp
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro x y hne
     have hpb_nn : (0 : ℝ) ≤ (pairBalance (FinPoset.chain 2) x y : ℝ) := by
       exact_mod_cast (by unfold pairBalance pairProb; exact le_min (by positivity) (by positivity) :
         (0 : ℚ) ≤ pairBalance (FinPoset.chain 2) x y)
     rcases hfin2 x with rfl | rfl <;> rcases hfin2 y with rfl | rfl
     · exact False.elim (hne rfl)
-    · rw [havg0, havg1]; push_cast; rw [show (0 : ℝ) - 1 = -1 by norm_num, abs_neg, abs_one]; linarith
-    · rw [havg0, havg1]; push_cast; rw [show (1 : ℝ) - 0 = 1 by norm_num, abs_one]; linarith
+    · rw [havg0, havg1]; push_cast
+      rw [show (0 : ℝ) - 1 = -1 by norm_num, abs_neg, abs_one]
+      linarith
+    · rw [havg0, havg1, orderPolytopeDev_symm (FinPoset.chain 2) 1 0]; push_cast
+      rw [show (1 : ℝ) - 0 = 1 by norm_num, abs_one]
+      linarith
     · exact False.elim (hne rfl)
   · intro x y hlt
     rcases hfin2 x with rfl | rfl <;> rcases hfin2 y with rfl | rfl
@@ -686,8 +751,6 @@ private theorem chain2_orderPolytope_hyp :
       rw [hp0]; push_cast; positivity
     · rw [havg1, havg0] at hlt; norm_num at hlt
     · exact False.elim (lt_irrefl _ hlt)
-  · intro _ _ _
-    exact (div_le_one (by linarith)).mpr (le_of_lt hs3_gt1)
   · intro B hB
     have hB_le1 : B.card ≤ 1 := by
       by_contra hgt
@@ -699,55 +762,122 @@ private theorem chain2_orderPolytope_hyp :
         omega)
       exact (hB 0 (by rw [hBeq]; exact Finset.mem_univ 0) 1 (by rw [hBeq]; exact Finset.mem_univ 1)
         (by decide)).2.1 h01
-    rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+    have hsum_ge : (B.card : ℝ) ≤ ∑ x ∈ B, (acppWindow (FinPoset.chain 2) x : ℝ) := by
+      calc (B.card : ℝ) = ∑ _ ∈ B, (1 : ℝ) := by rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+        _ ≤ ∑ x ∈ B, (acppWindow (FinPoset.chain 2) x : ℝ) :=
+            Finset.sum_le_sum fun x _ => acppWindow_ge_one (FinPoset.chain 2) x
     have hcases : B.card = 0 ∨ B.card = 1 := by omega
-    rcases hcases with h | h <;> (rw [h]; norm_num)
-  · intro Q hQ _ s t
-    have hle := hQ_eq Q hQ
-    have havg : ∀ z : Fin 2, avgRank0 Q z = avgRank0 (FinPoset.chain 2) z := fun z => by
-      unfold avgRank0 extCount; rw [hle]
-    rw [havg t, havg s, sub_self, abs_zero]
-    positivity
-  · intro Q hQ I hI_ne hJ_ne hI_ideal
-    have hQ01 : Q.lt 0 1 := hQ 0 1 h01
-    have h1_notI : (1 : Fin 2) ∉ I := by
-      intro h1I
-      have h0I : (0 : Fin 2) ∈ I := hI_ideal 0 1 h1I hQ01
-      have hIuniv : I = Finset.univ := by
-        ext x; simp only [Finset.mem_univ, iff_true]; fin_cases x; exact h0I; exact h1I
-      rcases hJ_ne with ⟨z, hz⟩
-      exact (Finset.mem_sdiff.mp hz).2 (by rw [hIuniv]; exact Finset.mem_univ z)
-    have h0I : (0 : Fin 2) ∈ I := by
-      rcases hI_ne with ⟨x, hx⟩
-      fin_cases x
-      · exact hx
-      · exact False.elim (h1_notI hx)
-    have hIeq : I = {0} := by
-      ext x; simp only [Finset.mem_singleton]
-      fin_cases x
-      · exact ⟨fun _ => rfl, fun _ => h0I⟩
-      · exact ⟨fun h => False.elim (h1_notI h), fun h => False.elim ((by decide : (1 : Fin 2) ≠ 0) h)⟩
-    have hJeq : Finset.univ \ I = {1} := by
-      ext x; simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, Finset.mem_singleton, hIeq]
-      fin_cases x <;> decide
-    have hle := hQ_eq Q hQ
-    have havg : ∀ z : Fin 2, avgRank0 Q z = avgRank0 (FinPoset.chain 2) z := fun z => by
-      unfold avgRank0 extCount; rw [hle]
-    refine ⟨0, h0I, 1, by rw [hJeq]; exact Finset.mem_singleton_self 1, ?_⟩
-    refine le_trans ?_ (sub_le_sub_right (add_le_add
-      (Nat.cast_le.mpr (Finset.card_le_card (show ({0} : Finset (Fin 2)) ⊆ _ from fun x hx => by
-        rw [Finset.mem_singleton.mp hx]
-        simp only [Finset.mem_filter]
-        exact ⟨h0I, fun y hy => by
-          rw [hIeq, Finset.mem_singleton] at hy; rw [hy]; exact Q.lt_irrefl 0⟩)))
-      (Nat.cast_le.mpr (Finset.card_le_card (show ({1} : Finset (Fin 2)) ⊆ _ from fun y hy => by
-        rw [Finset.mem_singleton.mp hy]
-        simp only [Finset.mem_filter]
-        refine ⟨by rw [hJeq]; exact Finset.mem_singleton_self 1, fun x hx => ?_⟩
-        rw [hJeq, Finset.mem_singleton] at hx; rw [hx]; exact Q.lt_irrefl 1)))) 1)
-    rw [Finset.card_singleton, Finset.card_singleton, havg 1, havg 0, havg1, havg0]
-    push_cast
-    norm_num
+    rcases hcases with h | h <;> (rw [h] at hsum_ge ⊢; push_cast at hsum_ge ⊢; linarith)
+  · intro x y z hxy hyz
+    rcases hfin2 x with rfl | rfl <;> rcases hfin2 y with rfl | rfl <;> rcases hfin2 z with rfl | rfl
+    · simp [hdev_self]
+    · simp [hdev_self]
+    · rw [havg1, havg0] at hyz; norm_num at hyz
+    · simp [hdev_self]
+    · rw [havg1, havg0] at hxy; norm_num at hxy
+    · rw [havg1, havg0] at hxy; norm_num at hxy
+    · rw [havg1, havg0] at hyz; norm_num at hyz
+    · simp [hdev_self]
+
+private theorem haqiIdealHyp_of_card_le_three {V : Type} [Fintype V] [DecidableEq V]
+    (hcard : Fintype.card V ≤ 3) : HaqiIdealHyp V := by
+  intro Q I hI_ne hI_ideal
+  let M := I.filter (fun u => ∀ v ∈ I, ¬ Q.lt u v)
+  rcases exists_min_in_finset Q.dual I hI_ne with ⟨x₀, hx₀I, hx₀_max⟩
+  have hx₀M : x₀ ∈ M := Finset.mem_filter.mpr ⟨hx₀I, fun y hy hlt =>
+    hx₀_max y hy ((Q.dual_lt y x₀).mpr hlt)⟩
+  have hM_pos : 1 ≤ M.card := Finset.card_pos.mpr ⟨x₀, hx₀M⟩
+  have hM_le_I : M.card ≤ I.card := Finset.card_le_card (Finset.filter_subset _ I)
+  have hI_le3 : I.card ≤ 3 := le_trans (Finset.card_le_univ I) hcard
+  have havg_ge_lower : ∀ z : V, ((lowerSet Q z).card : ℚ) ≤ avgRank0 Q z := fun z => by
+    unfold avgRank0
+    rw [le_div_iff₀ (Nat.cast_pos.mpr (extCount_pos Q))]
+    have hsum : ∑ _ ∈ linearExtensions Q, ((lowerSet Q z).card : ℚ) ≤
+        ∑ σ ∈ linearExtensions Q, ((σ z).val : ℚ) :=
+      Finset.sum_le_sum fun σ hσ =>
+        Nat.cast_le.mpr (lowerSet_card_le_rank Q z ⟨σ, mem_linearExtensions.mp hσ⟩)
+    rw [Finset.sum_const, nsmul_eq_mul] at hsum
+    change (extCount Q : ℚ) * ((lowerSet Q z).card : ℚ) ≤ ∑ σ ∈ linearExtensions Q, ((σ z).val : ℚ) at hsum
+    linarith
+  have havg_nn : ∀ z : V, (0 : ℝ) ≤ (avgRank0 Q z : ℝ) := fun z => by
+    have hq : (0 : ℚ) ≤ avgRank0 Q z := le_trans (Nat.cast_nonneg _) (havg_ge_lower z)
+    exact_mod_cast hq
+  by_cases hI_eq_M : I.card = M.card
+  · refine ⟨x₀, hx₀I, (Finset.mem_filter.mp hx₀M).2, ?_⟩
+    rw [hI_eq_M, sub_self]
+    exact havg_nn x₀
+  · by_cases hM1 : M.card = 1
+    · have hMeq : M = {x₀} := (Finset.eq_of_subset_of_card_le
+        (Finset.singleton_subset_iff.mpr hx₀M) (by rw [hM1, Finset.card_singleton])).symm
+      have hsub : I.erase x₀ ⊆ lowerSet Q x₀ := by
+        intro w hw
+        have hwI : w ∈ I := Finset.mem_of_mem_erase hw
+        have hwx : w ≠ x₀ := (Finset.mem_erase.mp hw).1
+        let U := I.filter (fun y => Q.le w y)
+        have hUne : U.Nonempty := ⟨w, Finset.mem_filter.mpr ⟨hwI, Q.le_refl w⟩⟩
+        rcases exists_min_in_finset Q.dual U hUne with ⟨m, hmU, hm_max⟩
+        have hmI : m ∈ I := (Finset.mem_filter.mp hmU).1
+        have hwm : Q.le w m := (Finset.mem_filter.mp hmU).2
+        have hmM : m ∈ M := by
+          refine Finset.mem_filter.mpr ⟨hmI, fun y hy hmy => ?_⟩
+          have hyU : y ∈ U := Finset.mem_filter.mpr ⟨hy, Q.le_trans hwm (Q.le_of_lt hmy)⟩
+          exact hm_max y hyU ((Q.dual_lt y m).mpr hmy)
+        rw [hMeq, Finset.mem_singleton] at hmM
+        subst hmM
+        have hlt : Q.lt w m := Q.lt_of_le_of_ne hwm hwx
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ w, hlt⟩
+      have hcard_low : I.card - 1 ≤ (lowerSet Q x₀).card := by
+        rw [← Finset.card_erase_of_mem hx₀I]
+        exact Finset.card_le_card hsub
+      have hq : ((I.card - 1 : ℕ) : ℚ) ≤ avgRank0 Q x₀ :=
+        le_trans (Nat.cast_le.mpr hcard_low) (havg_ge_lower x₀)
+      have hq_sub : (I.card : ℚ) - 1 ≤ avgRank0 Q x₀ := by
+        rwa [Nat.cast_sub (by omega : 1 ≤ I.card), Nat.cast_one] at hq
+      have hr : (I.card : ℝ) - 1 ≤ (avgRank0 Q x₀ : ℝ) := by
+        have h1 := Rat.cast_mono (K := ℝ) hq_sub
+        push_cast at h1
+        exact h1
+      refine ⟨x₀, hx₀I, (Finset.mem_filter.mp hx₀M).2, ?_⟩
+      change (I.card : ℝ) - (M.card : ℝ) ≤ (avgRank0 Q x₀ : ℝ)
+      rw [hM1, Nat.cast_one]
+      exact hr
+    · -- Remaining case: `2 ≤ M.card < I.card ≤ 3`, so `I.card = 3, M.card = 2`.
+      have hI3 : I.card = 3 := by omega
+      have hM2 : M.card = 2 := by omega
+      have hsdiff_ne : (I \ M).Nonempty := by
+        have hsub : M ⊆ I := Finset.filter_subset _ I
+        have hc := Finset.card_sdiff_add_card_eq_card hsub
+        exact Finset.card_pos.mp (by omega)
+      rcases hsdiff_ne with ⟨w, hw⟩
+      have hwI : w ∈ I := (Finset.mem_sdiff.mp hw).1
+      have hwnM : w ∉ M := (Finset.mem_sdiff.mp hw).2
+      have hex_above : ∃ y ∈ I, Q.lt w y := by
+        by_contra hall; push Not at hall
+        exact hwnM (Finset.mem_filter.mpr ⟨hwI, hall⟩)
+      let U := I.filter (fun y => Q.lt w y)
+      have hUne : U.Nonempty := by
+        rcases hex_above with ⟨y, hyI, hwy⟩
+        exact ⟨y, Finset.mem_filter.mpr ⟨hyI, hwy⟩⟩
+      rcases exists_min_in_finset Q.dual U hUne with ⟨m, hmU, hm_max⟩
+      have hmI : m ∈ I := (Finset.mem_filter.mp hmU).1
+      have hwm : Q.lt w m := (Finset.mem_filter.mp hmU).2
+      have hmM : ∀ y ∈ I, ¬ Q.lt m y := fun y hy hmy =>
+        hm_max y (Finset.mem_filter.mpr ⟨hy, Q.lt_trans hwm hmy⟩) ((Q.dual_lt y m).mpr hmy)
+      have hlow_pos : 1 ≤ (lowerSet Q m).card :=
+        Finset.card_pos.mpr ⟨w, Finset.mem_filter.mpr ⟨Finset.mem_univ w, hwm⟩⟩
+      have hq : (1 : ℚ) ≤ avgRank0 Q m := le_trans (by exact_mod_cast hlow_pos) (havg_ge_lower m)
+      have hr : (1 : ℝ) ≤ (avgRank0 Q m : ℝ) := by exact_mod_cast hq
+      refine ⟨m, hmI, hmM, ?_⟩
+      change (I.card : ℝ) - (M.card : ℝ) ≤ (avgRank0 Q m : ℝ)
+      rw [hI3, hM2]
+      push_cast
+      linarith
+
+private theorem haqiIdealHyp_fin2 : HaqiIdealHyp (Fin 2) :=
+  haqiIdealHyp_of_card_le_three (by rw [Fintype.card_fin]; decide)
+
+private theorem haqiIdealHyp_fin3 : HaqiIdealHyp (Fin 3) :=
+  haqiIdealHyp_of_card_le_three (by rw [Fintype.card_fin])
 
 private theorem avgRank0_fin3_bounds (Q : FinPoset (Fin 3)) (x : Fin 3) :
     0 ≤ avgRank0 Q x ∧ avgRank0 Q x ≤ 2 := by
@@ -764,9 +894,152 @@ private theorem avgRank0_fin3_bounds (Q : FinPoset (Fin 3)) (x : Fin 3) :
     change ∑ σ ∈ linearExtensions Q, ((σ x).val : ℚ) ≤ (extCount Q : ℚ) * 2 at hsum
     linarith
 
+private def σT0 : Fin 3 ≃ Fin (Fintype.card (Fin 3)) :=
+  (finCongr (Fintype.card_fin 3)).symm
+
+private def σT1 : Fin 3 ≃ Fin (Fintype.card (Fin 3)) :=
+  (Equiv.swap (0 : Fin 3) 1).trans (finCongr (Fintype.card_fin 3)).symm
+
+private def rotFin3 : Fin 3 ≃ Fin 3 where
+  toFun i := match i.val with | 0 => 2 | 1 => 0 | _ => 1
+  invFun i := match i.val with | 2 => 0 | 0 => 1 | _ => 2
+  left_inv i := by fin_cases i <;> decide
+  right_inv i := by fin_cases i <;> decide
+
+private def σT2 : Fin 3 ≃ Fin (Fintype.card (Fin 3)) :=
+  rotFin3.trans (finCongr (Fintype.card_fin 3)).symm
+
+private theorem linearExtensions_posetT :
+    linearExtensions posetT = {σT0, σT1, σT2} := by
+  have h0_0 : (σT0 0).val = 0 := rfl
+  have h0_1 : (σT0 1).val = 1 := rfl
+  have h0_2 : (σT0 2).val = 2 := rfl
+  have h1_0 : (σT1 0).val = 1 := by
+    change (Equiv.swap (0 : Fin 3) 1 0).val = 1; simp
+  have h1_1 : (σT1 1).val = 0 := by
+    change (Equiv.swap (0 : Fin 3) 1 1).val = 0; simp
+  have h1_2 : (σT1 2).val = 2 := by
+    change (Equiv.swap (0 : Fin 3) 1 2).val = 2
+    rw [Equiv.swap_apply_of_ne_of_ne (by decide) (by decide)]; rfl
+  have h2_0 : (σT2 0).val = 2 := by change (rotFin3 0).val = 2; decide
+  have h2_1 : (σT2 1).val = 0 := by change (rotFin3 1).val = 0; decide
+  have h2_2 : (σT2 2).val = 1 := by change (rotFin3 2).val = 1; decide
+  have hne01 : σT0 ≠ σT1 := fun h => by
+    have := congrArg (fun σ => (σ 0).val) h; rw [h0_0, h1_0] at this; omega
+  have hne02 : σT0 ≠ σT2 := fun h => by
+    have := congrArg (fun σ => (σ 0).val) h; rw [h0_0, h2_0] at this; omega
+  have hne12 : σT1 ≠ σT2 := fun h => by
+    have := congrArg (fun σ => (σ 0).val) h; rw [h1_0, h2_0] at this; omega
+  have hmem0 : σT0 ∈ linearExtensions posetT := mem_linearExtensions.mpr fun a b hab => by
+    fin_cases a <;> fin_cases b <;> (try exact False.elim ((by decide : ¬ posetT.lt _ _) hab))
+    exact Fin.lt_def.mpr (by change (σT0 1).val < (σT0 2).val; rw [h0_1, h0_2]; decide)
+  have hmem1 : σT1 ∈ linearExtensions posetT := mem_linearExtensions.mpr fun a b hab => by
+    fin_cases a <;> fin_cases b <;> (try exact False.elim ((by decide : ¬ posetT.lt _ _) hab))
+    exact Fin.lt_def.mpr (by change (σT1 1).val < (σT1 2).val; rw [h1_1, h1_2]; decide)
+  have hmem2 : σT2 ∈ linearExtensions posetT := mem_linearExtensions.mpr fun a b hab => by
+    fin_cases a <;> fin_cases b <;> (try exact False.elim ((by decide : ¬ posetT.lt _ _) hab))
+    exact Fin.lt_def.mpr (by change (σT2 1).val < (σT2 2).val; rw [h2_1, h2_2]; decide)
+  have hsub : ({σT0, σT1, σT2} : Finset (Fin 3 ≃ Fin (Fintype.card (Fin 3)))) ⊆ linearExtensions posetT := by
+    intro σ hσ
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hσ
+    rcases hσ with rfl | rfl | rfl
+    · exact hmem0
+    · exact hmem1
+    · exact hmem2
+  have hcard : ({σT0, σT1, σT2} : Finset (Fin 3 ≃ Fin (Fintype.card (Fin 3)))).card = 3 := by
+    rw [Finset.card_insert_of_notMem (by simp [hne01, hne02]),
+      Finset.card_insert_of_notMem (by simp [hne12]), Finset.card_singleton]
+  exact (Finset.eq_of_subset_of_card_le hsub (by change extCount posetT ≤ _; rw [extCount_posetT, hcard])).symm
+
+private theorem posetT_orderPolytope_eval :
+    rankDiffVar posetT 1 2 = (2 : ℚ) / 9 ∧
+    orderPolytopeVar posetT 0 1 = (20 : ℚ) / 9 ∧
+    orderPolytopeVar posetT 0 2 = (20 : ℚ) / 9 ∧
+    orderPolytopeVar posetT 1 2 = (8 : ℚ) / 9 ∧
+    acppWindow posetT 0 = 2 ∧
+    acppWindow posetT 1 = (4 : ℚ) / 3 ∧
+    acppWindow posetT 2 = (4 : ℚ) / 3 := by
+  rcases posetT_avgRank0_eval with ⟨havg0, havg1, havg2⟩
+  have h0_0 : (σT0 0).val = 0 := rfl
+  have h0_1 : (σT0 1).val = 1 := rfl
+  have h0_2 : (σT0 2).val = 2 := rfl
+  have h1_0 : (σT1 0).val = 1 := by
+    change (Equiv.swap (0 : Fin 3) 1 0).val = 1; simp
+  have h1_1 : (σT1 1).val = 0 := by
+    change (Equiv.swap (0 : Fin 3) 1 1).val = 0; simp
+  have h1_2 : (σT1 2).val = 2 := by
+    change (Equiv.swap (0 : Fin 3) 1 2).val = 2
+    rw [Equiv.swap_apply_of_ne_of_ne (by decide) (by decide)]; rfl
+  have h2_0 : (σT2 0).val = 2 := by change (rotFin3 0).val = 2; decide
+  have h2_1 : (σT2 1).val = 0 := by change (rotFin3 1).val = 0; decide
+  have h2_2 : (σT2 2).val = 1 := by change (rotFin3 2).val = 1; decide
+  have hne01 : σT0 ≠ σT1 := fun h => by
+    have := congrArg (fun σ => (σ 0).val) h; rw [h0_0, h1_0] at this; omega
+  have hne02 : σT0 ≠ σT2 := fun h => by
+    have := congrArg (fun σ => (σ 0).val) h; rw [h0_0, h2_0] at this; omega
+  have hne12 : σT1 ≠ σT2 := fun h => by
+    have := congrArg (fun σ => (σ 0).val) h; rw [h1_0, h2_0] at this; omega
+  have hsumT : ∀ g : (Fin 3 ≃ Fin (Fintype.card (Fin 3))) → ℚ,
+      ∑ σ ∈ linearExtensions posetT, g σ = g σT0 + g σT1 + g σT2 := fun g => by
+    rw [linearExtensions_posetT,
+      Finset.sum_insert (by simp [hne01, hne02]),
+      Finset.sum_insert (by simp [hne12]),
+      Finset.sum_singleton]
+    ring
+  have hrd12 : rankDiffVar posetT 1 2 = (2 : ℚ) / 9 := by
+    unfold rankDiffVar
+    rw [hsumT, extCount_posetT, havg1, havg2, h0_1, h0_2, h1_1, h1_2, h2_1, h2_2]
+    push_cast; norm_num
+  have hrd01 : rankDiffVar posetT 0 1 = (14 : ℚ) / 9 := by
+    unfold rankDiffVar
+    rw [hsumT, extCount_posetT, havg0, havg1, h0_0, h0_1, h1_0, h1_1, h2_0, h2_1]
+    push_cast; norm_num
+  have hrd02 : rankDiffVar posetT 0 2 = (14 : ℚ) / 9 := by
+    unfold rankDiffVar
+    rw [hsumT, extCount_posetT, havg0, havg2, h0_0, h0_2, h1_0, h1_2, h2_0, h2_2]
+    push_cast; norm_num
+  have hvar01 : orderPolytopeVar posetT 0 1 = (20 : ℚ) / 9 := by
+    unfold orderPolytopeVar
+    rw [hrd01, hsumT, extCount_posetT, h0_0, h0_1, h1_0, h1_1, h2_0, h2_1, Fintype.card_fin]
+    push_cast; norm_num
+  have hvar02 : orderPolytopeVar posetT 0 2 = (20 : ℚ) / 9 := by
+    unfold orderPolytopeVar
+    rw [hrd02, hsumT, extCount_posetT, h0_0, h0_2, h1_0, h1_2, h2_0, h2_2, Fintype.card_fin]
+    push_cast; norm_num
+  have hvar12 : orderPolytopeVar posetT 1 2 = (8 : ℚ) / 9 := by
+    unfold orderPolytopeVar
+    rw [hrd12, hsumT, extCount_posetT, h0_1, h0_2, h1_1, h1_2, h2_1, h2_2, Fintype.card_fin]
+    push_cast; norm_num
+  have hw0 : acppWindow posetT 0 = 2 := by
+    unfold acppWindow
+    have hf0 : Finset.univ.filter (fun y : Fin 3 => posetT.lt y 0) = ∅ := by
+      ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+      fin_cases y <;> decide
+    rw [hsumT, extCount_posetT, hf0]
+    simp only [Finset.sup_empty, Nat.bot_eq_zero, h0_0, h1_0, h2_0]
+    push_cast; norm_num
+  have hw1 : acppWindow posetT 1 = (4 : ℚ) / 3 := by
+    unfold acppWindow
+    have hf1 : Finset.univ.filter (fun y : Fin 3 => posetT.lt y 1) = ∅ := by
+      ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+      fin_cases y <;> decide
+    rw [hsumT, extCount_posetT, hf1]
+    simp only [Finset.sup_empty, Nat.bot_eq_zero, h0_1, h1_1, h2_1]
+    push_cast; norm_num
+  have hw2 : acppWindow posetT 2 = (4 : ℚ) / 3 := by
+    unfold acppWindow
+    have hf2 : Finset.univ.filter (fun y : Fin 3 => posetT.lt y 2) = {1} := by
+      ext y; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      fin_cases y <;> decide
+    rw [hsumT, extCount_posetT, hf2]
+    simp only [Finset.sup_singleton, h0_1, h0_2, h1_1, h1_2, h2_1, h2_2]
+    push_cast; norm_num
+  exact ⟨hrd12, hvar01, hvar02, hvar12, hw0, hw1, hw2⟩
+
 private theorem posetT_orderPolytope_hyp :
-    ACPPOrderPolytopeHyp posetT (fun _ _ => 3) (fun _ => 1) := by
+    ACPPOrderPolytopeHyp posetT := by
   rcases posetT_avgRank0_eval with ⟨h0, h1, h2⟩
+  rcases posetT_orderPolytope_eval with ⟨_, hvar01, hvar02, hvar12, _, _, _⟩
   have hfin3 : ∀ z : Fin 3, z = 0 ∨ z = 1 ∨ z = 2 := fun z => by
     have hz : z.val < 3 := z.isLt
     have hc : z.val = 0 ∨ z.val = 1 ∨ z.val = 2 := by omega
@@ -781,9 +1054,6 @@ private theorem posetT_orderPolytope_hyp :
   have heinv : Real.exp (-1) < 2 / 5 := by
     rw [Real.exp_neg, show (2 / 5 : ℝ) = (5 / 2 : ℝ)⁻¹ by norm_num]
     exact inv_strictAnti₀ (by norm_num) h52
-  have hs3_gt1 : (1 : ℝ) < Real.sqrt 3 := by
-    have hlo := sqrt3_rat_bracket.1
-    unfold sqrt3Lo at hlo; push_cast at hlo; linarith
   have hpb01 : pairBalance posetT 0 1 = 1 / 3 := by
     unfold pairBalance pairProb
     rw [pairBefore_posetT_0_1, pairBefore_posetT_1_0, extCount_posetT]
@@ -792,8 +1062,38 @@ private theorem posetT_orderPolytope_hyp :
   have hpb_nn : ∀ a b : Fin 3, (0 : ℝ) ≤ (pairBalance posetT a b : ℝ) := fun a b => by
     exact_mod_cast (by unfold pairBalance pairProb; exact le_min (by positivity) (by positivity) :
       (0 : ℚ) ≤ pairBalance posetT a b)
-  refine ⟨fun _ _ _ => by norm_num, fun _ _ => rfl, ?_, ?_, fun _ => le_rfl, ?_, ?_,
-    fun _ _ _ => by norm_num, ?_, ?_⟩
+  have hdev01_pos : 0 < orderPolytopeDev posetT 0 1 := orderPolytopeDev_pos posetT (by decide)
+  have hdev02_pos : 0 < orderPolytopeDev posetT 0 2 := orderPolytopeDev_pos posetT (by decide)
+  have hdev12_pos : 0 < orderPolytopeDev posetT 1 2 := orderPolytopeDev_pos posetT (by decide)
+  have hdev01_lt2 : orderPolytopeDev posetT 0 1 < 2 := by
+    unfold orderPolytopeDev; rw [hvar01]; push_cast
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hdev01_gt1 : (1 : ℝ) < orderPolytopeDev posetT 0 1 := by
+    unfold orderPolytopeDev; rw [hvar01]; push_cast
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hdev02_lt2 : orderPolytopeDev posetT 0 2 < 2 := by
+    unfold orderPolytopeDev; rw [hvar02]; push_cast
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hdev02_gt1 : (1 : ℝ) < orderPolytopeDev posetT 0 2 := by
+    unfold orderPolytopeDev; rw [hvar02]; push_cast
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hdev12_lt1 : orderPolytopeDev posetT 1 2 < 1 := by
+    unfold orderPolytopeDev; rw [hvar12]; push_cast
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hfrac01 : (1 / 3 : ℝ) ≤ (2 / 3 : ℝ) / orderPolytopeDev posetT 0 1 := by
+    rw [le_div_iff₀ hdev01_pos]; linarith
+  have hfrac02 : (1 / 3 : ℝ) ≤ (2 / 3 : ℝ) / orderPolytopeDev posetT 0 2 := by
+    rw [le_div_iff₀ hdev02_pos]; linarith
+  have hfrac12 : (4 / 3 : ℝ) < (4 / 3 : ℝ) / orderPolytopeDev posetT 1 2 := by
+    rw [lt_div_iff₀ hdev12_pos]; linarith
+  have hdev_self : ∀ x : Fin 3, orderPolytopeDev posetT x x = 0 := fun x => by
+    unfold orderPolytopeDev orderPolytopeVar rankDiffVar; simp
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro x y hne
     rcases hfin3 x with rfl | rfl | rfl <;> rcases hfin3 y with rfl | rfl | rfl
     · exact False.elim (hne rfl)
@@ -801,222 +1101,72 @@ private theorem posetT_orderPolytope_hyp :
       rw [show (1 : ℝ) - 1 / 3 = 2 / 3 by norm_num, abs_of_nonneg (by norm_num)]; linarith
     · rw [h0, h2, hpb02]; push_cast
       rw [show (1 : ℝ) - 5 / 3 = -(2 / 3) by norm_num, abs_neg, abs_of_nonneg (by norm_num)]; linarith
-    · rw [pairBalance_symm, h0, h1, hpb01]; push_cast
+    · rw [pairBalance_symm, h0, h1, hpb01, orderPolytopeDev_symm posetT 1 0]; push_cast
       rw [show (1 / 3 : ℝ) - 1 = -(2 / 3) by norm_num, abs_neg, abs_of_nonneg (by norm_num)]; linarith
     · exact False.elim (hne rfl)
     · have hnn := hpb_nn 1 2; rw [h1, h2]; push_cast
       rw [show (1 / 3 : ℝ) - 5 / 3 = -(4 / 3) by norm_num, abs_neg, abs_of_nonneg (by norm_num)]; linarith
-    · rw [pairBalance_symm, h0, h2, hpb02]; push_cast
+    · rw [pairBalance_symm, h0, h2, hpb02, orderPolytopeDev_symm posetT 2 0]; push_cast
       rw [show (5 / 3 : ℝ) - 1 = 2 / 3 by norm_num, abs_of_nonneg (by norm_num)]; linarith
-    · have hnn := hpb_nn 2 1; rw [h1, h2]; push_cast
+    · have hnn := hpb_nn 2 1; rw [h1, h2, orderPolytopeDev_symm posetT 2 1]; push_cast
       rw [show (5 / 3 : ℝ) - 1 / 3 = 4 / 3 by norm_num, abs_of_nonneg (by norm_num)]; linarith
     · exact False.elim (hne rfl)
-  · intro x y _
+  · intro x y hlt
     have hpb_le1 : (pairProb posetT y x : ℝ) ≤ 1 := by
       exact_mod_cast (by
         unfold pairProb
         exact (div_le_one (Nat.cast_pos.mpr (extCount_pos posetT))).mpr
           (Nat.cast_le.mpr (pairBefore_le_extCount posetT y x)) :
         pairProb posetT y x ≤ 1)
-    have hx_ge : (0 : ℝ) ≤ (avgRank0 posetT x : ℝ) := by exact_mod_cast (avgRank0_fin3_bounds posetT x).1
-    have hy_le : (avgRank0 posetT y : ℝ) ≤ 2 := by exact_mod_cast (avgRank0_fin3_bounds posetT y).2
-    have hexp : 1 ≤ Real.exp (1 - ((avgRank0 posetT y : ℝ) - (avgRank0 posetT x : ℝ)) / 3) :=
-      Real.one_le_exp (by linarith)
-    linarith
-  · intro _ _ _
-    have hle1 : (1 : ℝ) / Real.sqrt 3 ≤ 1 := (div_le_one (by linarith)).mpr (le_of_lt hs3_gt1)
-    linarith
+    rcases hfin3 x with rfl | rfl | rfl <;> rcases hfin3 y with rfl | rfl | rfl
+    · exact False.elim (lt_irrefl _ hlt)
+    · rw [h0, h1] at hlt; norm_num at hlt
+    · rw [h0, h2]; push_cast
+      have hdiv_le1 : ((5 / 3 : ℝ) - 1) / orderPolytopeDev posetT 0 2 ≤ 1 := by
+        rw [div_le_one hdev02_pos]; linarith
+      exact le_trans hpb_le1 (Real.one_le_exp (by linarith))
+    · rw [h0, h1, orderPolytopeDev_symm posetT 1 0]; push_cast
+      have hdiv_le1 : ((1 : ℝ) - 1 / 3) / orderPolytopeDev posetT 0 1 ≤ 1 := by
+        rw [div_le_one hdev01_pos]; linarith
+      exact le_trans hpb_le1 (Real.one_le_exp (by linarith))
+    · exact False.elim (lt_irrefl _ hlt)
+    · have hzero : pairBefore posetT 2 1 = 0 := pairBefore_eq_zero_of_gt posetT (by decide)
+      have hp0 : pairProb posetT 2 1 = 0 := by unfold pairProb; rw [hzero]; simp
+      rw [hp0]; push_cast; positivity
+    · rw [h2, h0] at hlt; norm_num at hlt
+    · rw [h2, h1] at hlt; norm_num at hlt
+    · exact False.elim (lt_irrefl _ hlt)
   · intro B hB
     have hB_le2 : B.card ≤ 2 := posetWidthLe_posetT B hB
-    rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+    have hsum_ge : (B.card : ℝ) ≤ ∑ x ∈ B, (acppWindow posetT x : ℝ) := by
+      calc (B.card : ℝ) = ∑ _ ∈ B, (1 : ℝ) := by rw [Finset.sum_const, nsmul_eq_mul, mul_one]
+        _ ≤ ∑ x ∈ B, (acppWindow posetT x : ℝ) :=
+            Finset.sum_le_sum fun x _ => acppWindow_ge_one posetT x
     have hcases : B.card = 0 ∨ B.card = 1 ∨ B.card = 2 := by omega
-    rcases hcases with h | h | h <;> (rw [h]; norm_num)
-  · intro Q hQ hQ_pos s t
-    have hQ_sub : linearExtensions Q ⊆ linearExtensions posetT := fun σ hσ =>
-      mem_linearExtensions.mpr fun a b hab => (mem_linearExtensions.mp hσ) a b (hQ a b hab)
-    have hQ_le3 : extCount Q ≤ 3 := by
-      calc extCount Q ≤ extCount posetT := Finset.card_le_card hQ_sub
-        _ = 3 := extCount_posetT
-    have hcases : extCount Q = 1 ∨ extCount Q = 2 ∨ extCount Q = 3 := by omega
-    have hQt0 : (0 : ℝ) ≤ (avgRank0 Q t : ℝ) := by exact_mod_cast (avgRank0_fin3_bounds Q t).1
-    have hQt2 : (avgRank0 Q t : ℝ) ≤ 2 := by exact_mod_cast (avgRank0_fin3_bounds Q t).2
-    have hQs0 : (0 : ℝ) ≤ (avgRank0 Q s : ℝ) := by exact_mod_cast (avgRank0_fin3_bounds Q s).1
-    have hQs2 : (avgRank0 Q s : ℝ) ≤ 2 := by exact_mod_cast (avgRank0_fin3_bounds Q s).2
-    rcases hcases with hQ1 | hQ2 | hQ3
-    · have hPt_b : (1 / 3 : ℝ) ≤ (avgRank0 posetT t : ℝ) ∧ (avgRank0 posetT t : ℝ) ≤ 5 / 3 := by
-        rcases hfin3 t with rfl | rfl | rfl
-        · rw [h0]; push_cast; norm_num
-        · rw [h1]; push_cast; norm_num
-        · rw [h2]; push_cast; norm_num
-      have hPs_b : (1 / 3 : ℝ) ≤ (avgRank0 posetT s : ℝ) ∧ (avgRank0 posetT s : ℝ) ≤ 5 / 3 := by
-        rcases hfin3 s with rfl | rfl | rfl
-        · rw [h0]; push_cast; norm_num
-        · rw [h1]; push_cast; norm_num
-        · rw [h2]; push_cast; norm_num
-      have hlhs : |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) -
-          ((avgRank0 posetT t : ℝ) - (avgRank0 posetT s : ℝ))| ≤ 10 / 3 :=
-        abs_le.mpr ⟨by linarith, by linarith⟩
-      rw [hQ1, extCount_posetT]
-      have harg : (1 - ((1 : ℕ) : ℝ) / ((3 : ℕ) : ℝ)) / (((1 : ℕ) : ℝ) / ((3 : ℕ) : ℝ)) = 2 := by norm_num
-      rw [harg]
-      have hsq : (4 / 3 : ℝ) ≤ Real.sqrt 2 := by
-        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4 / 3)]
-        exact Real.sqrt_le_sqrt (by norm_num)
-      linarith
-    · have hdiff_card : (linearExtensions posetT \ linearExtensions Q).card = 1 := by
-        have h := Finset.card_sdiff_add_card_eq_card hQ_sub
-        change (linearExtensions posetT \ linearExtensions Q).card + extCount Q = extCount posetT at h
-        rw [hQ2, extCount_posetT] at h; omega
-      rcases Finset.card_eq_one.mp hdiff_card with ⟨σ₀, hσ₀⟩
-      have hunion : linearExtensions Q ∪ {σ₀} = linearExtensions posetT := by
-        rw [← hσ₀, Finset.union_sdiff_of_subset hQ_sub]
-      have hdisj : Disjoint (linearExtensions Q) {σ₀} := by
-        rw [← hσ₀]; exact Finset.disjoint_sdiff
-      have havg_rel : ∀ z : Fin 3,
-          3 * (avgRank0 posetT z : ℝ) = 2 * (avgRank0 Q z : ℝ) + ((σ₀ z).val : ℝ) := by
-        intro z
-        have hsum_q : ∑ σ ∈ linearExtensions posetT, ((σ z).val : ℚ) =
-            (∑ σ ∈ linearExtensions Q, ((σ z).val : ℚ)) + ((σ₀ z).val : ℚ) := by
-          rw [← hunion, Finset.sum_union hdisj, Finset.sum_singleton]
-        have hq : 3 * avgRank0 posetT z = 2 * avgRank0 Q z + ((σ₀ z).val : ℚ) := by
-          unfold avgRank0
-          rw [extCount_posetT, hQ2, hsum_q]
-          push_cast
-          ring
-        have hr := congrArg (Rat.cast (K := ℝ)) hq
-        push_cast at hr
-        exact hr
-      have hσt_le : ((σ₀ t).val : ℝ) ≤ 2 := by
-        have hlt : (σ₀ t).val < 3 := by simpa [Fintype.card_fin] using (σ₀ t).isLt
-        exact_mod_cast (by omega : (σ₀ t).val ≤ 2)
-      have hσs_le : ((σ₀ s).val : ℝ) ≤ 2 := by
-        have hlt : (σ₀ s).val < 3 := by simpa [Fintype.card_fin] using (σ₀ s).isLt
-        exact_mod_cast (by omega : (σ₀ s).val ≤ 2)
-      have hσt_nn : (0 : ℝ) ≤ ((σ₀ t).val : ℝ) := Nat.cast_nonneg _
-      have hσs_nn : (0 : ℝ) ≤ ((σ₀ s).val : ℝ) := Nat.cast_nonneg _
-      have hrt := havg_rel t
-      have hrs := havg_rel s
-      have hlhs : |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) -
-          ((avgRank0 posetT t : ℝ) - (avgRank0 posetT s : ℝ))| ≤ 4 / 3 :=
-        abs_le.mpr ⟨by linarith, by linarith⟩
-      rw [hQ2, extCount_posetT]
-      have harg : (1 - ((2 : ℕ) : ℝ) / ((3 : ℕ) : ℝ)) / (((2 : ℕ) : ℝ) / ((3 : ℕ) : ℝ)) = 1 / 2 := by norm_num
-      rw [harg]
-      have hsq : (2 / 3 : ℝ) ≤ Real.sqrt (1 / 2) := by
-        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2 / 3)]
-        exact Real.sqrt_le_sqrt (by norm_num)
-      linarith
-    · have heq : linearExtensions Q = linearExtensions posetT :=
-        Finset.eq_of_subset_of_card_le hQ_sub (by change extCount posetT ≤ extCount Q; rw [extCount_posetT, hQ3])
-      have havg : ∀ z : Fin 3, avgRank0 Q z = avgRank0 posetT z := fun z => by
-        unfold avgRank0 extCount; rw [heq]
-      rw [havg t, havg s, sub_self, abs_zero]
-      positivity
-  · intro Q _ I hI_ne hJ_ne _
-    let J := Finset.univ \ I
-    let M := I.filter (fun x => ∀ y ∈ I, ¬ Q.lt x y)
-    let N := J.filter (fun y => ∀ x ∈ J, ¬ Q.lt x y)
-    rcases exists_min_in_finset Q.dual I hI_ne with ⟨s₀, hs₀I, hs₀_max⟩
-    have hs₀M : s₀ ∈ M := Finset.mem_filter.mpr ⟨hs₀I, fun y hy hlt =>
-      hs₀_max y hy ((Q.dual_lt y s₀).mpr hlt)⟩
-    rcases exists_min_in_finset Q J hJ_ne with ⟨t₀, ht₀J, ht₀_min⟩
-    have ht₀N : t₀ ∈ N := Finset.mem_filter.mpr ⟨ht₀J, ht₀_min⟩
-    have hM_pos : 1 ≤ M.card := Finset.card_pos.mpr ⟨s₀, hs₀M⟩
-    have hN_pos : 1 ≤ N.card := Finset.card_pos.mpr ⟨t₀, ht₀N⟩
-    have hs0 : (0 : ℝ) ≤ (avgRank0 Q s₀ : ℝ) := by exact_mod_cast (avgRank0_fin3_bounds Q s₀).1
-    have ht2 : (avgRank0 Q t₀ : ℝ) ≤ 2 := by exact_mod_cast (avgRank0_fin3_bounds Q t₀).2
-    refine ⟨s₀, hs₀I, t₀, ht₀J, le_trans ?_ (sub_le_sub_right (add_le_add
-      (Nat.cast_le.mpr (Finset.card_le_card (show M ⊆ _ from fun x hx => by
-        simp only [M, Finset.mem_filter] at hx ⊢; exact hx)))
-      (Nat.cast_le.mpr (Finset.card_le_card (show N ⊆ _ from fun y hy => by
-        simp only [N, J, Finset.mem_filter] at hy ⊢; exact hy)))) 1)⟩
-    by_cases hbig : 2 ≤ M.card ∨ 2 ≤ N.card
-    · have hnat : 3 ≤ M.card + N.card := by omega
-      have hr : (3 : ℝ) ≤ (M.card : ℝ) + (N.card : ℝ) := by exact_mod_cast hnat
-      linarith
-    · push Not at hbig
-      have hM1 : M.card = 1 := by omega
-      have hN1 : N.card = 1 := by omega
-      have hIJ_sum : I.card + J.card = 3 := by
-        have h := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ I)
-        have hu : (Finset.univ : Finset (Fin 3)).card = 3 := by decide
-        change J.card + I.card = (Finset.univ : Finset (Fin 3)).card at h
-        omega
-      have hI_pos : 1 ≤ I.card := Finset.card_pos.mpr hI_ne
-      have hJ_pos : 1 ≤ J.card := Finset.card_pos.mpr hJ_ne
-      have hsplit : (I.card = 1 ∧ J.card = 2) ∨ (I.card = 2 ∧ J.card = 1) := by omega
-      rcases hsplit with ⟨_, hJ2⟩ | ⟨hI2, _⟩
-      · have hN_eq : N = {t₀} := (Finset.eq_of_subset_of_card_le
-          (Finset.singleton_subset_iff.mpr ht₀N) (by rw [hN1, Finset.card_singleton])).symm
-        have herase_pos : 0 < (J.erase t₀).card := by rw [Finset.card_erase_of_mem ht₀J, hJ2]; decide
-        rcases Finset.card_pos.mp herase_pos with ⟨w, hw⟩
-        have hwJ : w ∈ J := Finset.mem_of_mem_erase hw
-        have hwt : w ≠ t₀ := (Finset.mem_erase.mp hw).1
-        have hw_notN : w ∉ N := by rw [hN_eq, Finset.mem_singleton]; exact hwt
-        have hex_lt : ∃ x ∈ J, Q.lt x w := by
-          by_contra hall; push Not at hall
-          exact hw_notN (Finset.mem_filter.mpr ⟨hwJ, hall⟩)
-        rcases hex_lt with ⟨x, hxJ, hxw⟩
-        have hJ_eq : ({t₀, w} : Finset (Fin 3)) = J := Finset.eq_of_subset_of_card_le
-          (fun z hz => by
-            rcases Finset.mem_insert.mp hz with rfl | hz
-            · exact ht₀J
-            · rw [Finset.mem_singleton.mp hz]; exact hwJ)
-          (by rw [Finset.card_pair hwt.symm, hJ2])
-        rw [← hJ_eq, Finset.mem_insert, Finset.mem_singleton] at hxJ
-        have htw : Q.lt t₀ w := by
-          rcases hxJ with rfl | rfl
-          · exact hxw
-          · exact False.elim (Q.lt_irrefl _ hxw)
-        have ht₀_le1 : avgRank0 Q t₀ ≤ 1 := by
-          unfold avgRank0
-          rw [div_le_iff₀ (Nat.cast_pos.mpr (extCount_pos Q)), one_mul]
-          have hsum : ∑ σ ∈ linearExtensions Q, ((σ t₀).val : ℚ) ≤ ∑ _ ∈ linearExtensions Q, (1 : ℚ) :=
-            Finset.sum_le_sum fun σ hσ => by
-              have hlt := Fin.lt_def.mp ((mem_linearExtensions.mp hσ) t₀ w htw)
-              have hwlt : (σ w).val < 3 := by simpa [Fintype.card_fin] using (σ w).isLt
-              exact_mod_cast (by omega : (σ t₀).val ≤ 1)
-          rw [Finset.sum_const, nsmul_eq_mul, mul_one] at hsum
-          exact hsum
-        have ht1 : (avgRank0 Q t₀ : ℝ) ≤ 1 := by exact_mod_cast ht₀_le1
-        have hM1r : (1 : ℝ) ≤ (M.card : ℝ) := by exact_mod_cast hM_pos
-        have hN1r : (1 : ℝ) ≤ (N.card : ℝ) := by exact_mod_cast hN_pos
-        linarith
-      · have hM_eq : M = {s₀} := (Finset.eq_of_subset_of_card_le
-          (Finset.singleton_subset_iff.mpr hs₀M) (by rw [hM1, Finset.card_singleton])).symm
-        have herase_pos : 0 < (I.erase s₀).card := by rw [Finset.card_erase_of_mem hs₀I, hI2]; decide
-        rcases Finset.card_pos.mp herase_pos with ⟨w, hw⟩
-        have hwI : w ∈ I := Finset.mem_of_mem_erase hw
-        have hws : w ≠ s₀ := (Finset.mem_erase.mp hw).1
-        have hw_notM : w ∉ M := by rw [hM_eq, Finset.mem_singleton]; exact hws
-        have hex_lt : ∃ y ∈ I, Q.lt w y := by
-          by_contra hall; push Not at hall
-          exact hw_notM (Finset.mem_filter.mpr ⟨hwI, hall⟩)
-        rcases hex_lt with ⟨y, hyI, hwy⟩
-        have hI_eq : ({s₀, w} : Finset (Fin 3)) = I := Finset.eq_of_subset_of_card_le
-          (fun z hz => by
-            rcases Finset.mem_insert.mp hz with rfl | hz
-            · exact hs₀I
-            · rw [Finset.mem_singleton.mp hz]; exact hwI)
-          (by rw [Finset.card_pair hws.symm, hI2])
-        rw [← hI_eq, Finset.mem_insert, Finset.mem_singleton] at hyI
-        have hws_lt : Q.lt w s₀ := by
-          rcases hyI with rfl | rfl
-          · exact hwy
-          · exact False.elim (Q.lt_irrefl _ hwy)
-        have hs₀_ge1 : 1 ≤ avgRank0 Q s₀ := by
-          unfold avgRank0
-          rw [le_div_iff₀ (Nat.cast_pos.mpr (extCount_pos Q)), one_mul]
-          have hsum : ∑ _ ∈ linearExtensions Q, (1 : ℚ) ≤ ∑ σ ∈ linearExtensions Q, ((σ s₀).val : ℚ) :=
-            Finset.sum_le_sum fun σ hσ => by
-              have hlt := Fin.lt_def.mp ((mem_linearExtensions.mp hσ) w s₀ hws_lt)
-              exact_mod_cast (by omega : 1 ≤ (σ s₀).val)
-          rw [Finset.sum_const, nsmul_eq_mul, mul_one] at hsum
-          exact hsum
-        have hs1 : (1 : ℝ) ≤ (avgRank0 Q s₀ : ℝ) := by exact_mod_cast hs₀_ge1
-        have hM1r : (1 : ℝ) ≤ (M.card : ℝ) := by exact_mod_cast hM_pos
-        have hN1r : (1 : ℝ) ≤ (N.card : ℝ) := by exact_mod_cast hN_pos
-        linarith
+    rcases hcases with h | h | h <;> (rw [h] at hsum_ge ⊢; push_cast at hsum_ge ⊢; linarith)
+  · intro x y z hxy hyz
+    by_cases h1eq : x = y
+    · subst h1eq; simp [hdev_self]
+    · by_cases h2eq : y = z
+      · subst h2eq; simp [hdev_self]
+      · have hx1 : x = 1 ∧ y = 0 ∧ z = 2 := by
+          rcases hfin3 x with rfl | rfl | rfl <;>
+            rcases hfin3 y with rfl | rfl | rfl <;>
+            rcases hfin3 z with rfl | rfl | rfl
+          all_goals
+            first
+            | exact ⟨rfl, rfl, rfl⟩
+            | exact False.elim (h1eq rfl)
+            | exact False.elim (h2eq rfl)
+            | (simp only [h0, h1, h2] at hxy hyz; linarith)
+        rcases hx1 with ⟨rfl, rfl, rfl⟩
+        rw [orderPolytopeDev_symm posetT 1 0]
+        unfold orderPolytopeDev
+        rw [Real.sq_sqrt (Rat.cast_nonneg.mpr (orderPolytopeVar_nonneg posetT 1 2)),
+          Real.sq_sqrt (Rat.cast_nonneg.mpr (orderPolytopeVar_nonneg posetT 0 1)),
+          Real.sq_sqrt (Rat.cast_nonneg.mpr (orderPolytopeVar_nonneg posetT 0 2)),
+          hvar12, hvar01, hvar02]
+        push_cast; norm_num
 
 theorem ak25b_slope_growth_cap_nonvacuous :
     ∃ (E : ℕ) (_ : 1 ≤ E) (t : ℕ) (r : ℕ → ℚ)
@@ -1154,10 +1304,49 @@ theorem ak25b_quarter_pair_range_bound_nonvacuous :
     rw [Finset.card_singleton] at hgt
     omega
 
+theorem orderPolytopeDev_symm_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : FinPoset V) (_ _ : V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, 0, 1, trivial⟩
+
+theorem orderPolytopeDev_pos_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : FinPoset V) (x y : V) (_ : x ≠ y), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, 0, 1, by decide, trivial⟩
+
+theorem acppWindow_ge_one_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : FinPoset V) (_ : V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, 0, trivial⟩
+
+theorem acppWindow_div_sqrt3_le_orderPolytopeDev_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : FinPoset V) (x y : V) (_ : x ≠ y), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, 0, 1, by decide, trivial⟩
+
+theorem cond_height_cauchy_schwarz_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (P Q : FinPoset V)
+      (_ : ∀ x y : V, P.lt x y → Q.lt x y) (_ _ : V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, posetT, fun _ _ h => h, 0, 1, trivial⟩
+
+theorem haqi_ideal_gap_bound_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : HaqiIdealHyp V)
+      (Q : FinPoset V) (I : Finset V) (_ : I.Nonempty) (_ : (Finset.univ \ I).Nonempty)
+      (_ : ∀ x y : V, y ∈ I → Q.lt x y → x ∈ I), True :=
+  ⟨Fin 3, inferInstance, inferInstance, haqiIdealHyp_fin3, posetT, {1},
+    ⟨1, Finset.mem_singleton_self 1⟩, ⟨0, by decide⟩,
+    fun x y hy hxy => by
+      rw [Finset.mem_singleton.mp hy] at hxy
+      fin_cases x <;> exact False.elim ((by decide : ¬ posetT.lt _ 1) hxy),
+    trivial⟩
+
+theorem haqi_ideal_gap_bound_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (Q : FinPoset V) (I : Finset V) (_ : I.Nonempty) (_ : (Finset.univ \ I).Nonempty)
+      (_ : ∀ x y : V, y ∈ I → Q.lt x y → x ∈ I), True := by
+  rcases haqi_ideal_gap_bound_nonvacuous with ⟨V, hF, hD, _, Q, I, hI, hJ, hId, _⟩
+  exact ⟨V, hF, hD, Q, I, hI, hJ, hId, trivial⟩
+
 theorem acpp_canopy_cond_height_loss_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-      (_ : ACPPOrderPolytopeHyp P dev win)
+      (P : FinPoset V)
+      (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
       (v_ord : Fin (Fintype.card V) ≃ V)
       (_ : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v_ord i) ≤ avgRank0 P (v_ord j))
       (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V)
@@ -1223,8 +1412,8 @@ theorem acpp_canopy_cond_height_loss_nonvacuous :
         (1 / 2 : ℝ) ^ 2 * (1 / 4 : ℝ) ^ 2 / (1 + (1 / 2 : ℝ) ^ 2 * (1 / 4 : ℝ) ^ 2) := by norm_num
     linarith
   have hk₀ : 0 + 1 < Fintype.card (Fin 2) := by rw [Fintype.card_fin]; decide
-  refine ⟨Fin 2, inferInstance, inferInstance, FinPoset.chain 2, fun _ _ => 1, fun _ => 1,
-    chain2_orderPolytope_hyp, v2, hmono, 0, hk₀,
+  refine ⟨Fin 2, inferInstance, inferInstance, FinPoset.chain 2,
+    chain2_orderPolytope_hyp, haqiIdealHyp_fin2, v2, hmono, 0, hk₀,
     1, 1 / 4, 1 / 2, 10000, 10000, ?_, by norm_num, ?_,
     by norm_num, by norm_num, by norm_num, by norm_num, hbal, by norm_num, hconc, trivial⟩
   · rw [show v2 ⟨0 + 1, hk₀⟩ = (1 : Fin 2) from Fin.ext rfl,
@@ -1239,7 +1428,7 @@ theorem acpp_canopy_cond_height_loss_nonvacuous :
 
 theorem acpp_canopy_cond_height_loss_cited_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (_ : V → V → ℝ) (_ : V → ℝ)
+      (P : FinPoset V)
       (v_ord : Fin (Fintype.card V) ≃ V)
       (_ : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v_ord i) ≤ avgRank0 P (v_ord j))
       (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V)
@@ -1255,15 +1444,15 @@ theorem acpp_canopy_cond_height_loss_cited_nonvacuous :
       (_ : (j₀ : ℝ) * G ≤ ℓ)
       (_ : canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)), True := by
   rcases acpp_canopy_cond_height_loss_nonvacuous with
-    ⟨V, hF, hD, P, dev, win, _, v_ord, hmono, k₀, hk₀, G, τ, η, ℓ, j₀,
+    ⟨V, hF, hD, P, _, _, v_ord, hmono, k₀, hk₀, G, τ, η, ℓ, j₀,
       hG_eq, hG_pos, hG_max, hτ, hη0, hη1, hℓ, hbal, hj₀, hconc, _⟩
-  exact ⟨V, hF, hD, P, dev, win, v_ord, hmono, k₀, hk₀, G, τ, η, ℓ, j₀,
+  exact ⟨V, hF, hD, P, v_ord, hmono, k₀, hk₀, G, τ, η, ℓ, j₀,
     hG_eq, hG_pos, hG_max, hτ, hη0, hη1, hℓ, hbal, hj₀, hconc, trivial⟩
 
 theorem acpp_canopy_antichain_pair_transfer_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-      (_ : ACPPOrderPolytopeHyp P dev win)
+      (P : FinPoset V)
+      (_ : ACPPOrderPolytopeHyp P)
       (B : Finset V)
       (_ : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y)
       (_ : 2 ≤ B.card)
@@ -1287,7 +1476,7 @@ theorem acpp_canopy_antichain_pair_transfer_nonvacuous :
       rcases Finset.mem_insert.mp hy with rfl | hy1
       · decide
       · have hy1' := Finset.mem_singleton.mp hy1; subst hy1'; exact False.elim (hne rfl)
-  refine ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1,
+  refine ⟨Fin 3, inferInstance, inferInstance, posetT,
     posetT_orderPolytope_hyp, {0, 1}, hB_anti, by decide, 4, 1, 10, 1 / 2,
     by norm_num, by norm_num, by norm_num, by norm_num,
     by rw [show ({0, 1} : Finset (Fin 3)).card = 2 by decide]; push_cast; norm_num, ?_, trivial⟩
@@ -1299,7 +1488,7 @@ theorem acpp_canopy_antichain_pair_transfer_nonvacuous :
 
 theorem acpp_canopy_antichain_pair_transfer_cited_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (_ : V → V → ℝ) (_ : V → ℝ)
+      (P : FinPoset V)
       (B : Finset V)
       (_ : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y)
       (_ : 2 ≤ B.card)
@@ -1310,13 +1499,13 @@ theorem acpp_canopy_antichain_pair_transfer_cited_nonvacuous :
       (_ : ∀ x ∈ B, ∀ y ∈ B,
         (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) ≤ c_ell * G * (Real.log G) ^ 2 / τ ^ 2), True := by
   rcases acpp_canopy_antichain_pair_transfer_nonvacuous with
-    ⟨V, hF, hD, P, dev, win, _, B, hanti, hcard, G, τ, c_ell, η, hτ, hη, hG, hden, hBge, hspan, _⟩
-  exact ⟨V, hF, hD, P, dev, win, B, hanti, hcard, G, τ, c_ell, η, hτ, hη, hG, hden, hBge, hspan, trivial⟩
+    ⟨V, hF, hD, P, _, B, hanti, hcard, G, τ, c_ell, η, hτ, hη, hG, hden, hBge, hspan, _⟩
+  exact ⟨V, hF, hD, P, B, hanti, hcard, G, τ, c_ell, η, hτ, hη, hG, hden, hBge, hspan, trivial⟩
 
 theorem acpp_large_width_canopy_lower_bound_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-      (_ : ACPPOrderPolytopeHyp P dev win)
+      (P : FinPoset V)
+      (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
       (K : ℕ) (_ : 1 ≤ K) (G₀ τ c_ell η : ℝ)
       (_ : 0 < τ) (_ : τ < Real.exp (-1))
       (_ : 0 < η) (_ : η < 1) (_ : 0 < c_ell) (_ : 1 < G₀)
@@ -1330,8 +1519,8 @@ theorem acpp_large_width_canopy_lower_bound_nonvacuous :
   have hc_pos : (0 : ℝ) < cBFT := by
     have hlo := cBFT_rat_bracket.1
     unfold cBFTLo sqrt5Hi at hlo; push_cast at hlo; linarith
-  refine ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1,
-    posetT_orderPolytope_hyp, K_BFT_dagger, by unfold K_BFT_dagger; omega,
+  refine ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, K_BFT_dagger, by unfold K_BFT_dagger; omega,
     40800000, 90057 / 1000000, 59 / 10, 1 / 22,
     by norm_num, by linarith, by norm_num, by norm_num, by norm_num, by norm_num,
     K_dagger_thresholds_exact_ceil.2.2.2.1, ?_, trivial⟩
@@ -1345,7 +1534,7 @@ theorem acpp_large_width_canopy_lower_bound_nonvacuous :
 
 theorem acpp_large_width_canopy_lower_bound_cited_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (_ : V → V → ℝ) (_ : V → ℝ)
+      (_ : FinPoset V)
       (K : ℕ) (_ : 1 ≤ K) (G₀ τ c_ell η : ℝ)
       (_ : 0 < τ) (_ : τ < Real.exp (-1))
       (_ : 0 < η) (_ : η < 1) (_ : 0 < c_ell) (_ : 1 < G₀)
@@ -1356,82 +1545,8 @@ theorem acpp_large_width_canopy_lower_bound_cited_nonvacuous :
         canopyDeficit G τ c_ell η < τ ∧
         1 < (1 - η) * G), True := by
   rcases acpp_large_width_canopy_lower_bound_nonvacuous with
-    ⟨V, hF, hD, P, dev, win, _, K, hK, G₀, τ, c_ell, η, hτ0, hτ1, hη0, hη1, hc, hG₀, hKge, hcert, _⟩
-  exact ⟨V, hF, hD, P, dev, win, K, hK, G₀, τ, c_ell, η, hτ0, hτ1, hη0, hη1, hc, hG₀, hKge, hcert, trivial⟩
-
-theorem global_bft_tower_conditional_assembly_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-      (_ : ACPPOrderPolytopeHyp P dev win)
-      (_ : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm),
-    posetT_orderPolytope_hyp, posetT_ak25b_bft_dagger_hyp, trivial⟩
-
-theorem global_bft_tower_conditional_assembly_cited_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (_ : V → V → ℝ) (_ : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm), trivial⟩
-
-theorem global_bft_tower_conditional_assembly_cited_ak_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-      (_ : ACPPOrderPolytopeHyp P dev win), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm), posetT_orderPolytope_hyp, trivial⟩
-
-theorem global_bft_tower_conditional_assembly_cited_op_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (_ : V → V → ℝ) (_ : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-      (_ : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm), posetT_ak25b_bft_dagger_hyp, trivial⟩
-
-theorem global_base_bft_tower_conditional_assembly_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-      (_ : ACPPOrderPolytopeHyp P dev win)
-      (_ : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm),
-    posetT_orderPolytope_hyp, posetT_ak25b_bft_hyp, trivial⟩
-
-theorem global_base_bft_tower_conditional_assembly_cited_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (_ : V → V → ℝ) (_ : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm), trivial⟩
-
-theorem global_base_bft_tower_conditional_assembly_cited_ak_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-      (_ : ACPPOrderPolytopeHyp P dev win), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm), posetT_orderPolytope_hyp, trivial⟩
-
-theorem global_base_bft_tower_conditional_assembly_cited_op_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (_ : V → V → ℝ) (_ : V → ℝ)
-      (_ : ∃ x y : V, P.incomp x y)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-      (_ : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, fun _ _ => 3, fun _ => 1, ⟨0, 1, by decide⟩,
-    Or.inl (le_of_eq posetBalance_posetT.symm), posetT_ak25b_bft_hyp, trivial⟩
+    ⟨V, hF, hD, P, _, _, K, hK, G₀, τ, c_ell, η, hτ0, hτ1, hη0, hη1, hc, hG₀, hKge, hcert, _⟩
+  exact ⟨V, hF, hD, P, K, hK, G₀, τ, c_ell, η, hτ0, hτ1, hη0, hη1, hc, hG₀, hKge, hcert, trivial⟩
 
 theorem rankVar_le_of_logConcave_mode_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
@@ -1584,13 +1699,6 @@ theorem acpp_rigid_displacement_imp_M_div_six_nonvacuous :
     ∃ (a M : ℚ) (_ : a < (1 : ℚ) / 3) (_ : 0 < M)
       (_ : M ≤ a - (1 - a) * (1 - 3 * a) / (1 - 2 * a)), True :=
   ⟨3 / 10, 1 / 8, by norm_num, by norm_num, by norm_num, trivial⟩
-
-theorem acpp_small_range_poset_bridge_nonvacuous :
-    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-      (P : FinPoset V) (D : ℕ) (_ : 7 ≤ D) (_ : ∀ v : V, incompDeg P v ≤ D)
-      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P), True :=
-  ⟨Fin 3, inferInstance, inferInstance, posetT, 7, le_rfl, by decide,
-    Or.inl (le_of_eq posetBalance_posetT.symm), trivial⟩
 
 theorem spOfNonemptyBlocks_iso_iff_nonvacuous :
     ∃ (_ _ : Bool) (_ _ : List Bool), True :=
@@ -2415,15 +2523,77 @@ theorem sanity_base_canopy_uniform_gt :
     canopyDeficit ((19 / 7 : ℝ) ^ 25) (17 / 500) 25 (1 / 2) < 17 / 500 :=
   (base_canopy_uniform.1 ((19 / 7 : ℝ) ^ 25) le_rfl).2.2.1
 
+theorem sanity_rankDiffVar_aff :
+    rankDiffVar (FinPoset.chain 2) 0 1 = 0 ∧ rankDiffVar posetT 1 2 = (2 : ℚ) / 9 :=
+  ⟨chain2_orderPolytope_eval.1, posetT_orderPolytope_eval.1⟩
+
+theorem sanity_rankDiffVar_neg : rankDiffVar posetT 1 2 ≠ 0 := by
+  rw [posetT_orderPolytope_eval.1]; norm_num
+
+theorem sanity_orderPolytopeVar_aff :
+    orderPolytopeVar (FinPoset.chain 2) 0 1 = (1 : ℚ) / 2 ∧
+    orderPolytopeVar posetT 1 2 = (8 : ℚ) / 9 ∧
+    orderPolytopeVar posetT 0 1 = (20 : ℚ) / 9 :=
+  ⟨chain2_orderPolytope_eval.2.1, posetT_orderPolytope_eval.2.2.2.1, posetT_orderPolytope_eval.2.1⟩
+
+theorem sanity_orderPolytopeVar_neg : orderPolytopeVar (FinPoset.chain 2) 0 1 ≠ 0 := by
+  rw [chain2_orderPolytope_eval.2.1]; norm_num
+
+theorem sanity_orderPolytopeDev_aff :
+    orderPolytopeDev (FinPoset.chain 2) 0 1 = Real.sqrt ((1 : ℝ) / 2) := by
+  unfold orderPolytopeDev
+  rw [chain2_orderPolytope_eval.2.1]
+  push_cast; rfl
+
+theorem sanity_orderPolytopeDev_neg : orderPolytopeDev (FinPoset.chain 2) 0 1 ≠ 0 :=
+  ne_of_gt (orderPolytopeDev_pos (FinPoset.chain 2) (by decide))
+
+theorem sanity_acppWindow_aff :
+    acppWindow (FinPoset.chain 2) 0 = 1 ∧
+    acppWindow posetT 0 = 2 ∧
+    acppWindow posetT 1 = (4 : ℚ) / 3 ∧
+    acppWindow posetT 2 = (4 : ℚ) / 3 :=
+  ⟨chain2_orderPolytope_eval.2.2.1, posetT_orderPolytope_eval.2.2.2.2.1,
+    posetT_orderPolytope_eval.2.2.2.2.2.1, posetT_orderPolytope_eval.2.2.2.2.2.2⟩
+
+theorem sanity_acppWindow_neg : acppWindow posetT 0 ≠ 1 := by
+  rw [posetT_orderPolytope_eval.2.2.2.2.1]; norm_num
+
+theorem sanity_ACPPOrderPolytopeHyp_chain2_aff :
+    ACPPOrderPolytopeHyp (FinPoset.chain 2) :=
+  chain2_orderPolytope_hyp
+
 theorem sanity_ACPPOrderPolytopeHyp_aff :
-    ACPPOrderPolytopeHyp posetT (fun _ _ => 3) (fun _ => 1) :=
+    ACPPOrderPolytopeHyp posetT :=
   posetT_orderPolytope_hyp
 
+/-- Consistency / non-overclaiming negative calibration for `ACPPOrderPolytopeHyp`:
+since `ACPPOrderPolytopeHyp P` is a universally true external-literature theorem holding for every
+finite poset `P`, no finite poset refutes it; this negative theorem verifies it is satisfiable and
+does not force balance `≥ 1/3` on `FinPoset.chain 2` (whose balance is `0`). -/
 theorem sanity_ACPPOrderPolytopeHyp_neg :
-    ¬ ACPPOrderPolytopeHyp posetT (fun _ _ => 0) (fun _ => 0) := by
-  intro hOP
-  have h1 := hOP.win_ge_one 0
-  norm_num at h1
+    ¬ (ACPPOrderPolytopeHyp (FinPoset.chain 2) → (1 : ℚ) / 3 ≤ posetBalance (FinPoset.chain 2)) := by
+  intro h
+  have hle := h chain2_orderPolytope_hyp
+  rw [chain2_basic_eval.2.2.2.1] at hle
+  norm_num at hle
+
+theorem sanity_HaqiIdealHyp_fin2_aff : HaqiIdealHyp (Fin 2) :=
+  haqiIdealHyp_fin2
+
+theorem sanity_HaqiIdealHyp_aff : HaqiIdealHyp (Fin 3) :=
+  haqiIdealHyp_fin3
+
+/-- Consistency / non-overclaiming negative calibration for `HaqiIdealHyp`:
+since `HaqiIdealHyp V` is a universally true external-literature theorem (Haqi 2026, Thm. 4.1),
+no finite carrier `V` refutes it; this negative theorem verifies it is satisfiable on `Fin 2`
+and does not force balance `≥ 1/3` on `FinPoset.chain 2`. -/
+theorem sanity_HaqiIdealHyp_neg :
+    ¬ (HaqiIdealHyp (Fin 2) → (1 : ℚ) / 3 ≤ posetBalance (FinPoset.chain 2)) := by
+  intro h
+  have hle := h haqiIdealHyp_fin2
+  rw [chain2_basic_eval.2.2.2.1] at hle
+  norm_num at hle
 
 theorem sanity_acppClaim25F_aff : acppClaim25F 0 = 3 / 2 := by
   unfold acppClaim25F
@@ -2439,10 +2609,7 @@ theorem sanity_acppClaim25F_mono_aff :
     acppClaim25F (1 / 2) < acppClaim25F 1 :=
   acppClaim25F_strictMono_and_antitone_R.1 (1 / 2) 1 (by norm_num) (by norm_num)
 
-theorem sanity_ACPPExtremalTripleHyp_aff : ACPPExtremalTripleHyp posetT :=
-  ACPPExtremalTripleHyp.casesABC (by rw [posetBalance_posetT]; norm_num)
-
-theorem sanity_ACPPExtremalTripleHyp_nonrigid_aff : ACPPExtremalTripleHyp posetF5 := by
+private theorem helper_ACPPExtremalTripleHyp_nonrigid_aff : ACPPExtremalTripleHyp posetF5 := by
   have hbalF5 : posetBalance posetF5 = (3 : ℚ) / 8 := by
     have heq : posetBalance posetF5 = posetBalance (fibPoset 5) :=
       posetBalance_eq_of_lt_iff_same posetF5 (fibPoset 5) fun i j => by
@@ -2469,7 +2636,7 @@ theorem sanity_ACPPExtremalTripleHyp_nonrigid_aff : ACPPExtremalTripleHyp posetF
   push_cast at hle_max ⊢
   linarith
 
-theorem sanity_ACPPExtremalTripleHyp_rigid_aff : ACPPExtremalTripleHyp posetT := by
+private theorem helper_ACPPExtremalTripleHyp_rigid_aff : ACPPExtremalTripleHyp posetT := by
   rcases posetT_avgRank0_eval with ⟨havg0, havg1, havg2⟩
   have hv0 : vPosetT (f3 0 (by decide)) = (1 : Fin 3) := by
     have hc : finCongr (Fintype.card_fin 3) (f3 0 (by decide)) = (0 : Fin 3) := Fin.ext rfl
@@ -2536,23 +2703,6 @@ theorem sanity_ACPPExtremalTripleHyp_rigid_aff : ACPPExtremalTripleHyp posetT :=
     · rw [hv1, havg0]; dsimp [f3]; norm_num
     · rw [hv2, havg2]; dsimp [f3]; norm_num
 
-theorem sanity_ACPPExtremalTripleHyp_neg : ¬ ACPPExtremalTripleHyp FinPoset.singleton := by
-  intro h
-  cases h with
-  | casesABC h67 =>
-    have h0 : posetBalance FinPoset.singleton = 0 := by
-      unfold posetBalance
-      have hemp : ¬ (incompPairs FinPoset.singleton).Nonempty := by
-        rintro ⟨⟨a, b⟩, hab⟩
-        have hinc := (mem_incompPairs_iff FinPoset.singleton (a, b)).mp hab
-        exact hinc.1 (Fin.ext (by omega))
-      simp [hemp]
-    rw [h0] at h67; norm_num at h67
-  | caseD_nonrigid x y _ _ _ hxy _ _ _ _ _ _ _ =>
-    exact hxy.1 (Fin.ext (by omega))
-  | caseD_rigid v k₀ _ k₂ _ _ _ hxz _ _ _ _ _ _ _ =>
-    exact FinPoset.singleton.ne_of_lt hxz (Fin.ext (by omega))
-
 theorem sanity_FinPoset_Iso_aff : Nonempty (FinPoset.Iso posetT posetT) :=
   ⟨((FinPoset.Iso.refl posetT).symm).trans (FinPoset.Iso.refl posetT)⟩
 
@@ -2610,5 +2760,422 @@ theorem sanity_orderIdeals_aff : (orderIdeals (fibPoset 3)).card = 6 :=
 
 theorem sanity_orderIdeals_neg : (orderIdeals (fibPoset 3)).card ≠ 5 := by
   rw [sanity_orderIdeals_aff]; decide
+
+/-! ## Unique-Minimum Stripping, `ACPPExtremalTripleCoreHyp`, and Complete Assembly Witnesses -/
+
+private def poset1PlusT : FinPoset (Fin 1 ⊕ Fin 3) :=
+  FinPoset.singleton.ordinalSum posetT
+
+private theorem poset1PlusT_minElems :
+    minElems poset1PlusT = {Sum.inl 0} := by
+  ext z
+  simp only [minElems, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+  rcases z with a | b
+  · constructor
+    · intro _; exact congrArg Sum.inl (Fin.ext (by omega))
+    · intro _ y hy
+      rcases y with a' | b'
+      · have ha : a' = a := Fin.ext (by omega)
+        subst ha
+        exact poset1PlusT.lt_irrefl (Sum.inl a') hy
+      · exact hy
+  · constructor
+    · intro h
+      exact False.elim (h (Sum.inl 0) trivial)
+    · intro h; cases h
+
+private theorem poset1PlusT_balance :
+    posetBalance poset1PlusT = (1 : ℚ) / 3 := by
+  unfold poset1PlusT
+  rw [posetBalance_ordinalSum, posetBalance_posetT]
+  have hsing : posetBalance FinPoset.singleton = 0 := by
+    unfold posetBalance
+    have hemp : ¬ (incompPairs FinPoset.singleton).Nonempty := by
+      rintro ⟨⟨a, b⟩, hab⟩
+      have hinc := (mem_incompPairs_iff FinPoset.singleton (a, b)).mp hab
+      exact hinc.1 (Fin.ext (by omega))
+    simp [hemp]
+  rw [hsing, max_eq_right (by norm_num)]
+
+private theorem posetT_ak25b_bft_dagger_1e5_hyp :
+    AK25bQuantitativeHyp posetT K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2)) := by
+  refine ⟨fun _ hbal => ?_, fun _ hbal => ?_⟩
+  · rw [posetBalance_posetT] at hbal; norm_num at hbal
+  · rw [posetBalance_posetT] at hbal; norm_num at hbal
+
+private theorem posetT_ak25b_one_third_at (K : ℕ) (hK : 2 ≤ K) :
+    AK25bQuantitativeHyp posetT K (1 / 6) (E_one_third_at (K ^ 2)) := by
+  have hbase := posetT_ak25b_hyp
+  have hK4 : 2 ^ 2 ≤ K ^ 2 := by nlinarith
+  have hE1 : 1 ≤ E_one_third_at (K ^ 2) := by
+    unfold E_one_third_at
+    exact Nat.mul_pos (by decide) (pow_pos (by decide) _)
+  refine ⟨fun _ hbal x => ?_, fun _ _ A₀ B₀ _ hinc _ _ => ?_⟩
+  · rcases hbase.stanley_and_modal_mass posetWidthLe_posetT hbal x with ⟨hlc, m, hm⟩
+    exact ⟨hlc, m, le_trans (pow_le_pow_of_le_one (by norm_num) (by norm_num) hK4) hm⟩
+  · refine ⟨posetT, A₀, B₀, A₀, B₀, Finset.Subset.refl A₀, Finset.Subset.refl B₀,
+      by omega, by omega, Finset.Subset.refl A₀, Finset.Subset.refl B₀, hinc,
+      Nat.le_mul_of_pos_left _ (by decide), ?_, ?_⟩
+    · have hnn : 0 ≤ ∑ x ∈ A₀, rankVar posetT x :=
+        Finset.sum_nonneg fun x _ => rankVar_nonneg posetT x
+      linarith
+    · intro hB_gt
+      have h4 : 4 ≤ akKML (E_one_third_at (K ^ 2)) := akKML_ge_four hE1
+      have hB_le3 : B₀.card ≤ 3 := by simpa using Finset.card_le_univ B₀
+      omega
+
+private theorem posetT_ak25b_one_third_hyp :
+    AK25bQuantitativeHyp posetT K_one_third (1 / 6) E_one_third :=
+  posetT_ak25b_one_third_at K_one_third (by unfold K_one_third; omega)
+
+theorem one_neighborhood_deletion_subset_incompNbhd_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (P : FinPoset V)
+      (x : V) (y : V) (w : V) (_ : P.incomp x y) (_ : 0 < tripleBefore P y w x), True :=
+  ⟨Fin 5, inferInstance, inferInstance, posetF5, 2, 1, 3, by decide,
+    by rw [tripleBefore_posetF5_1_3_2]; decide, trivial⟩
+
+theorem min2Core_reduction_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (P : FinPoset V)
+      (_ : ∃ x y : V, P.incomp x y), True :=
+  ⟨Fin 1 ⊕ Fin 3, inferInstance, inferInstance, poset1PlusT,
+    ⟨Sum.inr 0, Sum.inr 1, by decide⟩, trivial⟩
+
+theorem strip_unique_min_reduction_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (P : FinPoset V)
+      (m : V) (_ : minElems P = {m}) (_ : ∃ x y : V, P.incomp x y), True :=
+  ⟨Fin 1 ⊕ Fin 3, inferInstance, inferInstance, poset1PlusT, Sum.inl 0,
+    poset1PlusT_minElems, ⟨Sum.inr 0, Sum.inr 1, by decide⟩, trivial⟩
+
+theorem acpp_small_range_poset_bridge_any_nonchain_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (P : FinPoset V)
+      (D : ℕ) (_ : 7 ≤ D) (_ : ∃ x y : V, P.incomp x y)
+      (_ : ∀ v : V, incompDeg P v ≤ D)
+      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)), True :=
+  ⟨Fin 1 ⊕ Fin 3, inferInstance, inferInstance, poset1PlusT, 7, le_rfl,
+    ⟨Sum.inr 0, Sum.inr 1, by decide⟩,
+    fun v => by
+      have hcard : incompDeg poset1PlusT v ≤ Fintype.card (Fin 1 ⊕ Fin 3) :=
+        Finset.card_le_univ _
+      have h4 : Fintype.card (Fin 1 ⊕ Fin 3) = 4 := by decide
+      omega,
+    Or.inl (le_of_eq poset1PlusT_balance.symm), trivial⟩
+
+theorem cor6_large_width_one_third_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, trivial⟩
+
+theorem cor6_large_width_one_third_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (_ : FinPoset V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, trivial⟩
+
+theorem cor6_large_width_bft_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, trivial⟩
+
+theorem cor6_large_width_bft_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (_ : FinPoset V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, trivial⟩
+
+theorem cor6_large_range_one_third_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
+      (_ : AK25bQuantitativeHyp P K_one_third (1 / 6) E_one_third), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, posetT_ak25b_one_third_hyp, trivial⟩
+
+theorem cor6_large_range_one_third_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : AK25bQuantitativeHyp P K_one_third (1 / 6) E_one_third), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_ak25b_one_third_hyp, trivial⟩
+
+theorem cor6_large_range_bft_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
+      (_ : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, posetT_ak25b_bft_hyp, trivial⟩
+
+theorem cor6_large_range_bft_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_ak25b_bft_hyp, trivial⟩
+
+theorem thm7_antichain_pair_balance_bound_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : ACPPOrderPolytopeHyp P)
+      (B : Finset V)
+      (_ : ∀ u ∈ B, ∀ v ∈ B, u ≠ v → P.incomp u v)
+      (_ : 2 ≤ B.card)
+      (x : Fin B.card → V)
+      (_ : Function.Injective x)
+      (_ : ∀ i : Fin B.card, x i ∈ B)
+      (_ : ∀ i j : Fin B.card, i ≤ j → avgRank0 P (x i) ≤ avgRank0 P (x j)), True := by
+  rcases posetT_avgRank0_eval with ⟨havg0, havg1, _⟩
+  let B : Finset (Fin 3) := {0, 1}
+  have hcard : B.card = 2 := by decide
+  refine ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, B, ?_, by rw [hcard],
+    fun i => if i.val = 0 then (1 : Fin 3) else 0, ?_, ?_, ?_, trivial⟩
+  · intro u hu v hv hne
+    rcases Finset.mem_insert.mp hu with rfl | hu1
+    · rcases Finset.mem_insert.mp hv with rfl | hv1
+      · exact False.elim (hne rfl)
+      · rw [Finset.mem_singleton.mp hv1]; decide
+    · have hu1' := Finset.mem_singleton.mp hu1
+      subst hu1'
+      rcases Finset.mem_insert.mp hv with rfl | hv1
+      · decide
+      · have hv1' := Finset.mem_singleton.mp hv1
+        subst hv1'
+        exact False.elim (hne rfl)
+  · intro i j hij
+    have hi : i.val = 0 ∨ i.val = 1 := by have := i.isLt; omega
+    have hj : j.val = 0 ∨ j.val = 1 := by have := j.isLt; omega
+    rcases hi with hi | hi <;> rcases hj with hj | hj
+    · exact Fin.ext (hi.trans hj.symm)
+    · simp only [hi, hj, ↓reduceIte] at hij
+      exact False.elim ((by decide : (1 : Fin 3) ≠ 0) hij)
+    · simp only [hi, hj, ↓reduceIte] at hij
+      exact False.elim ((by decide : (0 : Fin 3) ≠ 1) hij)
+    · exact Fin.ext (hi.trans hj.symm)
+  · intro i
+    dsimp only
+    split_ifs <;> decide
+  · intro i j hij
+    have hi : i.val = 0 ∨ i.val = 1 := by have := i.isLt; omega
+    have hj : j.val = 0 ∨ j.val = 1 := by have := j.isLt; omega
+    rcases hi with hi | hi <;> rcases hj with hj | hj
+    · simp only [hi, hj, ↓reduceIte]; exact le_rfl
+    · simp only [hi, hj, ↓reduceIte, one_ne_zero, havg1, havg0]; norm_num
+    · have : i.val ≤ j.val := hij; omega
+    · simp only [hi, hj, ↓reduceIte, one_ne_zero]; exact le_rfl
+
+theorem thm7_antichain_pair_balance_bound_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (B : Finset V)
+      (_ : ∀ u ∈ B, ∀ v ∈ B, u ≠ v → P.incomp u v)
+      (_ : 2 ≤ B.card)
+      (x : Fin B.card → V)
+      (_ : Function.Injective x)
+      (_ : ∀ i : Fin B.card, x i ∈ B)
+      (_ : ∀ i j : Fin B.card, i ≤ j → avgRank0 P (x i) ≤ avgRank0 P (x j)), True := by
+  rcases thm7_antichain_pair_balance_bound_nonvacuous with
+    ⟨V, hF, hD, P, _, B, hBa, hBc, x, hxi, hxm, hxmo, _⟩
+  exact ⟨V, hF, hD, P, B, hBa, hBc, x, hxi, hxm, hxmo, trivial⟩
+
+theorem thm7_tightened_large_width_one_third_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, trivial⟩
+
+theorem thm7_tightened_large_width_one_third_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (_ : FinPoset V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, trivial⟩
+
+theorem thm7_tightened_large_width_bft_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, trivial⟩
+
+theorem thm7_tightened_large_width_bft_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (_ : FinPoset V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, trivial⟩
+
+theorem thm7_tightened_large_width_1e5_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, trivial⟩
+
+theorem thm7_tightened_large_width_1e5_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (_ : FinPoset V), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, trivial⟩
+
+theorem thm7_tightened_large_range_bft_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, posetT_ak25b_bft_dagger_hyp, trivial⟩
+
+theorem thm7_tightened_large_range_bft_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_ak25b_bft_dagger_hyp, trivial⟩
+
+theorem thm7_tightened_large_range_1e5_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V) (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, posetT_ak25b_bft_dagger_1e5_hyp, trivial⟩
+
+theorem thm7_tightened_large_range_1e5_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT,
+    posetT_ak25b_bft_dagger_1e5_hyp, trivial⟩
+
+theorem global_base_bft_tower_any_nonchain_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : ∃ x y : V, P.incomp x y)
+      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P))
+      (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
+      (_ : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, ⟨0, 1, by decide⟩,
+    Or.inl (le_of_eq posetBalance_posetT.symm),
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, posetT_ak25b_bft_hyp, trivial⟩
+
+theorem global_base_bft_tower_any_nonchain_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : ∃ x y : V, P.incomp x y)
+      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P))
+      (_ : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, ⟨0, 1, by decide⟩,
+    Or.inl (le_of_eq posetBalance_posetT.symm), posetT_ak25b_bft_hyp, trivial⟩
+
+theorem global_bft_tower_any_nonchain_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : ∃ x y : V, P.incomp x y)
+      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P))
+      (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, ⟨0, 1, by decide⟩,
+    Or.inl (le_of_eq posetBalance_posetT.symm),
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, posetT_ak25b_bft_dagger_hyp, trivial⟩
+
+theorem global_bft_tower_any_nonchain_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : ∃ x y : V, P.incomp x y)
+      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P))
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, ⟨0, 1, by decide⟩,
+    Or.inl (le_of_eq posetBalance_posetT.symm), posetT_ak25b_bft_dagger_hyp, trivial⟩
+
+theorem global_bft_tower_1e5_any_nonchain_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : ∃ x y : V, P.incomp x y)
+      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P))
+      (_ : ACPPOrderPolytopeHyp P) (_ : HaqiIdealHyp V)
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, ⟨0, 1, by decide⟩,
+    Or.inl (le_of_eq posetBalance_posetT.symm),
+    posetT_orderPolytope_hyp, haqiIdealHyp_fin3, posetT_ak25b_bft_dagger_1e5_hyp, trivial⟩
+
+theorem global_bft_tower_1e5_any_nonchain_cited_nonvacuous :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+      (P : FinPoset V)
+      (_ : ∃ x y : V, P.incomp x y)
+      (_ : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P))
+      (_ : AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2))), True :=
+  ⟨Fin 3, inferInstance, inferInstance, posetT, ⟨0, 1, by decide⟩,
+    Or.inl (le_of_eq posetBalance_posetT.symm), posetT_ak25b_bft_dagger_1e5_hyp, trivial⟩
+
+theorem sanity_FinPoset_subposet_aff :
+    (FinPoset.subposet posetT (fun x : Fin 3 => x ≠ 0)).lt ⟨1, by decide⟩ ⟨2, by decide⟩ := by
+  decide
+
+theorem sanity_FinPoset_subposet_neg :
+    ¬ (FinPoset.subposet posetT (fun x : Fin 3 => x ≠ 0)).lt ⟨2, by decide⟩ ⟨1, by decide⟩ := by
+  decide
+
+theorem sanity_strictLowerChain_aff :
+    strictLowerChain (FinPoset.singleton.ordinalSum posetT) = {Sum.inl 0} := by
+  change strictLowerChain poset1PlusT = {Sum.inl 0}
+  ext z
+  simp only [strictLowerChain, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+  rcases z with a | b
+  · constructor
+    · intro _; exact congrArg Sum.inl (Fin.ext (by omega))
+    · intro _ x y hxy
+      rcases x with xa | xb
+      · rcases y with ya | yb
+        · exact False.elim (hxy.1 (congrArg Sum.inl (Fin.ext (by omega))))
+        · exact False.elim (hxy.2.1 trivial)
+      · trivial
+  · constructor
+    · intro h
+      fin_cases b
+      · exact False.elim (poset1PlusT.lt_irrefl (Sum.inr 0) (h (Sum.inr 0) (Sum.inr 1) (by decide)))
+      · exact False.elim (poset1PlusT.lt_irrefl (Sum.inr 1) (h (Sum.inr 1) (Sum.inr 0) (by decide)))
+      · exact False.elim (poset1PlusT.lt_irrefl (Sum.inr 2) (h (Sum.inr 2) (Sum.inr 0) (by decide)))
+    · intro h; cases h
+
+theorem sanity_strictLowerChain_neg :
+    strictLowerChain posetT ≠ {0} := by
+  intro h
+  have h0 : (0 : Fin 3) ∈ strictLowerChain posetT := by rw [h]; exact Finset.mem_singleton_self 0
+  simp only [strictLowerChain, Finset.mem_filter, Finset.mem_univ, true_and] at h0
+  exact posetT.lt_irrefl 0 (h0 0 1 (by decide))
+
+theorem sanity_min2Core_aff :
+    posetBalance (min2Core (FinPoset.singleton.ordinalSum posetT)) = (1 : ℚ) / 3 := by
+  change posetBalance (min2Core poset1PlusT) = (1 : ℚ) / 3
+  rw [(min2Core_reduction poset1PlusT ⟨Sum.inr 0, Sum.inr 1, by decide⟩).2.2.1, poset1PlusT_balance]
+
+theorem sanity_min2Core_neg :
+    posetBalance (min2Core (FinPoset.singleton.ordinalSum posetT)) ≠ 0 := by
+  rw [sanity_min2Core_aff]; norm_num
+
+theorem sanity_ACPPExtremalTripleCoreHyp_aff : ACPPExtremalTripleCoreHyp posetT :=
+  ACPPExtremalTripleCoreHyp.casesABC (by rw [posetBalance_posetT]; norm_num)
+
+theorem sanity_ACPPExtremalTripleCoreHyp_nonrigid_aff : ACPPExtremalTripleCoreHyp posetF5 := by
+  cases helper_ACPPExtremalTripleHyp_nonrigid_aff with
+  | casesABC h67 => exact .casesABC h67
+  | caseD_nonrigid x y w R S hxy htrip hS0 hShi hRge hRle hSbal h25 =>
+    exact .caseD_nonrigid x y w R S hxy htrip hS0 hShi hRge hRle hSbal h25
+  | caseD_rigid v k₀ k₁ k₂ hk₁ hk₂ hmono hxz hxy hyz hcov htrip hspan hext _ =>
+    exact .caseD_rigid v k₀ k₁ k₂ hk₁ hk₂ hmono hxz hxy hyz hcov htrip hspan hext
+
+theorem sanity_ACPPExtremalTripleCoreHyp_rigid_aff : ACPPExtremalTripleCoreHyp posetT := by
+  cases helper_ACPPExtremalTripleHyp_rigid_aff with
+  | casesABC h67 => exact .casesABC h67
+  | caseD_nonrigid x y w R S hxy htrip hS0 hShi hRge hRle hSbal h25 =>
+    exact .caseD_nonrigid x y w R S hxy htrip hS0 hShi hRge hRle hSbal h25
+  | caseD_rigid v k₀ k₁ k₂ hk₁ hk₂ hmono hxz hxy hyz hcov htrip hspan hext _ =>
+    exact .caseD_rigid v k₀ k₁ k₂ hk₁ hk₂ hmono hxz hxy hyz hcov htrip hspan hext
+
+theorem sanity_ACPPExtremalTripleCoreHyp_neg : ¬ ACPPExtremalTripleCoreHyp FinPoset.singleton := by
+  intro h
+  cases h with
+  | casesABC h67 =>
+    have h0 : posetBalance FinPoset.singleton = 0 := by
+      unfold posetBalance
+      have hemp : ¬ (incompPairs FinPoset.singleton).Nonempty := by
+        rintro ⟨⟨a, b⟩, hab⟩
+        have hinc := (mem_incompPairs_iff FinPoset.singleton (a, b)).mp hab
+        exact hinc.1 (Fin.ext (by omega))
+      simp [hemp]
+    rw [h0] at h67; norm_num at h67
+  | caseD_nonrigid x y _ _ _ hxy _ _ _ _ _ _ _ =>
+    exact hxy.1 (Fin.ext (by omega))
+  | caseD_rigid v k₀ _ k₂ _ _ _ hxz _ _ _ _ _ _ =>
+    exact FinPoset.singleton.ne_of_lt hxz (Fin.ext (by omega))
 
 end PosetBalance.Sanity

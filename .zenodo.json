@@ -5,8 +5,8 @@
       "orcid": "https://orcid.org/0000-0001-6221-9014"
     }
   ],
-  "title": "Quantitative Barrier Sharpening, Series-Parallel Gap, Contested-Upset Packing, and Majority Cycles for the 1/3-2/3 Poset Balance Conjecture",
-  "description": "Lean 4 + Mathlib formalization (poset-balance-one-third; 11 of 15 non-open main results in Lean Kernel (73%; 8 of 11 abstract claims, 73%), 2 Lean given ACPP/AK25b hypotheses (Corollary 6 and Theorem 7; 2 abstract), 1 Lean given Kahn-Saks/AK25b range (Proposition 11 given KahnSaksRangeBound; 1 abstract), 1 Cert Only outside Lean (Proposition 16; 0 abstract), and 1 open (Conjecture 1, not counted); Theorem 4 (acpp_sharpened_eta_bound) is the five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally, while its consequence for actual posets is Corollary 6 via acpp_small_range_poset_bridge conditional on ACPPExtremalTripleHyp; sDagger_three holds by definition with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; plus the shared combinatorial, algebraic, pure-kernel canopy, adapted ACPP, conditional AK25b, tower, and conditional base and tightened BFT global assembly components of Corollary 6 and Theorem 7 across 69 compared theorems (75 Spec theorems in Challenge.lean) and 607 explicit #print axioms queries in PosetBalance/Verify.lean (paired with 607 #check commands on the same 607 named declarations across the 14 implementation modules), within a 19-file (27,557-line) Lean package; in the audited PosetBalance implementation library and its Solution.lean re-export: zero sorry, zero native_decide, and standard axioms only (the bundled receipt PosetBalance/receipt.json records the PosetBalance/Verify.lean implementation audit, excluding Solution.lean; Challenge.lean intentionally holds 69 Palomar Comparator specification sorry placeholders)). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "title": "Fiber Sharpening, Conditional Tower Bounds, Packing, Cycles, and a Lean 4 Proof of Ma's 8/21 Gap for 1/3-2/3",
+  "description": "Lean 4 + Mathlib formalization (poset-balance-one-third; 6 of 9 non-open core main results unconditionally in Lean Kernel (67%), plus 4 supporting structural results [Lemma 2, Theorem 4 real-valued five-branch arithmetic envelope, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality] and 1 closed numerical certificate [Proposition 5] also proved unconditionally in Lean Kernel, 2 of 9 core main results conditionally in Lean given ACPP/Haqi/AK25b hypotheses [Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window and Cauchy-Schwarz proofs, pure-kernel Haqi order-duality derivation, all small-range, large-width, large-range, generic antichain-pair, and hmin2-free unique-minimum-stripped global tower assemblies], 1 of 9 core main results conditionally in Lean given Kahn-Saks/AK25b range [Proposition 11 given KahnSaksRangeBound], 1 empirical zero-float verification appendix outside the main denominator [Proposition 16], and 1 open conjecture [Conjecture 1, excluded from proved denominators]; sDagger_three holds by definition with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; 89 compared theorems [74 parametric/structural + 15 closed numeric/witness/definitional checks; 95 Spec theorems in Challenge.lean] and 642 explicit #print axioms queries in PosetBalance/Verify.lean paired with 642 #check commands across the 16 implementation modules, within a 21-file [30,000+-line] Lean package; in the audited PosetBalance implementation library and its Solution.lean re-export: zero sorry, zero native_decide, and standard axioms only [Challenge.lean intentionally holds 89 Palomar Comparator specification sorry placeholders]). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -137,6 +137,86 @@
       "identifier": "10.1007/s00493-020-4091-3",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/7337",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF00346127",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/tran/9040",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02204855",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/rsa.20135",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s11083-017-9450-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/0601034",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1214/aop/1176993791",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.dam.2020.10.026",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/0211023",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24671918",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24687944",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0097-3165(81)90053-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/9780470277331",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.4171/emss/97",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24662124",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

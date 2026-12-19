@@ -10,12 +10,12 @@ public import PosetBalance
 /-!
 # Kernel Type and Axiom Verification Audit for `PosetBalance`
 
-Verifies via 607 explicit `#check` commands and 607 paired explicit `#print axioms` commands
-(on the same 607 named declarations across the fourteen implementation modules of `PosetBalance`,
+Verifies via 642 explicit `#check` commands and 642 paired explicit `#print axioms` commands
+(on the same 642 named declarations across the sixteen implementation modules of `PosetBalance`,
 excluding compiler-generated structure projections and recursors such as `PosetBalance.SPPoset.rec`;
 `Sanity.lean` is checked separately) that these declarations compile cleanly and depend only on
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `Challenge.lean` intentionally holds
-69 Palomar Comparator proof placeholders, while `Solution.lean` and the audited library use standard
+89 Palomar Comparator proof placeholders, while `Solution.lean` and the audited library use standard
 axioms only.
 Generated and checked by AI systems.
 -/
@@ -209,6 +209,27 @@ Generated and checked by AI systems.
 #check @PosetBalance.extCount_compl_oneNbhdDeletionSet_le_tripleBefore
 #check @PosetBalance.extCount_le_totalSlotBound_mul_compl
 #check @PosetBalance.one_neighborhood_deletion_bound
+#check @PosetBalance.one_neighborhood_deletion_subset_incompNbhd
+
+-- 2b. Concrete Order-Polytope Deviation, Predecessor Window, Cauchy-Schwarz Conditioning, & Haqi Duality (`OrderPolytope.lean`)
+#check @PosetBalance.rankDiffVar
+#check @PosetBalance.orderPolytopeVar
+#check @PosetBalance.orderPolytopeDev
+#check @PosetBalance.acppWindow
+#check @PosetBalance.ACPPOrderPolytopeHyp
+#check @PosetBalance.HaqiIdealHyp
+#check @PosetBalance.rankDiffVar_nonneg
+#check @PosetBalance.rankDiffVar_symm
+#check @PosetBalance.rankDiffVar_le_orderPolytopeVar
+#check @PosetBalance.orderPolytopeVar_nonneg
+#check @PosetBalance.orderPolytopeVar_symm
+#check @PosetBalance.orderPolytopeDev_symm
+#check @PosetBalance.orderPolytopeVar_pos
+#check @PosetBalance.orderPolytopeDev_pos
+#check @PosetBalance.acppWindow_ge_one
+#check @PosetBalance.cond_height_cauchy_schwarz
+#check @PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev
+#check @PosetBalance.haqi_ideal_gap_bound
 
 -- 3. Small-Range Envelope & Three-Level Tower Cuts (`BarrierConstants.lean`)
 #check @PosetBalance.rOneNbhd
@@ -382,13 +403,10 @@ Generated and checked by AI systems.
 #check @PosetBalance.ACPPExtremalTripleHyp
 #check @PosetBalance.acpp_small_range_poset_bridge
 #check @PosetBalance.ak25b_range_bridge_specializations
-#check @PosetBalance.ACPPOrderPolytopeHyp
 #check @PosetBalance.acpp_canopy_cond_height_loss
 #check @PosetBalance.acpp_canopy_antichain_pair_transfer
 #check @PosetBalance.acpp_large_width_canopy_lower_bound
 #check @PosetBalance.base_canopy_uniform
-#check @PosetBalance.global_bft_tower_conditional_assembly
-#check @PosetBalance.global_base_bft_tower_conditional_assembly
 
 -- 9. Series-Parallel Sum Formulas & Uniform Beta-Mode Bound (`SeriesParallelGap.lean`)
 #check @PosetBalance.ordinalSum_inl_val_lt
@@ -655,7 +673,28 @@ Generated and checked by AI systems.
 #check @PosetBalance.fibPoset_boundary_slaveSets
 #check @PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary
 
--- 607 explicit `#print axioms` commands paired with the 607 `#check` commands listed above (on the same 607 named declarations spanning the 14 implementation modules, excluding compiler-generated structure projections and recursors such as `PosetBalance.SPPoset.rec`; Sanity checked separately)
+-- 15. Unique-Minimum Stripping & Complete Corollary 6 / Theorem 7 Assemblies (`GlobalAssembly.lean`)
+#check @PosetBalance.strictLowerChain
+#check @PosetBalance.min2Core
+#check @PosetBalance.min2Core_reduction
+#check @PosetBalance.strip_unique_min_reduction
+#check @PosetBalance.ACPPExtremalTripleCoreHyp
+#check @PosetBalance.acpp_small_range_poset_bridge_any_nonchain
+#check @PosetBalance.cor6_large_width_one_third
+#check @PosetBalance.cor6_large_width_bft
+#check @PosetBalance.cor6_large_range_one_third
+#check @PosetBalance.cor6_large_range_bft
+#check @PosetBalance.thm7_antichain_pair_balance_bound
+#check @PosetBalance.thm7_tightened_large_width_one_third
+#check @PosetBalance.thm7_tightened_large_width_bft
+#check @PosetBalance.thm7_tightened_large_width_1e5
+#check @PosetBalance.thm7_tightened_large_range_bft
+#check @PosetBalance.thm7_tightened_large_range_1e5
+#check @PosetBalance.global_base_bft_tower_any_nonchain
+#check @PosetBalance.global_bft_tower_any_nonchain
+#check @PosetBalance.global_bft_tower_1e5_any_nonchain
+
+-- 642 explicit `#print axioms` commands paired with the 642 `#check` commands listed above (on the same 642 named declarations spanning the 16 implementation modules, excluding compiler-generated structure projections and recursors such as `PosetBalance.SPPoset.rec`; Sanity checked separately)
 #print axioms PosetBalance.FinPoset
 #print axioms PosetBalance.FinPoset.ofPartialOrder
 #print axioms PosetBalance.FinPoset.ofPartialOrder_lt
@@ -1227,13 +1266,28 @@ Generated and checked by AI systems.
 #print axioms PosetBalance.ACPPExtremalTripleHyp
 #print axioms PosetBalance.acpp_small_range_poset_bridge
 #print axioms PosetBalance.ak25b_range_bridge_specializations
+#print axioms PosetBalance.rankDiffVar
+#print axioms PosetBalance.orderPolytopeVar
+#print axioms PosetBalance.orderPolytopeDev
+#print axioms PosetBalance.acppWindow
 #print axioms PosetBalance.ACPPOrderPolytopeHyp
+#print axioms PosetBalance.HaqiIdealHyp
+#print axioms PosetBalance.rankDiffVar_nonneg
+#print axioms PosetBalance.rankDiffVar_symm
+#print axioms PosetBalance.rankDiffVar_le_orderPolytopeVar
+#print axioms PosetBalance.orderPolytopeVar_nonneg
+#print axioms PosetBalance.orderPolytopeVar_symm
+#print axioms PosetBalance.orderPolytopeDev_symm
+#print axioms PosetBalance.orderPolytopeVar_pos
+#print axioms PosetBalance.orderPolytopeDev_pos
+#print axioms PosetBalance.acppWindow_ge_one
+#print axioms PosetBalance.cond_height_cauchy_schwarz
+#print axioms PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev
+#print axioms PosetBalance.haqi_ideal_gap_bound
 #print axioms PosetBalance.acpp_canopy_cond_height_loss
 #print axioms PosetBalance.acpp_canopy_antichain_pair_transfer
 #print axioms PosetBalance.acpp_large_width_canopy_lower_bound
 #print axioms PosetBalance.base_canopy_uniform
-#print axioms PosetBalance.global_bft_tower_conditional_assembly
-#print axioms PosetBalance.global_base_bft_tower_conditional_assembly
 #print axioms PosetBalance.FinPoset.Iso
 #print axioms PosetBalance.FinPoset.Iso.refl
 #print axioms PosetBalance.FinPoset.Iso.symm
@@ -1263,3 +1317,23 @@ Generated and checked by AI systems.
 #print axioms PosetBalance.card_orderIdeals_fibPoset
 #print axioms PosetBalance.fibPoset_boundary_slaveSets
 #print axioms PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary
+#print axioms PosetBalance.one_neighborhood_deletion_subset_incompNbhd
+#print axioms PosetBalance.strictLowerChain
+#print axioms PosetBalance.min2Core
+#print axioms PosetBalance.min2Core_reduction
+#print axioms PosetBalance.strip_unique_min_reduction
+#print axioms PosetBalance.ACPPExtremalTripleCoreHyp
+#print axioms PosetBalance.acpp_small_range_poset_bridge_any_nonchain
+#print axioms PosetBalance.cor6_large_width_one_third
+#print axioms PosetBalance.cor6_large_width_bft
+#print axioms PosetBalance.cor6_large_range_one_third
+#print axioms PosetBalance.cor6_large_range_bft
+#print axioms PosetBalance.thm7_antichain_pair_balance_bound
+#print axioms PosetBalance.thm7_tightened_large_width_one_third
+#print axioms PosetBalance.thm7_tightened_large_width_bft
+#print axioms PosetBalance.thm7_tightened_large_width_1e5
+#print axioms PosetBalance.thm7_tightened_large_range_bft
+#print axioms PosetBalance.thm7_tightened_large_range_1e5
+#print axioms PosetBalance.global_base_bft_tower_any_nonchain
+#print axioms PosetBalance.global_bft_tower_any_nonchain
+#print axioms PosetBalance.global_bft_tower_1e5_any_nonchain

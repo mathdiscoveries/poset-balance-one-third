@@ -10,8 +10,8 @@
               "type": "67 / 242 ≤ PosetBalance.posetBalance P"
             }
           ],
-          "name": "PosetBalance.ACPPExtremalTripleHyp.casesABC",
-          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V},\n  67 / 242 ≤ PosetBalance.posetBalance P → PosetBalance.ACPPExtremalTripleHyp P"
+          "name": "PosetBalance.ACPPExtremalTripleCoreHyp.casesABC",
+          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V},\n  67 / 242 ≤ PosetBalance.posetBalance P → PosetBalance.ACPPExtremalTripleCoreHyp P"
         },
         {
           "arguments": [
@@ -83,8 +83,8 @@
               "type_typed": "7 ≤ (↑S : ℝ) * (9 + PosetBalance.acppClaim25F (1 - (↑R : ℝ) / (↑S : ℝ)))"
             }
           ],
-          "name": "PosetBalance.ACPPExtremalTripleHyp.caseD_nonrigid",
-          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V} (x y w : V) (R S : ℚ),\n  P.incomp x y →\n    0 < PosetBalance.tripleBefore P y w x →\n      0 < S →\n        S < 4 / 5 →\n          ↑(PosetBalance.tripleBefore P y w x) / ↑(PosetBalance.extCount P) ≤ R →\n            R ≤ S →\n              S / 2 ≤ PosetBalance.posetBalance P →\n                7 ≤ ↑S * (9 + PosetBalance.acppClaim25F (1 - ↑R / ↑S)) → PosetBalance.ACPPExtremalTripleHyp P"
+          "name": "PosetBalance.ACPPExtremalTripleCoreHyp.caseD_nonrigid",
+          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V} (x y w : V) (R S : ℚ),\n  P.incomp x y →\n    0 < PosetBalance.tripleBefore P y w x →\n      0 < S →\n        S < 4 / 5 →\n          ↑(PosetBalance.tripleBefore P y w x) / ↑(PosetBalance.extCount P) ≤ R →\n            R ≤ S →\n              S / 2 ≤ PosetBalance.posetBalance P →\n                7 ≤ ↑S * (9 + PosetBalance.acppClaim25F (1 - ↑R / ↑S)) → PosetBalance.ACPPExtremalTripleCoreHyp P"
         },
         {
           "arguments": [
@@ -167,19 +167,14 @@
               "name": "hext",
               "type": "∀ (i : Fin (Fintype.card V)), |PosetBalance.avgRank0 P (v i) - ↑↑i| ≤ max |PosetBalance.avgRank0 P (v k₀) - ↑↑k₀| |PosetBalance.avgRank0 P (v k₂) - ↑↑k₂|",
               "type_typed": "∀ (i : Fin (Fintype.card V)), |PosetBalance.avgRank0 P ((v : Fin (Fintype.card V) → V) i) - (↑(↑i : ℕ) : ℚ)| ≤ max |PosetBalance.avgRank0 P ((v : Fin (Fintype.card V) → V) k₀) - (↑(↑k₀ : ℕ) : ℚ)| |PosetBalance.avgRank0 P ((v : Fin (Fintype.card V) → V) k₂) - (↑(↑k₂ : ℕ) : ℚ)|"
-            },
-            {
-              "binder": "explicit",
-              "name": "hmin2",
-              "type": "2 ≤ (PosetBalance.minElems P).card"
             }
           ],
-          "name": "PosetBalance.ACPPExtremalTripleHyp.caseD_rigid",
-          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V} (v : Fin (Fintype.card V) ≃ V)\n  (k₀ k₁ k₂ : Fin (Fintype.card V)),\n  ↑k₁ = ↑k₀ + 1 →\n    ↑k₂ = ↑k₀ + 2 →\n      (∀ (i j : Fin (Fintype.card V)), i ≤ j → PosetBalance.avgRank0 P (v i) ≤ PosetBalance.avgRank0 P (v j)) →\n        P.lt (v k₀) (v k₂) →\n          P.incomp (v k₀) (v k₁) →\n            P.incomp (v k₁) (v k₂) →\n              (∀ (w : V), ¬(P.lt (v k₀) w ∧ P.lt w (v k₂))) →\n                (∀ (w : V),\n                    PosetBalance.tripleBefore P (v k₁) w (v k₀) = 0 ∧ PosetBalance.tripleBefore P (v k₂) w (v k₁) = 0) →\n                  PosetBalance.avgRank0 P (v k₂) ≤ PosetBalance.avgRank0 P (v k₀) + 2 →\n                    (∀ (i : Fin (Fintype.card V)),\n                        |PosetBalance.avgRank0 P (v i) - ↑↑i| ≤\n                          max |PosetBalance.avgRank0 P (v k₀) - ↑↑k₀| |PosetBalance.avgRank0 P (v k₂) - ↑↑k₂|) →\n                      2 ≤ (PosetBalance.minElems P).card → PosetBalance.ACPPExtremalTripleHyp P"
+          "name": "PosetBalance.ACPPExtremalTripleCoreHyp.caseD_rigid",
+          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V} (v : Fin (Fintype.card V) ≃ V)\n  (k₀ k₁ k₂ : Fin (Fintype.card V)),\n  ↑k₁ = ↑k₀ + 1 →\n    ↑k₂ = ↑k₀ + 2 →\n      (∀ (i j : Fin (Fintype.card V)), i ≤ j → PosetBalance.avgRank0 P (v i) ≤ PosetBalance.avgRank0 P (v j)) →\n        P.lt (v k₀) (v k₂) →\n          P.incomp (v k₀) (v k₁) →\n            P.incomp (v k₁) (v k₂) →\n              (∀ (w : V), ¬(P.lt (v k₀) w ∧ P.lt w (v k₂))) →\n                (∀ (w : V),\n                    PosetBalance.tripleBefore P (v k₁) w (v k₀) = 0 ∧ PosetBalance.tripleBefore P (v k₂) w (v k₁) = 0) →\n                  PosetBalance.avgRank0 P (v k₂) ≤ PosetBalance.avgRank0 P (v k₀) + 2 →\n                    (∀ (i : Fin (Fintype.card V)),\n                        |PosetBalance.avgRank0 P (v i) - ↑↑i| ≤\n                          max |PosetBalance.avgRank0 P (v k₀) - ↑↑k₀| |PosetBalance.avgRank0 P (v k₂) - ↑↑k₂|) →\n                      PosetBalance.ACPPExtremalTripleCoreHyp P"
         }
       ],
       "kind": "inductive",
-      "name": "PosetBalance.ACPPExtremalTripleHyp",
+      "name": "PosetBalance.ACPPExtremalTripleCoreHyp",
       "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → Prop"
     },
     {
@@ -188,134 +183,64 @@
           "arguments": [
             {
               "binder": "explicit",
-              "name": "dev_pos",
-              "type": "∀ (x y : V), x ≠ y → 0 < dev x y"
-            },
-            {
-              "binder": "explicit",
-              "name": "dev_symm",
-              "type": "∀ (x y : V), dev x y = dev y x"
-            },
-            {
-              "binder": "explicit",
               "name": "log_concave_balance",
-              "type": "∀ (x y : V), x ≠ y → Real.exp (-1) - |↑(PosetBalance.avgRank0 P x) - ↑(PosetBalance.avgRank0 P y)| / dev x y ≤ ↑(PosetBalance.pairBalance P x y)",
-              "type_typed": "∀ (x y : V), x ≠ y → Real.exp (-1) - |(↑(PosetBalance.avgRank0 P x) : ℝ) - (↑(PosetBalance.avgRank0 P y) : ℝ)| / dev x y ≤ (↑(PosetBalance.pairBalance P x y) : ℝ)"
+              "type": "∀ (x y : V), x ≠ y → Real.exp (-1) - |↑(PosetBalance.avgRank0 P x) - ↑(PosetBalance.avgRank0 P y)| / PosetBalance.orderPolytopeDev P x y ≤ ↑(PosetBalance.pairBalance P x y)",
+              "type_typed": "∀ (x y : V), x ≠ y → Real.exp (-1) - |(↑(PosetBalance.avgRank0 P x) : ℝ) - (↑(PosetBalance.avgRank0 P y) : ℝ)| / PosetBalance.orderPolytopeDev P x y ≤ (↑(PosetBalance.pairBalance P x y) : ℝ)"
             },
             {
               "binder": "explicit",
               "name": "log_concave_tail",
-              "type": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → ↑(PosetBalance.pairProb P y x) ≤ Real.exp (1 - (↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x)) / dev x y)",
-              "type_typed": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → (↑(PosetBalance.pairProb P y x) : ℝ) ≤ Real.exp (1 - ((↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ)) / dev x y)"
-            },
-            {
-              "binder": "explicit",
-              "name": "win_ge_one",
-              "type": "∀ (x : V), 1 ≤ win x"
-            },
-            {
-              "binder": "explicit",
-              "name": "dev_ge_win_div_sqrt3",
-              "type": "∀ (x y : V), x ≠ y → win x / √3 ≤ dev x y"
+              "type": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → ↑(PosetBalance.pairProb P y x) ≤ Real.exp (1 - (↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x)) / PosetBalance.orderPolytopeDev P x y)",
+              "type_typed": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → (↑(PosetBalance.pairProb P y x) : ℝ) ≤ Real.exp (1 - ((↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ)) / PosetBalance.orderPolytopeDev P x y)"
             },
             {
               "binder": "explicit",
               "name": "window_antichain_sum",
-              "type": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → ↑B.card ^ 2 / 2 ≤ ∑ x ∈ B, win x",
-              "type_typed": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → (↑B.card : ℝ) ^ 2 / 2 ≤ ∑ x ∈ B, win x"
+              "type": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → ↑B.card ^ 2 / 2 ≤ ∑ x ∈ B, ↑(PosetBalance.acppWindow P x)",
+              "type_typed": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → (↑B.card : ℝ) ^ 2 / 2 ≤ ∑ x ∈ B, (↑(PosetBalance.acppWindow P x) : ℝ)"
             },
             {
               "binder": "explicit",
               "name": "shepp_correlation",
-              "type": "∀ (x y z : V), dev x z ^ 2 ≤ dev x y ^ 2 + dev y z ^ 2"
-            },
-            {
-              "binder": "explicit",
-              "name": "cond_height_cauchy_schwarz",
-              "type": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → 0 < PosetBalance.extCount Q → ∀ (s t : V), |↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) - (↑(PosetBalance.avgRank0 P t) - ↑(PosetBalance.avgRank0 P s))| ≤ dev s t * √((1 - ↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)) / (↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)))",
-              "type_typed": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → 0 < PosetBalance.extCount Q → ∀ (s t : V), |(↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ) - ((↑(PosetBalance.avgRank0 P t) : ℝ) - (↑(PosetBalance.avgRank0 P s) : ℝ))| ≤ dev s t * √((1 - (↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ)) / ((↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ)))"
-            },
-            {
-              "binder": "explicit",
-              "name": "haqi_kahn_ideal",
-              "type": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → ∀ (I : Finset V), I.Nonempty → (Finset.univ \\ I).Nonempty → (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) → ∃ s ∈ I, ∃ t ∈ Finset.univ \\ I, ↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) ≤ ↑{x ∈ I | ∀ y ∈ I, ¬Q.lt x y}.card + ↑{y ∈ Finset.univ \\ I | ∀ x ∈ Finset.univ \\ I, ¬Q.lt x y}.card - 1",
-              "type_typed": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → ∀ (I : Finset V), I.Nonempty → (Finset.univ \\ I).Nonempty → (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) → ∃ s ∈ I, ∃ t ∈ Finset.univ \\ I, (↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ) ≤ (↑{x ∈ I | ∀ y ∈ I, ¬Q.lt x y}.card : ℝ) + (↑{y ∈ Finset.univ \\ I | ∀ x ∈ Finset.univ \\ I, ¬Q.lt x y}.card : ℝ) - 1"
+              "type": "∀ (x y z : V), PosetBalance.avgRank0 P x ≤ PosetBalance.avgRank0 P y → PosetBalance.avgRank0 P y ≤ PosetBalance.avgRank0 P z → PosetBalance.orderPolytopeDev P x z ^ 2 ≤ PosetBalance.orderPolytopeDev P x y ^ 2 + PosetBalance.orderPolytopeDev P y z ^ 2"
             }
           ],
           "name": "PosetBalance.ACPPOrderPolytopeHyp.mk",
-          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V} {dev : V → V → ℝ}\n  {win : V → ℝ},\n  (∀ (x y : V), x ≠ y → 0 < dev x y) →\n    (∀ (x y : V), dev x y = dev y x) →\n      (∀ (x y : V),\n          x ≠ y →\n            Real.exp (-1) - |↑(PosetBalance.avgRank0 P x) - ↑(PosetBalance.avgRank0 P y)| / dev x y ≤\n              ↑(PosetBalance.pairBalance P x y)) →\n        (∀ (x y : V),\n            PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y →\n              ↑(PosetBalance.pairProb P y x) ≤\n                Real.exp (1 - (↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x)) / dev x y)) →\n          (∀ (x : V), 1 ≤ win x) →\n            (∀ (x y : V), x ≠ y → win x / √3 ≤ dev x y) →\n              (∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → ↑B.card ^ 2 / 2 ≤ ∑ x ∈ B, win x) →\n                (∀ (x y z : V), dev x z ^ 2 ≤ dev x y ^ 2 + dev y z ^ 2) →\n                  (∀ (Q : PosetBalance.FinPoset V),\n                      (∀ (x y : V), P.lt x y → Q.lt x y) →\n                        0 < PosetBalance.extCount Q →\n                          ∀ (s t : V),\n                            |↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) -\n                                  (↑(PosetBalance.avgRank0 P t) - ↑(PosetBalance.avgRank0 P s))| ≤\n                              dev s t *\n                                √((1 - ↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)) /\n                                    (↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)))) →\n                    (∀ (Q : PosetBalance.FinPoset V),\n                        (∀ (x y : V), P.lt x y → Q.lt x y) →\n                          ∀ (I : Finset V),\n                            I.Nonempty →\n                              (Finset.univ \\ I).Nonempty →\n                                (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) →\n                                  ∃ s ∈ I,\n                                    ∃ t ∈ Finset.univ \\ I,\n                                      ↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) ≤\n                                        ↑{x ∈ I | ∀ y ∈ I, ¬Q.lt x y}.card +\n                                            ↑{y ∈ Finset.univ \\ I | ∀ x ∈ Finset.univ \\ I, ¬Q.lt x y}.card -\n                                          1) →\n                      PosetBalance.ACPPOrderPolytopeHyp P dev win"
+          "type": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] {P : PosetBalance.FinPoset V},\n  (∀ (x y : V),\n      x ≠ y →\n        Real.exp (-1) -\n            |↑(PosetBalance.avgRank0 P x) - ↑(PosetBalance.avgRank0 P y)| / PosetBalance.orderPolytopeDev P x y ≤\n          ↑(PosetBalance.pairBalance P x y)) →\n    (∀ (x y : V),\n        PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y →\n          ↑(PosetBalance.pairProb P y x) ≤\n            Real.exp\n              (1 -\n                (↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x)) / PosetBalance.orderPolytopeDev P x y)) →\n      (∀ (B : Finset V),\n          (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → ↑B.card ^ 2 / 2 ≤ ∑ x ∈ B, ↑(PosetBalance.acppWindow P x)) →\n        (∀ (x y z : V),\n            PosetBalance.avgRank0 P x ≤ PosetBalance.avgRank0 P y →\n              PosetBalance.avgRank0 P y ≤ PosetBalance.avgRank0 P z →\n                PosetBalance.orderPolytopeDev P x z ^ 2 ≤\n                  PosetBalance.orderPolytopeDev P x y ^ 2 + PosetBalance.orderPolytopeDev P y z ^ 2) →\n          PosetBalance.ACPPOrderPolytopeHyp P"
         }
       ],
       "fields": [
         {
           "binder": "explicit",
-          "name": "dev_pos",
-          "projection": "PosetBalance.ACPPOrderPolytopeHyp.dev_pos",
-          "type": "∀ (x y : V), x ≠ y → 0 < dev x y"
-        },
-        {
-          "binder": "explicit",
-          "name": "dev_symm",
-          "projection": "PosetBalance.ACPPOrderPolytopeHyp.dev_symm",
-          "type": "∀ (x y : V), dev x y = dev y x"
-        },
-        {
-          "binder": "explicit",
           "name": "log_concave_balance",
           "projection": "PosetBalance.ACPPOrderPolytopeHyp.log_concave_balance",
-          "type": "∀ (x y : V), x ≠ y → Real.exp (-1) - |↑(PosetBalance.avgRank0 P x) - ↑(PosetBalance.avgRank0 P y)| / dev x y ≤ ↑(PosetBalance.pairBalance P x y)",
-          "type_typed": "∀ (x y : V), x ≠ y → Real.exp (-1) - |(↑(PosetBalance.avgRank0 P x) : ℝ) - (↑(PosetBalance.avgRank0 P y) : ℝ)| / dev x y ≤ (↑(PosetBalance.pairBalance P x y) : ℝ)"
+          "type": "∀ (x y : V), x ≠ y → Real.exp (-1) - |↑(PosetBalance.avgRank0 P x) - ↑(PosetBalance.avgRank0 P y)| / PosetBalance.orderPolytopeDev P x y ≤ ↑(PosetBalance.pairBalance P x y)",
+          "type_typed": "∀ (x y : V), x ≠ y → Real.exp (-1) - |(↑(PosetBalance.avgRank0 P x) : ℝ) - (↑(PosetBalance.avgRank0 P y) : ℝ)| / PosetBalance.orderPolytopeDev P x y ≤ (↑(PosetBalance.pairBalance P x y) : ℝ)"
         },
         {
           "binder": "explicit",
           "name": "log_concave_tail",
           "projection": "PosetBalance.ACPPOrderPolytopeHyp.log_concave_tail",
-          "type": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → ↑(PosetBalance.pairProb P y x) ≤ Real.exp (1 - (↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x)) / dev x y)",
-          "type_typed": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → (↑(PosetBalance.pairProb P y x) : ℝ) ≤ Real.exp (1 - ((↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ)) / dev x y)"
-        },
-        {
-          "binder": "explicit",
-          "name": "win_ge_one",
-          "projection": "PosetBalance.ACPPOrderPolytopeHyp.win_ge_one",
-          "type": "∀ (x : V), 1 ≤ win x"
-        },
-        {
-          "binder": "explicit",
-          "name": "dev_ge_win_div_sqrt3",
-          "projection": "PosetBalance.ACPPOrderPolytopeHyp.dev_ge_win_div_sqrt3",
-          "type": "∀ (x y : V), x ≠ y → win x / √3 ≤ dev x y"
+          "type": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → ↑(PosetBalance.pairProb P y x) ≤ Real.exp (1 - (↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x)) / PosetBalance.orderPolytopeDev P x y)",
+          "type_typed": "∀ (x y : V), PosetBalance.avgRank0 P x < PosetBalance.avgRank0 P y → (↑(PosetBalance.pairProb P y x) : ℝ) ≤ Real.exp (1 - ((↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ)) / PosetBalance.orderPolytopeDev P x y)"
         },
         {
           "binder": "explicit",
           "name": "window_antichain_sum",
           "projection": "PosetBalance.ACPPOrderPolytopeHyp.window_antichain_sum",
-          "type": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → ↑B.card ^ 2 / 2 ≤ ∑ x ∈ B, win x",
-          "type_typed": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → (↑B.card : ℝ) ^ 2 / 2 ≤ ∑ x ∈ B, win x"
+          "type": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → ↑B.card ^ 2 / 2 ≤ ∑ x ∈ B, ↑(PosetBalance.acppWindow P x)",
+          "type_typed": "∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → (↑B.card : ℝ) ^ 2 / 2 ≤ ∑ x ∈ B, (↑(PosetBalance.acppWindow P x) : ℝ)"
         },
         {
           "binder": "explicit",
           "name": "shepp_correlation",
           "projection": "PosetBalance.ACPPOrderPolytopeHyp.shepp_correlation",
-          "type": "∀ (x y z : V), dev x z ^ 2 ≤ dev x y ^ 2 + dev y z ^ 2"
-        },
-        {
-          "binder": "explicit",
-          "name": "cond_height_cauchy_schwarz",
-          "projection": "PosetBalance.ACPPOrderPolytopeHyp.cond_height_cauchy_schwarz",
-          "type": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → 0 < PosetBalance.extCount Q → ∀ (s t : V), |↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) - (↑(PosetBalance.avgRank0 P t) - ↑(PosetBalance.avgRank0 P s))| ≤ dev s t * √((1 - ↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)) / (↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)))",
-          "type_typed": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → 0 < PosetBalance.extCount Q → ∀ (s t : V), |(↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ) - ((↑(PosetBalance.avgRank0 P t) : ℝ) - (↑(PosetBalance.avgRank0 P s) : ℝ))| ≤ dev s t * √((1 - (↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ)) / ((↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ)))"
-        },
-        {
-          "binder": "explicit",
-          "name": "haqi_kahn_ideal",
-          "projection": "PosetBalance.ACPPOrderPolytopeHyp.haqi_kahn_ideal",
-          "type": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → ∀ (I : Finset V), I.Nonempty → (Finset.univ \\ I).Nonempty → (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) → ∃ s ∈ I, ∃ t ∈ Finset.univ \\ I, ↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) ≤ ↑{x ∈ I | ∀ y ∈ I, ¬Q.lt x y}.card + ↑{y ∈ Finset.univ \\ I | ∀ x ∈ Finset.univ \\ I, ¬Q.lt x y}.card - 1",
-          "type_typed": "∀ (Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → ∀ (I : Finset V), I.Nonempty → (Finset.univ \\ I).Nonempty → (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) → ∃ s ∈ I, ∃ t ∈ Finset.univ \\ I, (↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ) ≤ (↑{x ∈ I | ∀ y ∈ I, ¬Q.lt x y}.card : ℝ) + (↑{y ∈ Finset.univ \\ I | ∀ x ∈ Finset.univ \\ I, ¬Q.lt x y}.card : ℝ) - 1"
+          "type": "∀ (x y z : V), PosetBalance.avgRank0 P x ≤ PosetBalance.avgRank0 P y → PosetBalance.avgRank0 P y ≤ PosetBalance.avgRank0 P z → PosetBalance.orderPolytopeDev P x z ^ 2 ≤ PosetBalance.orderPolytopeDev P x y ^ 2 + PosetBalance.orderPolytopeDev P y z ^ 2"
         }
       ],
       "kind": "structure",
       "name": "PosetBalance.ACPPOrderPolytopeHyp",
-      "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → (V → V → ℝ) → (V → ℝ) → Prop"
+      "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → Prop"
     },
     {
       "constructors": [
@@ -589,6 +514,30 @@
       "value": "PosetBalance.FinPoset.ofPartialOrder (Fin 1)"
     },
     {
+      "equations": [
+        {
+          "name": "PosetBalance.FinPoset.subposet.eq_1",
+          "statement": "∀ {V : Type u} (P : PosetBalance.FinPoset V) (p : V → Prop), P.subposet p = { le := fun (x y : { x : V // p x }) => P.le (↑x : V) (↑y : V), lt := fun (x y : { x : V // p x }) => P.lt (↑x : V) (↑y : V), le_refl := ⋯, le_trans := ⋯, le_antisymm := ⋯, lt_iff_le_not_ge := ⋯, decLe := fun (x y : { x : V // p x }) => P.decLe (↑x : V) (↑y : V), decLt := fun (x y : { x : V // p x }) => P.decLt (↑x : V) (↑y : V) }"
+        }
+      ],
+      "kind": "def",
+      "name": "PosetBalance.FinPoset.subposet",
+      "type": "{V : Type u} → PosetBalance.FinPoset V → (p : V → Prop) → PosetBalance.FinPoset { x : V // p x }",
+      "value": "fun {V : Type u} (P : PosetBalance.FinPoset V) (p : V → Prop) =>\n  { le := fun (x y : { x : V // p x }) => P.le ↑x ↑y, lt := fun (x y : { x : V // p x }) => P.lt ↑x ↑y, le_refl := ⋯,\n    le_trans := ⋯, le_antisymm := ⋯, lt_iff_le_not_ge := ⋯, decLe := fun (x y : { x : V // p x }) => P.decLe ↑x ↑y,\n    decLt := fun (x y : { x : V // p x }) => P.decLt ↑x ↑y }",
+      "value_typed": "fun {V : Type u} (P : PosetBalance.FinPoset V) (p : V → Prop) =>\n  { le := fun (x y : { x : V // p x }) => P.le (↑x : V) (↑y : V),\n    lt := fun (x y : { x : V // p x }) => P.lt (↑x : V) (↑y : V), le_refl := ⋯, le_trans := ⋯, le_antisymm := ⋯,\n    lt_iff_le_not_ge := ⋯, decLe := fun (x y : { x : V // p x }) => P.decLe (↑x : V) (↑y : V),\n    decLt := fun (x y : { x : V // p x }) => P.decLt (↑x : V) (↑y : V) }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PosetBalance.HaqiIdealHyp",
+      "type": "(V : Type u) → [Fintype V] → [DecidableEq V] → Prop",
+      "value": "fun (V : Type u) [Fintype V] [DecidableEq V] =>\n  ∀ (Q : PosetBalance.FinPoset V) (I : Finset V),\n    I.Nonempty →\n      (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) →\n        ∃ x ∈ I, (∀ y ∈ I, ¬Q.lt x y) ∧ ↑I.card - ↑{u ∈ I | ∀ v ∈ I, ¬Q.lt u v}.card ≤ ↑(PosetBalance.avgRank0 Q x)",
+      "value_typed": "fun (V : Type u) [Fintype V] [DecidableEq V] =>\n  ∀ (Q : PosetBalance.FinPoset V) (I : Finset V),\n    I.Nonempty →\n      (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) →\n        ∃ x ∈ I,\n          (∀ y ∈ I, ¬Q.lt x y) ∧\n            (↑I.card : ℝ) - (↑{u ∈ I | ∀ v ∈ I, ¬Q.lt u v}.card : ℝ) ≤ (↑(PosetBalance.avgRank0 Q x) : ℝ)"
+    },
+    {
       "kind": "def",
       "name": "PosetBalance.IsChainColoring",
       "type": "{V : Type u} → PosetBalance.FinPoset V → (m : ℕ) → (V → Fin m) → Prop",
@@ -655,6 +604,12 @@
       "name": "PosetBalance.K_one_third",
       "type": "ℕ",
       "value": "7071323883878"
+    },
+    {
+      "kind": "def",
+      "name": "PosetBalance.K_one_third_dagger",
+      "type": "ℕ",
+      "value": "98470091648"
     },
     {
       "kind": "def",
@@ -1117,6 +1072,16 @@
       "value": "fun (s : ℝ) => max (7 / 2 * √(s ^ 2 + 1 / 4) - 1 / 4) (7 / 2 * s)"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "PosetBalance.acppWindow",
+      "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → V → ℚ",
+      "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x : V) =>\n  (∑ σ ∈ PosetBalance.linearExtensions P, (↑(↑(σ x) + 1) - ↑({y : V | P.lt y x}.sup fun (y : V) => ↑(σ y) + 1))) /\n    ↑(PosetBalance.extCount P)",
+      "value_typed": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x : V) =>\n  (∑ σ ∈ PosetBalance.linearExtensions P,\n      ((↑((↑((σ : V → Fin (Fintype.card V)) x) : ℕ) + 1) : ℚ) -\n        (↑({y : V | P.lt y x}.sup fun (y : V) => (↑((σ : V → Fin (Fintype.card V)) y) : ℕ) + 1) : ℚ))) /\n    (↑(PosetBalance.extCount P) : ℚ)"
+    },
+    {
       "kind": "def",
       "name": "PosetBalance.akC",
       "type": "ℕ → ℕ",
@@ -1513,6 +1478,12 @@
     },
     {
       "kind": "def",
+      "name": "PosetBalance.min2Core",
+      "type": "{V : Type u} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (P : PosetBalance.FinPoset V) → PosetBalance.FinPoset { z : V // z ∉ PosetBalance.strictLowerChain P }",
+      "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) =>\n  P.subposet fun (z : V) => z ∉ PosetBalance.strictLowerChain P"
+    },
+    {
+      "kind": "def",
       "name": "PosetBalance.minElems",
       "type": "{V : Type u} → [Fintype V] → PosetBalance.FinPoset V → Finset V",
       "value": "fun {V : Type u} [Fintype V] (P : PosetBalance.FinPoset V) => {x : V | ∀ (y : V), ¬P.lt y x}"
@@ -1552,6 +1523,26 @@
       "name": "PosetBalance.orderIdeals",
       "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → Finset (Finset V)",
       "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) =>\n  Finset.filter (PosetBalance.IsOrderIdeal P) Finset.univ.powerset"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "PosetBalance.orderPolytopeDev",
+      "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → V → V → ℝ",
+      "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x y : V) =>\n  √↑(PosetBalance.orderPolytopeVar P x y)",
+      "value_typed": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x y : V) =>\n  √(↑(PosetBalance.orderPolytopeVar P x y) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "PosetBalance.orderPolytopeVar",
+      "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → V → V → ℚ",
+      "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x y : V) =>\n  PosetBalance.rankDiffVar P x y +\n    (∑ σ ∈ PosetBalance.linearExtensions P,\n        |↑↑(σ x) - ↑↑(σ y)| * (↑(Fintype.card V) + 1 - |↑↑(σ x) - ↑↑(σ y)|) / (↑(Fintype.card V) + 2)) /\n      ↑(PosetBalance.extCount P)",
+      "value_typed": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x y : V) =>\n  PosetBalance.rankDiffVar P x y +\n    (∑ σ ∈ PosetBalance.linearExtensions P,\n        |(↑(↑((σ : V → Fin (Fintype.card V)) x) : ℕ) : ℚ) - (↑(↑((σ : V → Fin (Fintype.card V)) y) : ℕ) : ℚ)| *\n            ((↑(Fintype.card V) : ℚ) + 1 -\n              |(↑(↑((σ : V → Fin (Fintype.card V)) x) : ℕ) : ℚ) - (↑(↑((σ : V → Fin (Fintype.card V)) y) : ℕ) : ℚ)|) /\n          ((↑(Fintype.card V) : ℚ) + 2)) /\n      (↑(PosetBalance.extCount P) : ℚ)"
     },
     {
       "kind": "def",
@@ -1625,6 +1616,16 @@
         "Nat.cast : ℕ → ℚ"
       ],
       "kind": "def",
+      "name": "PosetBalance.rankDiffVar",
+      "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → V → V → ℚ",
+      "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x y : V) =>\n  (∑ σ ∈ PosetBalance.linearExtensions P,\n      (↑↑(σ x) - ↑↑(σ y) - (PosetBalance.avgRank0 P x - PosetBalance.avgRank0 P y)) ^ 2) /\n    ↑(PosetBalance.extCount P)",
+      "value_typed": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x y : V) =>\n  (∑ σ ∈ PosetBalance.linearExtensions P,\n      ((↑(↑((σ : V → Fin (Fintype.card V)) x) : ℕ) : ℚ) - (↑(↑((σ : V → Fin (Fintype.card V)) y) : ℕ) : ℚ) -\n          (PosetBalance.avgRank0 P x - PosetBalance.avgRank0 P y)) ^\n        2) /\n    (↑(PosetBalance.extCount P) : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
       "name": "PosetBalance.rankProb",
       "type": "{V : Type u} → [inst : Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → V → Fin (Fintype.card V) → ℚ",
       "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) (x : V) (k : Fin (Fintype.card V)) =>\n  ↑{σ ∈ PosetBalance.linearExtensions P | σ x = k}.card / ↑(PosetBalance.extCount P)",
@@ -1685,6 +1686,12 @@
       "name": "PosetBalance.spWitness7",
       "type": "PosetBalance.SPPoset",
       "value": "(PosetBalance.spT.ordinalSum PosetBalance.spT).parallelSum PosetBalance.SPPoset.atom"
+    },
+    {
+      "kind": "def",
+      "name": "PosetBalance.strictLowerChain",
+      "type": "{V : Type u} → [Fintype V] → [DecidableEq V] → PosetBalance.FinPoset V → Finset V",
+      "value": "fun {V : Type u} [Fintype V] [DecidableEq V] (P : PosetBalance.FinPoset V) =>\n  {u : V | ∀ (x y : V), P.incomp x y → P.lt u x}"
     },
     {
       "kind": "def",
@@ -1755,7 +1762,7 @@
   ],
   "footguns": [
     {
-      "declaration": "PosetBalance.ACPPExtremalTripleHyp.caseD_nonrigid",
+      "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp.caseD_nonrigid",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -1764,7 +1771,7 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "PosetBalance.ACPPExtremalTripleHyp.casesABC",
+      "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp.casesABC",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -1772,7 +1779,7 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "PosetBalance.ACPPExtremalTripleHyp.rec",
+      "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp.rec",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -1789,26 +1796,12 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "PosetBalance.ACPPOrderPolytopeHyp.mk",
-      "details": [
-        "Real.sqrt"
-      ],
-      "kind": "junk_value_api"
-    },
-    {
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp.rec",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
       ],
       "kind": "division_operator"
-    },
-    {
-      "declaration": "PosetBalance.ACPPOrderPolytopeHyp.rec",
-      "details": [
-        "Real.sqrt"
-      ],
-      "kind": "junk_value_api"
     },
     {
       "declaration": "PosetBalance.AK25bQuantitativeHyp.mk",
@@ -1997,6 +1990,36 @@
       "kind": "division_operator"
     },
     {
+      "declaration": "PosetBalance.acppWindow",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.acppWindow",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
       "declaration": "PosetBalance.acpp_canopy_antichain_pair_transfer",
       "details": [
         "HDiv.hDiv",
@@ -2069,7 +2092,7 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "PosetBalance.acpp_small_range_poset_bridge",
+      "declaration": "PosetBalance.acpp_small_range_poset_bridge_any_nonchain",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -2276,10 +2299,58 @@
       "kind": "junk_value_api"
     },
     {
+      "declaration": "PosetBalance.cond_height_cauchy_schwarz",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.cond_height_cauchy_schwarz",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
       "declaration": "PosetBalance.contested_upset_packing_theorem",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.cor6_large_range_bft",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.cor6_large_range_one_third",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.cor6_large_width_bft",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.cor6_large_width_one_third",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
       ],
       "kind": "division_operator"
     },
@@ -2362,7 +2433,7 @@
       "kind": "nat_truncating_sub"
     },
     {
-      "declaration": "PosetBalance.global_base_bft_tower_conditional_assembly",
+      "declaration": "PosetBalance.global_base_bft_tower_any_nonchain",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -2371,7 +2442,16 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "PosetBalance.global_bft_tower_conditional_assembly",
+      "declaration": "PosetBalance.global_bft_tower_1e5_any_nonchain",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.global_bft_tower_any_nonchain",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat",
@@ -2433,6 +2513,21 @@
       "kind": "division_operator"
     },
     {
+      "declaration": "PosetBalance.orderPolytopeDev",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PosetBalance.orderPolytopeVar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
       "declaration": "PosetBalance.pairProb",
       "details": [
         "HDiv.hDiv",
@@ -2481,6 +2576,14 @@
     },
     {
       "declaration": "PosetBalance.rOneNbhd",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.rankDiffVar",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -2570,6 +2673,69 @@
         "HSub.hSub at Nat"
       ],
       "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PosetBalance.thm7_tightened_large_range_1e5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.thm7_tightened_large_range_bft",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.thm7_tightened_large_width_1e5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.thm7_tightened_large_width_bft",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PosetBalance.thm7_tightened_large_width_one_third",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
     },
     {
       "declaration": "PosetBalance.tightened_canopy_uniform",
@@ -2701,13 +2867,31 @@
     },
     {
       "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) {x y : V}, x ≠ y → ↑(PosetBalance.acppWindow P x) / √3 ≤ PosetBalance.orderPolytopeDev P x y",
+      "statement_sha256": "83ec5223de7e2a8a86f3e2358980e988bce8f6b049a4fafbbaeebe3ee4f1ae03",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) {x y : V}, x ≠ y → (↑(PosetBalance.acppWindow P x) : ℝ) / √3 ≤ PosetBalance.orderPolytopeDev P x y"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.acppWindow_ge_one",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (x : V), 1 ≤ ↑(PosetBalance.acppWindow P x)",
+      "statement_sha256": "fd01e98fe4ae53ac5b38050ab729924fe03d3e31c65e942d0c1c7639b3a6e5aa",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (x : V), 1 ≤ (↑(PosetBalance.acppWindow P x) : ℝ)"
+    },
+    {
+      "cast_targets": [
         "Nat.cast : ℕ → ℝ",
         "Rat.cast : ℚ → ℝ"
       ],
       "name": "PosetBalance.acpp_canopy_antichain_pair_transfer",
-      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), PosetBalance.ACPPOrderPolytopeHyp P dev win → ∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → 2 ≤ B.card → ∀ {G τ c_ell η : ℝ}, 0 < τ → η < 1 → 1 < G → 0 < (1 - η) ^ 2 * G ^ 2 - 1 → (1 - η) * G ≤ 2 * ↑B.card - 1 → (∀ x ∈ B, ∀ y ∈ B, ↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x) ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2) → ∃ x ∈ B, ∃ y ∈ B, P.incomp x y ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ ↑(PosetBalance.pairBalance P x y) ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ ↑(PosetBalance.posetBalance P)",
-      "statement_sha256": "cb6bae404689dfdb5708f7d6d8df7e99df5c44c64d3aa6d962291740a2c0e5db",
-      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), PosetBalance.ACPPOrderPolytopeHyp P dev win → ∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → 2 ≤ B.card → ∀ {G τ c_ell η : ℝ}, 0 < τ → η < 1 → 1 < G → 0 < (1 - η) ^ 2 * G ^ 2 - 1 → (1 - η) * G ≤ 2 * (↑B.card : ℝ) - 1 → (∀ x ∈ B, ∀ y ∈ B, (↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ) ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2) → ∃ x ∈ B, ∃ y ∈ B, P.incomp x y ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ (↑(PosetBalance.pairBalance P x y) : ℝ) ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ (↑(PosetBalance.posetBalance P) : ℝ)"
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → ∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → 2 ≤ B.card → ∀ {G τ c_ell η : ℝ}, 0 < τ → η < 1 → 1 < G → 0 < (1 - η) ^ 2 * G ^ 2 - 1 → (1 - η) * G ≤ 2 * ↑B.card - 1 → (∀ x ∈ B, ∀ y ∈ B, ↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x) ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2) → ∃ x ∈ B, ∃ y ∈ B, P.incomp x y ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ ↑(PosetBalance.pairBalance P x y) ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "632fef44ae980afc1c896ddf45e6b65839cfbf096b8bb2131ed8b8a9ae86a121",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → ∀ (B : Finset V), (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) → 2 ≤ B.card → ∀ {G τ c_ell η : ℝ}, 0 < τ → η < 1 → 1 < G → 0 < (1 - η) ^ 2 * G ^ 2 - 1 → (1 - η) * G ≤ 2 * (↑B.card : ℝ) - 1 → (∀ x ∈ B, ∀ y ∈ B, (↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ) ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2) → ∃ x ∈ B, ∃ y ∈ B, P.incomp x y ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ (↑(PosetBalance.pairBalance P x y) : ℝ) ∧ Real.exp (-1) - PosetBalance.canopyDeficit G τ c_ell η ≤ (↑(PosetBalance.posetBalance P) : ℝ)"
     },
     {
       "cast_targets": [
@@ -2715,9 +2899,9 @@
         "Rat.cast : ℚ → ℝ"
       ],
       "name": "PosetBalance.acpp_canopy_cond_height_loss",
-      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ),\n  PosetBalance.ACPPOrderPolytopeHyp P dev win →\n    ∀ (v_ord : Fin (Fintype.card V) ≃ V),\n      (∀ (i j : Fin (Fintype.card V)), i ≤ j → PosetBalance.avgRank0 P (v_ord i) ≤ PosetBalance.avgRank0 P (v_ord j)) →\n        ∀ (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V) {G τ η ℓ : ℝ} {j₀ : ℕ},\n          G = ↑(PosetBalance.avgRank0 P (v_ord ⟨k₀ + 1, hk₀⟩)) - ↑(PosetBalance.avgRank0 P (v_ord ⟨k₀, ⋯⟩)) →\n            0 < G →\n              (∀ (i : ℕ) (hi : i + 1 < Fintype.card V), ↑(PosetBalance.avgRank0 P (v_ord ⟨i + 1, hi⟩)) - ↑(PosetBalance.avgRank0 P (v_ord ⟨i, ⋯⟩)) ≤ G) →\n                0 < τ →\n                  0 < η →\n                    η < 1 →\n                      0 < ℓ →\n                        ↑(PosetBalance.posetBalance P) ≤ Real.exp (-1) - τ →\n                          ↑j₀ * G ≤ ℓ →\n                            PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2) →\n                              have u := v_ord ⟨k₀, ⋯⟩;\n                              have v := v_ord ⟨k₀ + 1, hk₀⟩;\n                              have I := {z : V | PosetBalance.avgRank0 P z ≤ PosetBalance.avgRank0 P u};\n                              ∃ (Q : PosetBalance.FinPoset V) (B : Finset V), (∀ (x y : V), P.lt x y → Q.lt x y) ∧ (∀ (σ : V ≃ Fin (Fintype.card V)), σ ∈ PosetBalance.linearExtensions Q ↔ σ ∈ PosetBalance.linearExtensions P ∧ (∀ (z : V), ↑(PosetBalance.avgRank0 P z) ≤ ↑(PosetBalance.avgRank0 P u) - ℓ → σ z < σ u) ∧ ∀ (z : V), ↑(PosetBalance.avgRank0 P v) + ℓ ≤ ↑(PosetBalance.avgRank0 P z) → σ v < σ z) ∧ 1 - ↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P) ≤ PosetBalance.canopyConcentrationAt G τ j₀ ∧ 0 < PosetBalance.extCount Q ∧ (∀ s ∈ I, ∀ t ∈ Finset.univ \\ I, (1 - η) * G ≤ ↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s)) ∧ (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) ∧ (1 - η) * G ≤ 2 * ↑B.card - 1 ∧ ∀ x ∈ B, ∀ y ∈ B, ↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x) ≤ ℓ",
-      "statement_sha256": "320958fb69b5eab869a4097826dd2a9098eb5924f764fff391c2fc8c943f549b",
-      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ),\n  PosetBalance.ACPPOrderPolytopeHyp P dev win →\n    ∀ (v_ord : Fin (Fintype.card V) ≃ V),\n      (∀ (i j : Fin (Fintype.card V)), i ≤ j → PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) i) ≤ PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) j)) →\n        ∀ (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V) {G τ η ℓ : ℝ} {j₀ : ℕ},\n          G = (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨k₀ + 1, hk₀⟩)) : ℝ) - (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨k₀, ⋯⟩)) : ℝ) →\n            0 < G →\n              (∀ (i : ℕ) (hi : i + 1 < Fintype.card V), (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨i + 1, hi⟩)) : ℝ) - (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨i, ⋯⟩)) : ℝ) ≤ G) →\n                0 < τ →\n                  0 < η →\n                    η < 1 →\n                      0 < ℓ →\n                        (↑(PosetBalance.posetBalance P) : ℝ) ≤ Real.exp (-1) - τ →\n                          (↑j₀ : ℝ) * G ≤ ℓ →\n                            PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2) →\n                              have u := (v_ord : Fin (Fintype.card V) → V) ⟨k₀, ⋯⟩;\n                              have v := (v_ord : Fin (Fintype.card V) → V) ⟨k₀ + 1, hk₀⟩;\n                              have I := {z : V | PosetBalance.avgRank0 P z ≤ PosetBalance.avgRank0 P u};\n                              ∃ (Q : PosetBalance.FinPoset V) (B : Finset V), (∀ (x y : V), P.lt x y → Q.lt x y) ∧ (∀ (σ : V ≃ Fin (Fintype.card V)), σ ∈ PosetBalance.linearExtensions Q ↔ σ ∈ PosetBalance.linearExtensions P ∧ (∀ (z : V), (↑(PosetBalance.avgRank0 P z) : ℝ) ≤ (↑(PosetBalance.avgRank0 P u) : ℝ) - ℓ → (σ : V → Fin (Fintype.card V)) z < (σ : V → Fin (Fintype.card V)) u) ∧ ∀ (z : V), (↑(PosetBalance.avgRank0 P v) : ℝ) + ℓ ≤ (↑(PosetBalance.avgRank0 P z) : ℝ) → (σ : V → Fin (Fintype.card V)) v < (σ : V → Fin (Fintype.card V)) z) ∧ 1 - (↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ) ≤ PosetBalance.canopyConcentrationAt G τ j₀ ∧ 0 < PosetBalance.extCount Q ∧ (∀ s ∈ I, ∀ t ∈ Finset.univ \\ I, (1 - η) * G ≤ (↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ)) ∧ (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) ∧ (1 - η) * G ≤ 2 * (↑B.card : ℝ) - 1 ∧ ∀ x ∈ B, ∀ y ∈ B, (↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ) ≤ ℓ"
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V),\n  PosetBalance.ACPPOrderPolytopeHyp P →\n    PosetBalance.HaqiIdealHyp V →\n      ∀ (v_ord : Fin (Fintype.card V) ≃ V),\n        (∀ (i j : Fin (Fintype.card V)), i ≤ j → PosetBalance.avgRank0 P (v_ord i) ≤ PosetBalance.avgRank0 P (v_ord j)) →\n          ∀ (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V) {G τ η ℓ : ℝ} {j₀ : ℕ},\n            G = ↑(PosetBalance.avgRank0 P (v_ord ⟨k₀ + 1, hk₀⟩)) - ↑(PosetBalance.avgRank0 P (v_ord ⟨k₀, ⋯⟩)) →\n              0 < G →\n                (∀ (i : ℕ) (hi : i + 1 < Fintype.card V), ↑(PosetBalance.avgRank0 P (v_ord ⟨i + 1, hi⟩)) - ↑(PosetBalance.avgRank0 P (v_ord ⟨i, ⋯⟩)) ≤ G) →\n                  0 < τ →\n                    0 < η →\n                      η < 1 →\n                        0 < ℓ →\n                          ↑(PosetBalance.posetBalance P) ≤ Real.exp (-1) - τ →\n                            ↑j₀ * G ≤ ℓ →\n                              PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2) →\n                                have u := v_ord ⟨k₀, ⋯⟩;\n                                have v := v_ord ⟨k₀ + 1, hk₀⟩;\n                                have I := {z : V | PosetBalance.avgRank0 P z ≤ PosetBalance.avgRank0 P u};\n                                ∃ (Q : PosetBalance.FinPoset V) (B : Finset V), (∀ (x y : V), P.lt x y → Q.lt x y) ∧ (∀ (σ : V ≃ Fin (Fintype.card V)), σ ∈ PosetBalance.linearExtensions Q ↔ σ ∈ PosetBalance.linearExtensions P ∧ (∀ (z : V), ↑(PosetBalance.avgRank0 P z) ≤ ↑(PosetBalance.avgRank0 P u) - ℓ → σ z < σ u) ∧ ∀ (z : V), ↑(PosetBalance.avgRank0 P v) + ℓ ≤ ↑(PosetBalance.avgRank0 P z) → σ v < σ z) ∧ 1 - ↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P) ≤ PosetBalance.canopyConcentrationAt G τ j₀ ∧ 0 < PosetBalance.extCount Q ∧ (∀ s ∈ I, ∀ t ∈ Finset.univ \\ I, (1 - η) * G ≤ ↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s)) ∧ (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) ∧ (1 - η) * G ≤ 2 * ↑B.card - 1 ∧ ∀ x ∈ B, ∀ y ∈ B, ↑(PosetBalance.avgRank0 P y) - ↑(PosetBalance.avgRank0 P x) ≤ ℓ",
+      "statement_sha256": "04a0e8f6dfb48b927c4f5996d54b1a010e5162631fbae589f6ca66fe8f574ef5",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V),\n  PosetBalance.ACPPOrderPolytopeHyp P →\n    PosetBalance.HaqiIdealHyp V →\n      ∀ (v_ord : Fin (Fintype.card V) ≃ V),\n        (∀ (i j : Fin (Fintype.card V)), i ≤ j → PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) i) ≤ PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) j)) →\n          ∀ (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V) {G τ η ℓ : ℝ} {j₀ : ℕ},\n            G = (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨k₀ + 1, hk₀⟩)) : ℝ) - (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨k₀, ⋯⟩)) : ℝ) →\n              0 < G →\n                (∀ (i : ℕ) (hi : i + 1 < Fintype.card V), (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨i + 1, hi⟩)) : ℝ) - (↑(PosetBalance.avgRank0 P ((v_ord : Fin (Fintype.card V) → V) ⟨i, ⋯⟩)) : ℝ) ≤ G) →\n                  0 < τ →\n                    0 < η →\n                      η < 1 →\n                        0 < ℓ →\n                          (↑(PosetBalance.posetBalance P) : ℝ) ≤ Real.exp (-1) - τ →\n                            (↑j₀ : ℝ) * G ≤ ℓ →\n                              PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2) →\n                                have u := (v_ord : Fin (Fintype.card V) → V) ⟨k₀, ⋯⟩;\n                                have v := (v_ord : Fin (Fintype.card V) → V) ⟨k₀ + 1, hk₀⟩;\n                                have I := {z : V | PosetBalance.avgRank0 P z ≤ PosetBalance.avgRank0 P u};\n                                ∃ (Q : PosetBalance.FinPoset V) (B : Finset V), (∀ (x y : V), P.lt x y → Q.lt x y) ∧ (∀ (σ : V ≃ Fin (Fintype.card V)), σ ∈ PosetBalance.linearExtensions Q ↔ σ ∈ PosetBalance.linearExtensions P ∧ (∀ (z : V), (↑(PosetBalance.avgRank0 P z) : ℝ) ≤ (↑(PosetBalance.avgRank0 P u) : ℝ) - ℓ → (σ : V → Fin (Fintype.card V)) z < (σ : V → Fin (Fintype.card V)) u) ∧ ∀ (z : V), (↑(PosetBalance.avgRank0 P v) : ℝ) + ℓ ≤ (↑(PosetBalance.avgRank0 P z) : ℝ) → (σ : V → Fin (Fintype.card V)) v < (σ : V → Fin (Fintype.card V)) z) ∧ 1 - (↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ) ≤ PosetBalance.canopyConcentrationAt G τ j₀ ∧ 0 < PosetBalance.extCount Q ∧ (∀ s ∈ I, ∀ t ∈ Finset.univ \\ I, (1 - η) * G ≤ (↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ)) ∧ (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) ∧ (1 - η) * G ≤ 2 * (↑B.card : ℝ) - 1 ∧ ∀ x ∈ B, ∀ y ∈ B, (↑(PosetBalance.avgRank0 P y) : ℝ) - (↑(PosetBalance.avgRank0 P x) : ℝ) ≤ ℓ"
     },
     {
       "cast_targets": [
@@ -2734,9 +2918,9 @@
         "Rat.cast : ℚ → ℝ"
       ],
       "name": "PosetBalance.acpp_large_width_canopy_lower_bound",
-      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), PosetBalance.ACPPOrderPolytopeHyp P dev win → ∀ (K : ℕ), 1 ≤ K → ∀ {G₀ τ c_ell η : ℝ}, 0 < τ → τ < Real.exp (-1) → 0 < η → η < 1 → 0 < c_ell → 1 < G₀ → 2 * √3 * G₀ / τ ≤ ↑K → (∀ (G : ℝ), G₀ ≤ G → (∃ (j₀ : ℕ), ↑j₀ * G ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2 ∧ PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) ∧ PosetBalance.canopyDeficit G τ c_ell η < τ ∧ 1 < (1 - η) * G) → PosetBalance.posetWidthLe P K ∨ Real.exp (-1) - τ < ↑(PosetBalance.posetBalance P)",
-      "statement_sha256": "39da083e4e6f5fe42fbc8f5451e30dd864abc08b65e7a0ca9358446ef2d9a497",
-      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), PosetBalance.ACPPOrderPolytopeHyp P dev win → ∀ (K : ℕ), 1 ≤ K → ∀ {G₀ τ c_ell η : ℝ}, 0 < τ → τ < Real.exp (-1) → 0 < η → η < 1 → 0 < c_ell → 1 < G₀ → 2 * √3 * G₀ / τ ≤ (↑K : ℝ) → (∀ (G : ℝ), G₀ ≤ G → (∃ (j₀ : ℕ), (↑j₀ : ℝ) * G ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2 ∧ PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) ∧ PosetBalance.canopyDeficit G τ c_ell η < τ ∧ 1 < (1 - η) * G) → PosetBalance.posetWidthLe P K ∨ Real.exp (-1) - τ < (↑(PosetBalance.posetBalance P) : ℝ)"
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → ∀ (K : ℕ), 1 ≤ K → ∀ {G₀ τ c_ell η : ℝ}, 0 < τ → τ < Real.exp (-1) → 0 < η → η < 1 → 0 < c_ell → 1 < G₀ → 2 * √3 * G₀ / τ ≤ ↑K → (∀ (G : ℝ), G₀ ≤ G → (∃ (j₀ : ℕ), ↑j₀ * G ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2 ∧ PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) ∧ PosetBalance.canopyDeficit G τ c_ell η < τ ∧ 1 < (1 - η) * G) → PosetBalance.posetWidthLe P K ∨ Real.exp (-1) - τ < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "25aff17d0819f9f9e94bb2bc58d87270a453af84981855df64184e206ff3289b",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → ∀ (K : ℕ), 1 ≤ K → ∀ {G₀ τ c_ell η : ℝ}, 0 < τ → τ < Real.exp (-1) → 0 < η → η < 1 → 0 < c_ell → 1 < G₀ → 2 * √3 * G₀ / τ ≤ (↑K : ℝ) → (∀ (G : ℝ), G₀ ≤ G → (∃ (j₀ : ℕ), (↑j₀ : ℝ) * G ≤ c_ell * G * Real.log G ^ 2 / τ ^ 2 ∧ PosetBalance.canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) ∧ PosetBalance.canopyDeficit G τ c_ell η < τ ∧ 1 < (1 - η) * G) → PosetBalance.posetWidthLe P K ∨ Real.exp (-1) - τ < (↑(PosetBalance.posetBalance P) : ℝ)"
     },
     {
       "cast_targets": [
@@ -2778,10 +2962,10 @@
       "cast_targets": [
         "Rat.cast : ℚ → ℝ"
       ],
-      "name": "PosetBalance.acpp_small_range_poset_bridge",
-      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 7 ≤ D → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleHyp P → PosetBalance.cBFT + ↑(PosetBalance.etaDagger D) < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + ↑(PosetBalance.etaStar D) < ↑(PosetBalance.posetBalance P)",
-      "statement_sha256": "60be05ba8f3390fb6c6371188028fc7b552d702fdf23377554099277714d3808",
-      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 7 ≤ D → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleHyp P → PosetBalance.cBFT + (↑(PosetBalance.etaDagger D) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + (↑(PosetBalance.etaStar D) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ)"
+      "name": "PosetBalance.acpp_small_range_poset_bridge_any_nonchain",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 7 ≤ D → (∃ (x : V) (y : V), P.incomp x y) → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.cBFT + ↑(PosetBalance.etaDagger D) < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + ↑(PosetBalance.etaStar D) < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "5e09b6954c78d903695479f0b76a36c76b2c581aa271c4c26850cd3e1adb7b7e",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 7 ≤ D → (∃ (x : V) (y : V), P.incomp x y) → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.cBFT + (↑(PosetBalance.etaDagger D) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + (↑(PosetBalance.etaStar D) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ)"
     },
     {
       "cast_targets": [
@@ -2871,9 +3055,51 @@
       "statement_sha256": "2f3ffd1a936c0d3e2a251fdeb9a6e988e27accdbb7785ffefb1961ce493e1f6b"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.cond_height_cauchy_schwarz",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → ∀ (s t : V), |↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) - (↑(PosetBalance.avgRank0 P t) - ↑(PosetBalance.avgRank0 P s))| ≤ √↑(PosetBalance.rankDiffVar P s t) * √((1 - ↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)) / (↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P))) ∧ |↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) - (↑(PosetBalance.avgRank0 P t) - ↑(PosetBalance.avgRank0 P s))| ≤ PosetBalance.orderPolytopeDev P s t * √((1 - ↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)) / (↑(PosetBalance.extCount Q) / ↑(PosetBalance.extCount P)))",
+      "statement_sha256": "504facdc1d8887dd3bea4bf2ce5a946f52006c8d0bf31cb451287d01e935279d",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P Q : PosetBalance.FinPoset V), (∀ (x y : V), P.lt x y → Q.lt x y) → ∀ (s t : V), |(↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ) - ((↑(PosetBalance.avgRank0 P t) : ℝ) - (↑(PosetBalance.avgRank0 P s) : ℝ))| ≤ √(↑(PosetBalance.rankDiffVar P s t) : ℝ) * √((1 - (↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ)) / ((↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ))) ∧ |(↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ) - ((↑(PosetBalance.avgRank0 P t) : ℝ) - (↑(PosetBalance.avgRank0 P s) : ℝ))| ≤ PosetBalance.orderPolytopeDev P s t * √((1 - (↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ)) / ((↑(PosetBalance.extCount Q) : ℝ) / (↑(PosetBalance.extCount P) : ℝ)))"
+    },
+    {
       "name": "PosetBalance.contested_upset_packing_theorem",
       "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), 2 ^ ((PosetBalance.contestedMin P).card + 1) < ((PosetBalance.contestedMin P).card + 2) * (PosetBalance.minElems P).card → ∃ x ∈ PosetBalance.minElems P, ∃ y ∈ PosetBalance.minElems P, P.incomp x y ∧ (PosetBalance.slaveSet P x y).card ≤ 1 ∧ (PosetBalance.slaveSet P y x).card ≤ 1 ∧ 1 / 3 ≤ PosetBalance.pairBalance P x y ∧ 1 / 3 ≤ PosetBalance.posetBalance P",
       "statement_sha256": "b33afe41f22a0a171cc85f7dc5ab3322da587ce69876925b7d119ea34f53fb91"
+    },
+    {
+      "name": "PosetBalance.cor6_large_range_bft",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT (2 / 9) PosetBalance.E_BFT → (∀ (v : V), PosetBalance.incompDeg P v ≤ PosetBalance.L_BFT) ∨ 5 / 18 < PosetBalance.posetBalance P",
+      "statement_sha256": "81f653f879a24d09bb31b3c6332ccca857fada3273b7bd49365dd27b1038a9d9"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.cor6_large_range_one_third",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_one_third (1 / 6) PosetBalance.E_one_third → (∀ (v : V), PosetBalance.incompDeg P v ≤ PosetBalance.L_one_third) ∨ 1 / 3 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "9ba7a6b3b4798fac9bbe8c5e04bd89bf9df9d618537282f99bfc319fe1531f18",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_one_third (1 / 6) PosetBalance.E_one_third → (∀ (v : V), PosetBalance.incompDeg P v ≤ PosetBalance.L_one_third) ∨ 1 / 3 < (↑(PosetBalance.posetBalance P) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.cor6_large_width_bft",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_BFT ∨ Real.exp (-1) - 9 / 100 < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + 1 / 700 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "8a9aed51fea61acffb951ddcdae59a164776f7ccae2f22872ae1fe0a8b13a58e",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_BFT ∨ Real.exp (-1) - 9 / 100 < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + 1 / 700 < (↑(PosetBalance.posetBalance P) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.cor6_large_width_one_third",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_one_third ∨ Real.exp (-1) - 17 / 500 < ↑(PosetBalance.posetBalance P) ∧ 1 / 3 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "31751a3327f79cf408ce4c5f2cfdce33465e724bd153c8c273a6fceaf03319cb",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_one_third ∨ Real.exp (-1) - 17 / 500 < (↑(PosetBalance.posetBalance P) : ℝ) ∧ 1 / 3 < (↑(PosetBalance.posetBalance P) : ℝ)"
     },
     {
       "name": "PosetBalance.eps_dagger_three_level_tower",
@@ -2954,19 +3180,38 @@
       "cast_targets": [
         "Rat.cast : ℚ → ℝ"
       ],
-      "name": "PosetBalance.global_base_bft_tower_conditional_assembly",
-      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleHyp P → PosetBalance.ACPPOrderPolytopeHyp P dev win → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT (2 / 9) PosetBalance.E_BFT → PosetBalance.cBFT + ↑(PosetBalance.etaStar PosetBalance.L_BFT) < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 79 < ↑(PosetBalance.posetBalance P)",
-      "statement_sha256": "10bc52bfaf8a0c5b931e2a7cf9ff4829c51e8428da7586be0c320901dba92dfc",
-      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleHyp P → PosetBalance.ACPPOrderPolytopeHyp P dev win → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT (2 / 9) PosetBalance.E_BFT → PosetBalance.cBFT + (↑(PosetBalance.etaStar PosetBalance.L_BFT) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 79 < (↑(PosetBalance.posetBalance P) : ℝ)"
+      "name": "PosetBalance.global_base_bft_tower_any_nonchain",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT (2 / 9) PosetBalance.E_BFT → PosetBalance.cBFT + ↑(PosetBalance.etaStar PosetBalance.L_BFT) < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 79 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "a2ac865376299e12e0c9f02fb0313def4e708b4cd2ba90f1a20bf48d08064308",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT (2 / 9) PosetBalance.E_BFT → PosetBalance.cBFT + (↑(PosetBalance.etaStar PosetBalance.L_BFT) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 79 < (↑(PosetBalance.posetBalance P) : ℝ)"
     },
     {
       "cast_targets": [
         "Rat.cast : ℚ → ℝ"
       ],
-      "name": "PosetBalance.global_bft_tower_conditional_assembly",
-      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleHyp P → PosetBalance.ACPPOrderPolytopeHyp P dev win → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger ^ 2)) → PosetBalance.cBFT + ↑(PosetBalance.etaDagger PosetBalance.L_BFT_dagger) < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 66 < ↑(PosetBalance.posetBalance P)",
-      "statement_sha256": "16ae4cb5d8e82ee4a906f9d151004a3c9b248208d3685e35e60b11149157319c",
-      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (dev : V → V → ℝ) (win : V → ℝ), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleHyp P → PosetBalance.ACPPOrderPolytopeHyp P dev win → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger ^ 2)) → PosetBalance.cBFT + (↑(PosetBalance.etaDagger PosetBalance.L_BFT_dagger) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 66 < (↑(PosetBalance.posetBalance P) : ℝ)"
+      "name": "PosetBalance.global_bft_tower_1e5_any_nonchain",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger_1e5 (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger_1e5 ^ 2)) → PosetBalance.cBFT + ↑(PosetBalance.etaDagger PosetBalance.L_BFT_dagger_1e5) < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 65 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "e274b69c37fef7e1620ca9f7ef8adc2d0922b52cb2482ad1018bf3e7783e5807",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger_1e5 (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger_1e5 ^ 2)) → PosetBalance.cBFT + (↑(PosetBalance.etaDagger PosetBalance.L_BFT_dagger_1e5) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 65 < (↑(PosetBalance.posetBalance P) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.global_bft_tower_any_nonchain",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger ^ 2)) → PosetBalance.cBFT + ↑(PosetBalance.etaDagger PosetBalance.L_BFT_dagger) < ↑(PosetBalance.posetBalance P) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 66 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "c2ff4197b0c2ad9aedf80003a07c8b39ec4406425fb161d543a768024902aa52",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → 1 / 3 ≤ PosetBalance.posetBalance P ∨ PosetBalance.ACPPExtremalTripleCoreHyp (PosetBalance.min2Core P) → PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger ^ 2)) → PosetBalance.cBFT + (↑(PosetBalance.etaDagger PosetBalance.L_BFT_dagger) : ℝ) < (↑(PosetBalance.posetBalance P) : ℝ) ∧ PosetBalance.cBFT + 1 / 2 ^ 2 ^ 2 ^ 66 < (↑(PosetBalance.posetBalance P) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.haqi_ideal_gap_bound",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V], PosetBalance.HaqiIdealHyp V → ∀ (Q : PosetBalance.FinPoset V) (I : Finset V), I.Nonempty → (Finset.univ \\ I).Nonempty → (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) → ∃ s ∈ I, ∃ t ∈ Finset.univ \\ I, ↑(PosetBalance.avgRank0 Q t) - ↑(PosetBalance.avgRank0 Q s) ≤ ↑{x ∈ I | ∀ y ∈ I, ¬Q.lt x y}.card + ↑{y ∈ Finset.univ \\ I | ∀ x ∈ Finset.univ \\ I, ¬Q.lt x y}.card - 1",
+      "statement_sha256": "c09e2b2477ad87ee7dda2b910dada4aeee747b6f81706a9e1daa4ebfddaf9134",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V], PosetBalance.HaqiIdealHyp V → ∀ (Q : PosetBalance.FinPoset V) (I : Finset V), I.Nonempty → (Finset.univ \\ I).Nonempty → (∀ (x y : V), y ∈ I → Q.lt x y → x ∈ I) → ∃ s ∈ I, ∃ t ∈ Finset.univ \\ I, (↑(PosetBalance.avgRank0 Q t) : ℝ) - (↑(PosetBalance.avgRank0 Q s) : ℝ) ≤ (↑{x ∈ I | ∀ y ∈ I, ¬Q.lt x y}.card : ℝ) + (↑{y ∈ Finset.univ \\ I | ∀ x ∈ Finset.univ \\ I, ¬Q.lt x y}.card : ℝ) - 1"
     },
     {
       "name": "PosetBalance.isStrictPosetBool_F5",
@@ -2987,6 +3232,12 @@
       "name": "PosetBalance.isStrictPosetBool_trans",
       "statement": "∀ {n : ℕ} {ltB : Fin n → Fin n → Bool}, PosetBalance.isStrictPosetBool ltB = true → ∀ {i j k : Fin n}, ltB i j = true → ltB j k = true → ltB i k = true",
       "statement_sha256": "9a14bbcbb290b57c79d885706bfd2dea07d3581c0edbe4e9036ea8b3eda3fa06"
+    },
+    {
+      "name": "PosetBalance.min2Core_reduction",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → (∃ (x : { z : V // z ∉ PosetBalance.strictLowerChain P }) (y : { z : V // z ∉ PosetBalance.strictLowerChain P }), (PosetBalance.min2Core P).incomp x y) ∧ 2 ≤ (PosetBalance.minElems (PosetBalance.min2Core P)).card ∧ PosetBalance.posetBalance (PosetBalance.min2Core P) = PosetBalance.posetBalance P ∧ (∀ (z : { z : V // z ∉ PosetBalance.strictLowerChain P }), PosetBalance.incompDeg (PosetBalance.min2Core P) z = PosetBalance.incompDeg P ↑z) ∧ ∀ (K : ℕ), 1 ≤ K → (PosetBalance.posetWidthLe (PosetBalance.min2Core P) K ↔ PosetBalance.posetWidthLe P K)",
+      "statement_sha256": "54f730fea3330a7c92608b965bbc24e4a1881c3c0cd730f58cf777ceb85b9eb2",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), (∃ (x : V) (y : V), P.incomp x y) → (∃ (x : { z : V // z ∉ PosetBalance.strictLowerChain P }) (y : { z : V // z ∉ PosetBalance.strictLowerChain P }), (PosetBalance.min2Core P).incomp x y) ∧ 2 ≤ (PosetBalance.minElems (PosetBalance.min2Core P)).card ∧ PosetBalance.posetBalance (PosetBalance.min2Core P) = PosetBalance.posetBalance P ∧ (∀ (z : { z : V // z ∉ PosetBalance.strictLowerChain P }), PosetBalance.incompDeg (PosetBalance.min2Core P) z = PosetBalance.incompDeg P (↑z : V)) ∧ ∀ (K : ℕ), 1 ≤ K → (PosetBalance.posetWidthLe (PosetBalance.min2Core P) K ↔ PosetBalance.posetWidthLe P K)"
     },
     {
       "cast_targets": [
@@ -3010,6 +3261,21 @@
       "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 2 ≤ D → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → ∀ {x y w : V}, P.incomp x y → 0 < PosetBalance.tripleBefore P y w x → (PosetBalance.oneNbhdDeletionSet P x y w).card ≤ D ∧ PosetBalance.extCount P ≤ PosetBalance.totalSlotBound D * PosetBalance.tripleBefore P y w x ∧ 1 / ↑(PosetBalance.totalSlotBound D) ≤ ↑(PosetBalance.tripleBefore P y w x) / ↑(PosetBalance.extCount P)",
       "statement_sha256": "b818ce5290a5862e8a5f96617289790f47782f0f7b4d515305794887527cc221",
       "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (D : ℕ), 2 ≤ D → (∀ (v : V), PosetBalance.incompDeg P v ≤ D) → ∀ {x y w : V}, P.incomp x y → 0 < PosetBalance.tripleBefore P y w x → (PosetBalance.oneNbhdDeletionSet P x y w).card ≤ D ∧ PosetBalance.extCount P ≤ PosetBalance.totalSlotBound D * PosetBalance.tripleBefore P y w x ∧ 1 / (↑(PosetBalance.totalSlotBound D) : ℚ) ≤ (↑(PosetBalance.tripleBefore P y w x) : ℚ) / (↑(PosetBalance.extCount P) : ℚ)"
+    },
+    {
+      "name": "PosetBalance.one_neighborhood_deletion_subset_incompNbhd",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) {x y w : V}, P.incomp x y → 0 < PosetBalance.tripleBefore P y w x → ∃ v ∈ {x, y, w}, PosetBalance.oneNbhdDeletionSet P x y w ⊆ PosetBalance.incompNbhd P v",
+      "statement_sha256": "2d907495430c59c1564cbdedcba0ece393f9145dc3fe2c73338a4ffbc4e581ee"
+    },
+    {
+      "name": "PosetBalance.orderPolytopeDev_pos",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) {x y : V}, x ≠ y → 0 < PosetBalance.orderPolytopeDev P x y",
+      "statement_sha256": "6d030627d6a6b4cfba9c161afca84bd2edb8aa553247ff6efbe14744c3115443"
+    },
+    {
+      "name": "PosetBalance.orderPolytopeDev_symm",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (x y : V), PosetBalance.orderPolytopeDev P x y = PosetBalance.orderPolytopeDev P y x",
+      "statement_sha256": "9a77df63ef7f605a804c62689c02045decdca0fad7b5291b5c6aa1d57c1fbc0d"
     },
     {
       "name": "PosetBalance.pairBalance_ordinalSum_inl",
@@ -3105,6 +3371,12 @@
       "statement_sha256": "cefe06ee8828c208edfbcff59eecb8db0a6dc66641a6232e1ac4a1c4bc9af89e"
     },
     {
+      "name": "PosetBalance.strip_unique_min_reduction",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (m : V), PosetBalance.minElems P = {m} → (∃ (x : V) (y : V), P.incomp x y) → (∀ (z : V), z ≠ m → P.lt m z) ∧ (∃ (x : { z : V // z ≠ m }) (y : { z : V // z ≠ m }), (P.subposet fun (x : V) => x ≠ m).incomp x y) ∧ PosetBalance.posetBalance (P.subposet fun (x : V) => x ≠ m) = PosetBalance.posetBalance P ∧ (∀ (z : { z : V // z ≠ m }), PosetBalance.incompDeg (P.subposet fun (x : V) => x ≠ m) z = PosetBalance.incompDeg P ↑z) ∧ ∀ (K : ℕ), 1 ≤ K → (PosetBalance.posetWidthLe (P.subposet fun (x : V) => x ≠ m) K ↔ PosetBalance.posetWidthLe P K)",
+      "statement_sha256": "9790188c92d81b6a6ef9c02fe10e107e9611d4bf3f24f9b2ab4078bdc7c2779c",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V) (m : V), PosetBalance.minElems P = {m} → (∃ (x : V) (y : V), P.incomp x y) → (∀ (z : V), z ≠ m → P.lt m z) ∧ (∃ (x : { z : V // z ≠ m }) (y : { z : V // z ≠ m }), (P.subposet fun (x : V) => x ≠ m).incomp x y) ∧ PosetBalance.posetBalance (P.subposet fun (x : V) => x ≠ m) = PosetBalance.posetBalance P ∧ (∀ (z : { z : V // z ≠ m }), PosetBalance.incompDeg (P.subposet fun (x : V) => x ≠ m) z = PosetBalance.incompDeg P (↑z : V)) ∧ ∀ (K : ℕ), 1 ≤ K → (PosetBalance.posetWidthLe (P.subposet fun (x : V) => x ≠ m) K ↔ PosetBalance.posetWidthLe P K)"
+    },
+    {
       "name": "PosetBalance.tFamilyCompositions_count_eq_narayanaA_sub_one",
       "statement": "∀ (n : ℕ), (List.filter (fun (bs : List Bool) => bs.any id) (PosetBalance.tCompositions n)).length = PosetBalance.narayanaA n - 1",
       "statement_sha256": "342176836fa733f0197a51c304ae6e4dfd8c592f47897e6b186bb85c5fdde4ff"
@@ -3118,6 +3390,57 @@
       "name": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin",
       "statement": "∀ (n : ℕ), Nonempty (Quotient (PosetBalance.tFamilyIsoSetoid n) ≃ Fin (PosetBalance.narayanaA n - 1))",
       "statement_sha256": "60f0d3c50a15912729ae6cc56f1256e4dea9f7501876ef8c7e2ed4d8eabe6a77"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.thm7_antichain_pair_balance_bound",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → ∀ (B : Finset V), (∀ u ∈ B, ∀ v ∈ B, u ≠ v → P.incomp u v) → ∀ (hB_card : 2 ≤ B.card) (x : Fin B.card → V), Function.Injective x → (∀ (i : Fin B.card), x i ∈ B) → (∀ (i j : Fin B.card), i ≤ j → PosetBalance.avgRank0 P (x i) ≤ PosetBalance.avgRank0 P (x j)) → ∃ (j : Fin (B.card - 1)), Real.exp (-1) - 2 * √3 * (↑(PosetBalance.avgRank0 P (x ⟨B.card - 1, ⋯⟩)) - ↑(PosetBalance.avgRank0 P (x ⟨0, ⋯⟩))) / (↑B.card * (↑B.card - 1)) ≤ ↑(PosetBalance.pairBalance P (x ⟨↑j, ⋯⟩) (x ⟨↑j + 1, ⋯⟩))",
+      "statement_sha256": "7cb3cdf3cbda74c67c4909fcdd64afa1b2e9f4a59af1695ee6e10d914000a36f",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → ∀ (B : Finset V), (∀ u ∈ B, ∀ v ∈ B, u ≠ v → P.incomp u v) → ∀ (hB_card : 2 ≤ B.card) (x : Fin B.card → V), Function.Injective x → (∀ (i : Fin B.card), x i ∈ B) → (∀ (i j : Fin B.card), i ≤ j → PosetBalance.avgRank0 P (x i) ≤ PosetBalance.avgRank0 P (x j)) → ∃ (j : Fin (B.card - 1)), Real.exp (-1) - 2 * √3 * ((↑(PosetBalance.avgRank0 P (x ⟨B.card - 1, ⋯⟩)) : ℝ) - (↑(PosetBalance.avgRank0 P (x ⟨0, ⋯⟩)) : ℝ)) / ((↑B.card : ℝ) * ((↑B.card : ℝ) - 1)) ≤ (↑(PosetBalance.pairBalance P (x ⟨(↑j : ℕ), ⋯⟩) (x ⟨(↑j : ℕ) + 1, ⋯⟩)) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.thm7_tightened_large_range_1e5",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger_1e5 (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger_1e5 ^ 2)) → (∀ (v : V), PosetBalance.incompDeg P v ≤ PosetBalance.L_BFT_dagger_1e5) ∨ PosetBalance.cBFT + 1 / 100000 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "040c00608503c137070a11752a99cf7804580abc0dfc7432ae26dfa0be4a2350",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger_1e5 (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger_1e5 ^ 2)) → (∀ (v : V), PosetBalance.incompDeg P v ≤ PosetBalance.L_BFT_dagger_1e5) ∨ PosetBalance.cBFT + 1 / 100000 < (↑(PosetBalance.posetBalance P) : ℝ)"
+    },
+    {
+      "name": "PosetBalance.thm7_tightened_large_range_bft",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.AK25bQuantitativeHyp P PosetBalance.K_BFT_dagger (2 / 9) (PosetBalance.E_BFT_at (PosetBalance.K_BFT_dagger ^ 2)) → (∀ (v : V), PosetBalance.incompDeg P v ≤ PosetBalance.L_BFT_dagger) ∨ 5 / 18 < PosetBalance.posetBalance P",
+      "statement_sha256": "b40e1ac385e3bc9078fe3685b30c054718d8c6f21be02ab318396247663a8b27"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.thm7_tightened_large_width_1e5",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_BFT_dagger_1e5 ∨ PosetBalance.cBFT + 1 / 100000 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "0bb654067e8f555b19ce7e63f412b986ea4782dec10fd7b0162d2b9c85500095",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_BFT_dagger_1e5 ∨ PosetBalance.cBFT + 1 / 100000 < (↑(PosetBalance.posetBalance P) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.thm7_tightened_large_width_bft",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_BFT_dagger ∨ PosetBalance.cBFT + 1 / 700 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "8a13508cd1a62cd4f9b39a32cf90637f831175b8cb3786b8af6a8cdcc88a2db1",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_BFT_dagger ∨ PosetBalance.cBFT + 1 / 700 < (↑(PosetBalance.posetBalance P) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "PosetBalance.thm7_tightened_large_width_one_third",
+      "statement": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_one_third_dagger ∨ 1 / 3 < ↑(PosetBalance.posetBalance P)",
+      "statement_sha256": "5e8df5c9c046460544f08042ab3778beda95b677c876a4223fb19e4c4f5d28a8",
+      "statement_typed": "∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (P : PosetBalance.FinPoset V), PosetBalance.ACPPOrderPolytopeHyp P → PosetBalance.HaqiIdealHyp V → PosetBalance.posetWidthLe P PosetBalance.K_one_third_dagger ∨ 1 / 3 < (↑(PosetBalance.posetBalance P) : ℝ)"
     },
     {
       "cast_targets": [

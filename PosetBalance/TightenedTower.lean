@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
+public import PosetBalance.OrderPolytope
 public import PosetBalance.TightenedTowerSlotBound
 public import PosetBalance.TightenedTowerBounds
 public import Mathlib.Analysis.Complex.Exponential
@@ -3302,53 +3303,6 @@ theorem ak25b_range_bridge_specializations {V : Type u} [Fintype V] [DecidableEq
     rcases L_BFT_dagger_tower_bounds.2 with ⟨_, _, h16, h65⟩
     exact ⟨hle, lt_of_le_of_lt hle (lt_trans h16 h65)⟩
 
-/-- Atomic external order-polytope inequalities of ACPP (`arXiv:2609.30888v2`, §§5.1–5.2 & eq. (6.11):
-Lovász–Vempala 2007 Lems. 5.4, 5.5(a), 5.7, Aires–Kahn 2025a Cor. 5.1(a) / Eq. (24) / Thm. 2.9,
-Shepp 1982 continuous XYZ correlation inequality, and Haqi–Kahn 2026 Thm. 4.1 ideal inequality)
-stated purely on genuine poset objects `(P, Q, I, B, x, y)` for a finite poset `P : FinPoset V`
-with abstract continuous-order-polytope pairwise deviation map `dev : V → V → ℝ` and window map
-`win : V → ℝ` directly representing ACPP Lemma 5.3's window parameter `a_x = win(x)` (`1 ≤ a_x`,
-`∑_{x ∈ B} a_x ≥ |B|² / 2` on every antichain `B`, and `dev(x, y) ≥ a_x / √3` for all `x ≠ y`,
-yielding `dev(x, y) ≥ max(a_x, a_y) / √3` via `dev_symm`). Contains ZERO custom canopy thresholds
-or cut constants (`K, G₀, τ, c_ell, η, 288, 22, 25, 31/5, 59/10`): every canopy deduction —
-Proposition 6.1, Lemmas 6.5–6.7, free-`η` conditional height loss, `2b - 1 ≥ (1 - η) G`, and
-adjacent-pair transfer back to `P` — is proved in pure-kernel Lean 4 from these atomic premises. -/
-structure ACPPOrderPolytopeHyp {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) : Prop where
-  dev_pos : ∀ x y : V, x ≠ y → 0 < dev x y
-  dev_symm : ∀ x y : V, dev x y = dev y x
-  log_concave_balance :
-    ∀ x y : V, x ≠ y →
-      Real.exp (-1) - |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / dev x y ≤
-        (pairBalance P x y : ℝ)
-  log_concave_tail :
-    ∀ x y : V, avgRank0 P x < avgRank0 P y →
-      (pairProb P y x : ℝ) ≤
-        Real.exp (1 - ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / dev x y)
-  win_ge_one : ∀ x : V, 1 ≤ win x
-  dev_ge_win_div_sqrt3 : ∀ x y : V, x ≠ y → win x / Real.sqrt 3 ≤ dev x y
-  window_antichain_sum :
-    ∀ B : Finset V, (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) →
-      (B.card : ℝ) ^ 2 / 2 ≤ ∑ x ∈ B, win x
-  shepp_correlation :
-    ∀ x y z : V, dev x z ^ 2 ≤ dev x y ^ 2 + dev y z ^ 2
-  cond_height_cauchy_schwarz :
-    ∀ (Q : FinPoset V), (∀ x y : V, P.lt x y → Q.lt x y) → 0 < extCount Q →
-      ∀ s t : V,
-        |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) -
-          ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))| ≤
-          dev s t *
-            Real.sqrt ((1 - (extCount Q : ℝ) / (extCount P : ℝ)) /
-              ((extCount Q : ℝ) / (extCount P : ℝ)))
-  haqi_kahn_ideal :
-    ∀ (Q : FinPoset V), (∀ x y : V, P.lt x y → Q.lt x y) →
-      ∀ I : Finset V, I.Nonempty → (Finset.univ \ I).Nonempty →
-        (∀ x y : V, y ∈ I → Q.lt x y → x ∈ I) →
-        ∃ s ∈ I, ∃ t ∈ Finset.univ \ I,
-          (avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ) ≤
-            ((I.filter (fun x => ∀ y ∈ I, ¬ Q.lt x y)).card : ℝ) +
-            (((Finset.univ \ I).filter (fun y => ∀ x ∈ Finset.univ \ I, ¬ Q.lt x y)).card : ℝ) - 1
-
 private theorem avgRank0_lt_of_lt {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) {x y : V} (hxy : P.lt x y) :
     avgRank0 P x < avgRank0 P y := by
@@ -3894,38 +3848,38 @@ private theorem mem_linearExtensions_canopyCutPoset {V : Type u} [Fintype V] [De
         (hhi_lt y hhi)
 
 private theorem acpp_lemma65_dev_and_sep {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-    (hOP : ACPPOrderPolytopeHyp P dev win) {τ : ℝ} (hτ : 0 < τ)
+    (P : FinPoset V)
+    (hOP : ACPPOrderPolytopeHyp P) {τ : ℝ} (hτ : 0 < τ)
     (hbal : (posetBalance P : ℝ) ≤ Real.exp (-1) - τ)
     {x y : V} (hne : x ≠ y) :
-    dev x y ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / τ ∧
+    orderPolytopeDev P x y ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / τ ∧
     τ / Real.sqrt 3 ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| := by
-  have hdev_pos : 0 < dev x y := hOP.dev_pos x y hne
+  have hdev_pos : 0 < orderPolytopeDev P x y := orderPolytopeDev_pos P hne
   have hpb_le : (pairBalance P x y : ℝ) ≤ (posetBalance P : ℝ) :=
     Rat.cast_mono (pairBalance_le_posetBalance_of_ne P hne)
   have hlc := hOP.log_concave_balance x y hne
-  have hratio : τ ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / dev x y := by linarith
-  have hmul : τ * dev x y ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| :=
+  have hratio : τ ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / orderPolytopeDev P x y := by linarith
+  have hmul : τ * orderPolytopeDev P x y ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| :=
     (le_div_iff₀ hdev_pos).mp hratio
-  have hdev_ub : dev x y ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / τ := by
+  have hdev_ub : orderPolytopeDev P x y ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / τ := by
     rw [le_div_iff₀ hτ, mul_comm]; exact hmul
   have hs3_pos : 0 < Real.sqrt 3 := by
     have hlo := sqrt3_rat_bracket.1
     unfold sqrt3Lo at hlo; push_cast at hlo; linarith
-  have hwin1 : 1 ≤ win x := hOP.win_ge_one x
-  have hdev_lb : 1 / Real.sqrt 3 ≤ dev x y :=
+  have hwin1 : 1 ≤ (acppWindow P x : ℝ) := acppWindow_ge_one P x
+  have hdev_lb : 1 / Real.sqrt 3 ≤ orderPolytopeDev P x y :=
     le_trans (div_le_div_of_nonneg_right hwin1 (le_of_lt hs3_pos))
-      (hOP.dev_ge_win_div_sqrt3 x y hne)
+      (acppWindow_div_sqrt3_le_orderPolytopeDev P hne)
   have hsep : τ / Real.sqrt 3 ≤ |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| := by
-    have h1 : τ * (1 / Real.sqrt 3) ≤ τ * dev x y :=
+    have h1 : τ * (1 / Real.sqrt 3) ≤ τ * orderPolytopeDev P x y :=
       mul_le_mul_of_nonneg_left hdev_lb (le_of_lt hτ)
     have h2 : τ * (1 / Real.sqrt 3) = τ / Real.sqrt 3 := by ring
     linarith
   exact ⟨hdev_ub, hsep⟩
 
 private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-    (hOP : ACPPOrderPolytopeHyp P dev win)
+    (P : FinPoset V)
+    (hOP : ACPPOrderPolytopeHyp P)
     (v_ord : Fin (Fintype.card V) ≃ V)
     (hmono : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v_ord i) ≤ avgRank0 P (v_ord j))
     {G τ : ℝ} (hτ : 0 < τ)
@@ -3934,9 +3888,9 @@ private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
       (avgRank0 P (v_ord ⟨i + 1, hi⟩) : ℝ) -
         (avgRank0 P (v_ord ⟨i, Nat.lt_of_succ_lt hi⟩) : ℝ) ≤ G)
     {x y : V} (hne : x ≠ y) :
-    dev x y ^ 2 ≤ G * |(avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)| / τ ^ 2 := by
+    orderPolytopeDev P x y ^ 2 ≤ G * |(avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)| / τ ^ 2 := by
   have hchain : ∀ (d : ℕ) (i : ℕ) (hd : 1 ≤ d) (hid : i + d < Fintype.card V),
-      dev (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i d) hid⟩) (v_ord ⟨i + d, hid⟩) ^ 2 ≤
+      orderPolytopeDev P (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i d) hid⟩) (v_ord ⟨i + d, hid⟩) ^ 2 ≤
         G * ((avgRank0 P (v_ord ⟨i + d, hid⟩) : ℝ) -
           (avgRank0 P (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i d) hid⟩) : ℝ)) / τ ^ 2 := by
     intro d
@@ -3959,15 +3913,15 @@ private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
         have hdiff_le : (avgRank0 P (v_ord ⟨i + 1, hid⟩) : ℝ) -
             (avgRank0 P (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i 1) hid⟩) : ℝ) ≤ G :=
           hG_max i hid
-        have hdev_le := (acpp_lemma65_dev_and_sep P dev win hOP hτ hbal hne_step).1
+        have hdev_le := (acpp_lemma65_dev_and_sep P hOP hτ hbal hne_step).1
         have habs : |(avgRank0 P (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i 1) hid⟩) : ℝ) -
             (avgRank0 P (v_ord ⟨i + 1, hid⟩) : ℝ)| =
             (avgRank0 P (v_ord ⟨i + 1, hid⟩) : ℝ) -
             (avgRank0 P (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i 1) hid⟩) : ℝ) := by
           rw [abs_sub_comm, abs_of_nonneg hdiff_nn]
         rw [habs] at hdev_le
-        have hdev_nn : 0 ≤ dev (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i 1) hid⟩)
-            (v_ord ⟨i + 1, hid⟩) := le_of_lt (hOP.dev_pos _ _ hne_step)
+        have hdev_nn : 0 ≤ orderPolytopeDev P (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i 1) hid⟩)
+            (v_ord ⟨i + 1, hid⟩) := le_of_lt (orderPolytopeDev_pos P hne_step)
         have hsq := pow_le_pow_left₀ hdev_nn hdev_le 2
         rw [div_pow] at hsq
         have hmul : ((avgRank0 P (v_ord ⟨i + 1, hid⟩) : ℝ) -
@@ -3998,17 +3952,17 @@ private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
             Fin.ext rfl
           rw [heq1, heq2] at hgm
           exact hgm
-        have hdev_le := (acpp_lemma65_dev_and_sep P dev win hOP hτ hbal hne_last).1
+        have hdev_le := (acpp_lemma65_dev_and_sep P hOP hτ hbal hne_last).1
         have habs : |(avgRank0 P (v_ord ⟨i + m, him⟩) : ℝ) -
             (avgRank0 P (v_ord ⟨i + (m + 1), hid⟩) : ℝ)| =
             (avgRank0 P (v_ord ⟨i + (m + 1), hid⟩) : ℝ) -
             (avgRank0 P (v_ord ⟨i + m, him⟩) : ℝ) := by
           rw [abs_sub_comm, abs_of_nonneg hdiff_nn]
         rw [habs] at hdev_le
-        have h2 : dev (v_ord ⟨i + m, him⟩) (v_ord ⟨i + (m + 1), hid⟩) ^ 2 ≤
+        have h2 : orderPolytopeDev P (v_ord ⟨i + m, him⟩) (v_ord ⟨i + (m + 1), hid⟩) ^ 2 ≤
             G * ((avgRank0 P (v_ord ⟨i + (m + 1), hid⟩) : ℝ) -
               (avgRank0 P (v_ord ⟨i + m, him⟩) : ℝ)) / τ ^ 2 := by
-          have hsq := pow_le_pow_left₀ (le_of_lt (hOP.dev_pos _ _ hne_last)) hdev_le 2
+          have hsq := pow_le_pow_left₀ (le_of_lt (orderPolytopeDev_pos P hne_last)) hdev_le 2
           rw [div_pow] at hsq
           have hmul : ((avgRank0 P (v_ord ⟨i + (m + 1), hid⟩) : ℝ) -
               (avgRank0 P (v_ord ⟨i + m, him⟩) : ℝ)) ^ 2 ≤
@@ -4020,6 +3974,9 @@ private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
           (v_ord ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i (m + 1)) hid⟩)
           (v_ord ⟨i + m, him⟩)
           (v_ord ⟨i + (m + 1), hid⟩)
+          (hmono ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i (m + 1)) hid⟩ ⟨i + m, him⟩
+            (by change i ≤ i + m; omega))
+          (hmono ⟨i + m, him⟩ ⟨i + (m + 1), hid⟩ (by change i + m ≤ i + (m + 1); omega))
         have heq_i : (⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i m) him⟩ : Fin (Fintype.card V)) =
             ⟨i, Nat.lt_of_le_of_lt (Nat.le_add_right i (m + 1)) hid⟩ := Fin.ext rfl
         rw [heq_i] at h1
@@ -4056,7 +4013,7 @@ private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
     have hfx : v_ord ⟨iy.val + (ix.val - iy.val),
         (by omega : iy.val + (ix.val - iy.val) < Fintype.card V)⟩ = x :=
       (congrArg v_ord (Fin.ext (by dsimp only; omega))).trans (v_ord.apply_symm_apply x)
-    rw [hfy, hfx, hOP.dev_symm y x] at hstep
+    rw [hfy, hfx, orderPolytopeDev_symm P y x] at hstep
     have hle : avgRank0 P y ≤ avgRank0 P x := by
       have h1 := hmono iy ix (le_of_lt (Fin.lt_def.mpr hgt))
       rwa [v_ord.apply_symm_apply, v_ord.apply_symm_apply] at h1
@@ -4067,7 +4024,7 @@ private theorem acpp_lemma66_dev_sq_le {V : Type u} [Fintype V] [DecidableEq V]
 
 /-- **Pure-Kernel ACPP Canopy Cut, Tail Concentration, Conditional Height Loss, and `2b - 1 ≥ (1 - η) G`
 (`acpp_canopy_cond_height_loss`)**:
-Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P dev win`, a height-sorted
+Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P` and `HaqiIdealHyp V`, a height-sorted
 enumeration `v_ord` with maximal adjacent gap `G > 0` attained at `(u, v) = (v_ord k₀, v_ord (k₀ + 1))`
 (`k₀ + 1 < |V|`), real parameters `τ > 0`, `0 < η < 1`, and cut length `ℓ > 0`, a nonnegative integer
 `j₀ : ℕ` with `(j₀ : ℝ) * G ≤ ℓ`, low balance `(posetBalance P : ℝ) ≤ e⁻¹ - τ`, and the concentration
@@ -4079,8 +4036,9 @@ proves in pure-kernel Lean 4:
 3. Conditional height loss: `∀ s ∈ I, ∀ t ∈ V \ I, (1 - η) G ≤ h_Q(t) - h_Q(s)` (free-`η` ACPP Lemma 6.4);
 4. Canopy antichain `B` of `P` with `(1 - η) G ≤ 2 |B| - 1` and `h_P`-span `≤ ℓ` (free-`η` ACPP Prop. 6.3). -/
 theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-    (hOP : ACPPOrderPolytopeHyp P dev win)
+    (P : FinPoset V)
+    (hOP : ACPPOrderPolytopeHyp P)
+    (hHaqi : HaqiIdealHyp V)
     (v_ord : Fin (Fintype.card V) ≃ V)
     (hmono : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v_ord i) ≤ avgRank0 P (v_ord j))
     (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V)
@@ -4210,12 +4168,12 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
       have hne : x ≠ y := fun h => by rw [h] at hlt; exact lt_irrefl _ hlt
       have hΔ_pos : 0 < (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) := by
         have := Rat.cast_strictMono (K := ℝ) hlt; linarith
-      have hdev_pos : 0 < dev x y := hOP.dev_pos x y hne
-      have hdev_sq : dev x y ^ 2 ≤ G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / τ ^ 2 := by
-        have h66 := acpp_lemma66_dev_sq_le P dev win hOP v_ord hmono hτ_pos hbal hG_max hne
+      have hdev_pos : 0 < orderPolytopeDev P x y := orderPolytopeDev_pos P hne
+      have hdev_sq : orderPolytopeDev P x y ^ 2 ≤ G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / τ ^ 2 := by
+        have h66 := acpp_lemma66_dev_sq_le P hOP v_ord hmono hτ_pos hbal hG_max hne
         rwa [abs_of_nonneg (le_of_lt hΔ_pos)] at h66
-      have hdev_le : dev x y ≤ Real.sqrt (G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ))) / τ := by
-        have hsq : dev x y ^ 2 ≤
+      have hdev_le : orderPolytopeDev P x y ≤ Real.sqrt (G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ))) / τ := by
+        have hsq : orderPolytopeDev P x y ^ 2 ≤
             (Real.sqrt (G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ))) / τ) ^ 2 := by
           rw [div_pow, Real.sq_sqrt (by positivity)]; exact hdev_sq
         rw [← Real.sqrt_sq (le_of_lt hdev_pos),
@@ -4223,7 +4181,7 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
               0 ≤ Real.sqrt (G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ))) / τ)]
         exact Real.sqrt_le_sqrt hsq
       have hratio_ge : τ * Real.sqrt (((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / G) ≤
-          ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / dev x y := by
+          ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / orderPolytopeDev P x y := by
         rw [le_div_iff₀ hdev_pos]
         have hprod_eq : τ * Real.sqrt (((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / G) *
             (Real.sqrt (G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ))) / τ) =
@@ -4245,13 +4203,13 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
                   Real.sqrt (G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)))) := by ring
             _ = 1 * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) := by rw [div_self hτ_ne, hmul_sq]
             _ = (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) := one_mul _
-        calc τ * Real.sqrt (((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / G) * dev x y
+        calc τ * Real.sqrt (((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / G) * orderPolytopeDev P x y
             ≤ τ * Real.sqrt (((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / G) *
                 (Real.sqrt (G * ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ))) / τ) :=
               mul_le_mul_of_nonneg_left hdev_le (by positivity)
           _ = (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) := hprod_eq
       have hlt_tail := hOP.log_concave_tail x y hlt
-      have hexp_le : Real.exp (1 - ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / dev x y) ≤
+      have hexp_le : Real.exp (1 - ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / orderPolytopeDev P x y) ≤
           Real.exp 1 * Real.exp (-τ * Real.sqrt (((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / G)) := by
         rw [← Real.exp_add]
         exact Real.exp_le_exp.mpr (by linarith)
@@ -4265,7 +4223,7 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
         have hlo := (Finset.mem_filter.mp hz).2
         linarith
       · intro x _ y _ hne
-        have hsep := (acpp_lemma65_dev_and_sep P dev win hOP hτ_pos hbal hne).2
+        have hsep := (acpp_lemma65_dev_and_sep P hOP hτ_pos hbal hne).2
         have habs : |((avgRank0 P u : ℝ) - (avgRank0 P x : ℝ)) -
             ((avgRank0 P u : ℝ) - (avgRank0 P y : ℝ))| =
             |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| := by
@@ -4287,7 +4245,7 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
         have hhi := (Finset.mem_filter.mp hz).2
         linarith
       · intro x _ y _ hne
-        have hsep := (acpp_lemma65_dev_and_sep P dev win hOP hτ_pos hbal hne).2
+        have hsep := (acpp_lemma65_dev_and_sep P hOP hτ_pos hbal hne).2
         have habs : |((avgRank0 P x : ℝ) - (avgRank0 P v : ℝ)) -
             ((avgRank0 P y : ℝ) - (avgRank0 P v : ℝ))| =
             |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| := by
@@ -4348,18 +4306,18 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
     have hne : s ≠ t := fun h => (Finset.mem_sdiff.mp ht).2 (h ▸ hs)
     have hΔ_ge : G ≤ (avgRank0 P t : ℝ) - (avgRank0 P s : ℝ) := hIJ_gap s hs t ht
     have hΔ_pos : 0 < (avgRank0 P t : ℝ) - (avgRank0 P s : ℝ) := lt_of_lt_of_le hG_pos hΔ_ge
-    have hdev_pos : 0 < dev s t := hOP.dev_pos s t hne
-    have hdev_sq : dev s t ^ 2 ≤ G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) / τ ^ 2 := by
-      have h66 := acpp_lemma66_dev_sq_le P dev win hOP v_ord hmono hτ_pos hbal hG_max hne
+    have hdev_pos : 0 < orderPolytopeDev P s t := orderPolytopeDev_pos P hne
+    have hdev_sq : orderPolytopeDev P s t ^ 2 ≤ G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) / τ ^ 2 := by
+      have h66 := acpp_lemma66_dev_sq_le P hOP v_ord hmono hτ_pos hbal hG_max hne
       rwa [abs_of_nonneg (le_of_lt hΔ_pos)] at h66
-    have hdev_le : dev s t ≤ Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) / τ := by
-      have hsq : dev s t ^ 2 ≤ (Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) / τ) ^ 2 := by
+    have hdev_le : orderPolytopeDev P s t ≤ Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) / τ := by
+      have hsq : orderPolytopeDev P s t ^ 2 ≤ (Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) / τ) ^ 2 := by
         rw [div_pow, Real.sq_sqrt (by positivity)]; exact hdev_sq
       rw [← Real.sqrt_sq (le_of_lt hdev_pos),
           ← Real.sqrt_sq (by positivity : 0 ≤ Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) / τ)]
       exact Real.sqrt_le_sqrt hsq
-    have hcs := hOP.cond_height_cauchy_schwarz Q hQ_ext hQ_pos s t
-    have hshift : dev s t * Real.sqrt ((1 - p) / p) ≤
+    have hcs := (cond_height_cauchy_schwarz P Q hQ_ext s t).2
+    have hshift : orderPolytopeDev P s t * Real.sqrt ((1 - p) / p) ≤
         η * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) := by
       have hsq_le : Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) ≤
           (avgRank0 P t : ℝ) - (avgRank0 P s : ℝ) := by
@@ -4368,7 +4326,7 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
             ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) ^ 2 := by
           rw [sq]; exact mul_le_mul_of_nonneg_right hΔ_ge (le_of_lt hΔ_pos)
         exact Real.sqrt_le_sqrt hmul
-      have h1 : dev s t * Real.sqrt ((1 - p) / p) ≤
+      have h1 : orderPolytopeDev P s t * Real.sqrt ((1 - p) / p) ≤
           (Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) / τ) * (η * τ) :=
         mul_le_mul hdev_le hsqrt_cond (Real.sqrt_nonneg _) (by positivity)
       have h2 : (Real.sqrt (G * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))) / τ) * (η * τ) =
@@ -4379,17 +4337,17 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
           η * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) :=
         mul_le_mul_of_nonneg_left hsq_le (le_of_lt hη_pos)
       linarith
-    have hlo_cs : ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) - dev s t * Real.sqrt ((1 - p) / p) ≤
+    have hlo_cs : ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) - orderPolytopeDev P s t * Real.sqrt ((1 - p) / p) ≤
         (avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ) := by
       have habs := (abs_le.mp hcs).1
-      change -(dev s t * Real.sqrt ((1 - p) / p)) ≤
+      change -(orderPolytopeDev P s t * Real.sqrt ((1 - p) / p)) ≤
         ((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) - ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) at habs
       linarith
     have h1η_nn : 0 ≤ 1 - η := by linarith
     have hmul_G : (1 - η) * G ≤ (1 - η) * ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ)) :=
       mul_le_mul_of_nonneg_left hΔ_ge h1η_nn
     linarith
-  -- Step 3: Haqi-Kahn on `(Q, I)` gives canopy antichain `B` with `2|B| - 1 ≥ (1 - η)G` and span `≤ ℓ`
+  -- Step 3: Haqi's ideal theorem + duality (`haqi_ideal_gap_bound`) on `(Q, I)` gives canopy antichain `B`
   have hI_ne : I.Nonempty := ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ u, le_rfl⟩⟩
   have hJ_ne : J.Nonempty := by
     refine ⟨v, Finset.mem_sdiff.mpr ⟨Finset.mem_univ v, fun hvI => ?_⟩⟩
@@ -4403,7 +4361,7 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ x, hx_le⟩
   let B₀ := I.filter (fun x => ∀ y ∈ I, ¬ Q.lt x y)
   let B₁ := J.filter (fun y => ∀ x ∈ J, ¬ Q.lt x y)
-  rcases hOP.haqi_kahn_ideal Q hQ_ext I hI_ne hJ_ne hI_ideal with ⟨s₀, hs₀, t₀, ht₀, hhk⟩
+  rcases haqi_ideal_gap_bound hHaqi Q I hI_ne hJ_ne hI_ideal with ⟨s₀, hs₀, t₀, ht₀, hhk⟩
   have hsum_B : (1 - η) * G ≤ (B₀.card : ℝ) + (B₁.card : ℝ) - 1 :=
     le_trans (hcond_loss s₀ hs₀ t₀ ht₀) hhk
   let B := if B₁.card ≤ B₀.card then B₀ else B₁
@@ -4462,15 +4420,15 @@ theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V]
 
 /-- **Pure-Kernel Adjacent-Pair Transfer from Canopy Antichain Back to `P`
 (`acpp_canopy_antichain_pair_transfer`)**:
-Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P dev win`, real parameters satisfying
+Given atomic order-polytope inequalities `ACPPOrderPolytopeHyp P`, real parameters satisfying
 `0 < τ`, `η < 1`, `1 < G`, and `0 < (1 - η)² G² - 1`, and ANY `P`-antichain `B` with `2 ≤ |B|`,
 `(1 - η) G ≤ 2 |B| - 1`, and `h_P`-span `∀ x ∈ B, ∀ y ∈ B, h_P(y) - h_P(x) ≤ c_ell G (log G)² / τ²`,
 sorts `B` by `avgRank0 P`, applies `exists_adjacent_antichain_pair_bound` (weighted telescoping)
 and ACPP Lemmas 5.2–5.3, and produces an actual incomparable pair `(x, y)` in `B` satisfying
 `e⁻¹ - canopyDeficit G τ c_ell η ≤ pairBalance P x y ≤ posetBalance P`. -/
 theorem acpp_canopy_antichain_pair_transfer {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-    (hOP : ACPPOrderPolytopeHyp P dev win)
+    (P : FinPoset V)
+    (hOP : ACPPOrderPolytopeHyp P)
     (B : Finset V)
     (hB_anti : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y)
     (hB_card : 2 ≤ B.card)
@@ -4487,21 +4445,21 @@ theorem acpp_canopy_antichain_pair_transfer {V : Type u} [Fintype V] [DecidableE
   obtain ⟨x, hx_inj, hx_mem, hx_surj, hx_mono⟩ :=
     exists_sorted_finset_by_rat (avgRank0 P) B.card B rfl
   let h : Fin B.card → ℝ := fun i => (avgRank0 P (x i) : ℝ)
-  let a : Fin B.card → ℝ := fun i => win (x i)
+  let a : Fin B.card → ℝ := fun i => (acppWindow P (x i) : ℝ)
   have hspan_nn : h ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hB_card⟩ ≤
       h ⟨B.card - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hB_card) Nat.zero_lt_one⟩ :=
     Rat.cast_mono (hx_mono _ _ (by change 0 ≤ B.card - 1; omega))
   have ha_pos : ∀ i : Fin B.card, 0 < a i := fun i =>
-    lt_of_lt_of_le zero_lt_one (hOP.win_ge_one (x i))
+    lt_of_lt_of_le zero_lt_one (acppWindow_ge_one P (x i))
   have ha_sum : (B.card : ℝ) ^ 2 / 2 ≤ ∑ i : Fin B.card, a i := by
     have himg : (Finset.univ : Finset (Fin B.card)).image x = B := by
       ext v
       simp only [Finset.mem_image, Finset.mem_univ, true_and]
       exact ⟨fun ⟨i, hi⟩ => hi ▸ hx_mem i, hx_surj v⟩
-    have hsum_eq : ∑ i : Fin B.card, win (x i) = ∑ z ∈ B, win z := by
+    have hsum_eq : ∑ i : Fin B.card, (acppWindow P (x i) : ℝ) = ∑ z ∈ B, (acppWindow P z : ℝ) := by
       conv_rhs => rw [← himg]
-      exact (Finset.sum_image (f := win) (fun i _ j _ h => hx_inj h)).symm
-    change (B.card : ℝ) ^ 2 / 2 ≤ ∑ i : Fin B.card, win (x i)
+      exact (Finset.sum_image (f := fun z => (acppWindow P z : ℝ)) (fun i _ j _ h => hx_inj h)).symm
+    change (B.card : ℝ) ^ 2 / 2 ≤ ∑ i : Fin B.card, (acppWindow P (x i) : ℝ)
     rw [hsum_eq]
     exact hOP.window_antichain_sum B hB_anti
   rcases exists_adjacent_antichain_pair_bound hB_card h a hspan_nn ha_pos ha_sum with ⟨j, hj⟩
@@ -4519,28 +4477,28 @@ theorem acpp_canopy_antichain_pair_transfer {V : Type u} [Fintype V] [DecidableE
   have hs3_pos : 0 < Real.sqrt 3 := by
     have hlo := sqrt3_rat_bracket.1
     unfold sqrt3Lo at hlo; push_cast at hlo; linarith
-  have hdev_ge : max (a i₁) (a i₂) / Real.sqrt 3 ≤ dev (x i₁) (x i₂) := by
+  have hdev_ge : max (a i₁) (a i₂) / Real.sqrt 3 ≤ orderPolytopeDev P (x i₁) (x i₂) := by
     rw [div_le_iff₀ hs3_pos]
-    have h1 := (div_le_iff₀ hs3_pos).mp (hOP.dev_ge_win_div_sqrt3 (x i₁) (x i₂) hne)
-    have h2' : win (x i₂) / Real.sqrt 3 ≤ dev (x i₁) (x i₂) := by
-      rw [hOP.dev_symm (x i₁) (x i₂)]
-      exact hOP.dev_ge_win_div_sqrt3 (x i₂) (x i₁) hne.symm
+    have h1 := (div_le_iff₀ hs3_pos).mp (acppWindow_div_sqrt3_le_orderPolytopeDev P hne)
+    have h2' : (acppWindow P (x i₂) : ℝ) / Real.sqrt 3 ≤ orderPolytopeDev P (x i₁) (x i₂) := by
+      rw [orderPolytopeDev_symm P (x i₁) (x i₂)]
+      exact acppWindow_div_sqrt3_le_orderPolytopeDev P hne.symm
     have h2 := (div_le_iff₀ hs3_pos).mp h2'
     exact max_le h1 h2
   have hdiff_nn : 0 ≤ h i₂ - h i₁ := by
     have := Rat.cast_mono (K := ℝ) (hx_mono i₁ i₂ (by dsimp only [i₁, i₂]; change j.val ≤ j.val + 1; omega))
     linarith
   have hmax_pos : 0 < max (a i₁) (a i₂) := lt_of_lt_of_le (ha_pos i₁) (le_max_left _ _)
-  have hdev_pos : 0 < dev (x i₁) (x i₂) := hOP.dev_pos (x i₁) (x i₂) hne
+  have hdev_pos : 0 < orderPolytopeDev P (x i₁) (x i₂) := orderPolytopeDev_pos P hne
   have hbal_step : Real.exp (-1) - Real.sqrt 3 * ((h i₂ - h i₁) / max (a i₁) (a i₂)) ≤
       (pairBalance P (x i₁) (x i₂) : ℝ) := by
     have hlc := hOP.log_concave_balance (x i₁) (x i₂) hne
     have habs : |(avgRank0 P (x i₁) : ℝ) - (avgRank0 P (x i₂) : ℝ)| = h i₂ - h i₁ := by
       dsimp only [h]; rw [abs_sub_comm, abs_of_nonneg hdiff_nn]
     rw [habs] at hlc
-    have hfrac : (h i₂ - h i₁) / dev (x i₁) (x i₂) ≤
+    have hfrac : (h i₂ - h i₁) / orderPolytopeDev P (x i₁) (x i₂) ≤
         Real.sqrt 3 * ((h i₂ - h i₁) / max (a i₁) (a i₂)) := by
-      have h1 : (h i₂ - h i₁) / dev (x i₁) (x i₂) ≤ (h i₂ - h i₁) / (max (a i₁) (a i₂) / Real.sqrt 3) :=
+      have h1 : (h i₂ - h i₁) / orderPolytopeDev P (x i₁) (x i₂) ≤ (h i₂ - h i₁) / (max (a i₁) (a i₂) / Real.sqrt 3) :=
         div_le_div_of_nonneg_left hdiff_nn (div_pos hmax_pos hs3_pos) hdev_ge
       have h2 : (h i₂ - h i₁) / (max (a i₁) (a i₂) / Real.sqrt 3) =
           Real.sqrt 3 * ((h i₂ - h i₁) / max (a i₁) (a i₂)) := by
@@ -4593,14 +4551,15 @@ For ANY integer `K ≥ 1` and real parameters `0 < τ < e⁻¹`, `0 < η < 1`, `
 satisfying `2√3 G₀ / τ ≤ K` and the uniform `∀ G ≥ G₀` canopy certificates — namely, a nonnegative
 integer cut witness `∃ j₀ : ℕ` with cut-length bound `(j₀ : ℝ) * G ≤ c_ell * G * (log G)² / τ²`
 and concentration bound `canopyConcentrationAt G τ j₀ < η² τ² / (1 + η² τ²)`, together with
-`canopyDeficit G τ c_ell η < τ` and `1 < (1 - η) G` — proves from the parameter-free atomic external
-order-polytope inequalities `ACPPOrderPolytopeHyp P dev win` that either `posetWidthLe P K` or
+`canopyDeficit G τ c_ell η < τ` and `1 < (1 - η) G` — proves from the concrete atomic external
+hypotheses `ACPPOrderPolytopeHyp P` and `HaqiIdealHyp V` that either `posetWidthLe P K` or
 `Real.exp (-1) - τ < posetBalance P`. Wires ACPP Prop. 6.1, `acpp_canopy_cond_height_loss`, and
 `acpp_canopy_antichain_pair_transfer` end-to-end in pure-kernel Lean 4 for both Corollary 6's base
 regimes and Theorem 7's tightened regimes. -/
 theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-    (hOP : ACPPOrderPolytopeHyp P dev win)
+    (P : FinPoset V)
+    (hOP : ACPPOrderPolytopeHyp P)
+    (hHaqi : HaqiIdealHyp V)
     (K : ℕ) (hK : 1 ≤ K) {G₀ τ c_ell η : ℝ}
     (hτ_pos : 0 < τ) (hτ_lt : τ < Real.exp (-1))
     (hη_pos : 0 < η) (hη_lt : η < 1) (hc_pos : 0 < c_ell) (hG₀ : 1 < G₀)
@@ -4651,15 +4610,16 @@ theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableE
       push_cast at hle_r
       exact hle_r
     -- ACPP Proposition 6.1: large width + low balance forces `G₀ < G`
-    obtain ⟨x₀, hx₀A, hx₀_max⟩ := Finset.exists_max_image A win hA_ne
-    have hwin_ge : (A.card : ℝ) / 2 ≤ win x₀ := by
-      have hsum_le : ∑ x ∈ A, win x ≤ (A.card : ℝ) * win x₀ := by
-        calc ∑ x ∈ A, win x ≤ ∑ _ ∈ A, win x₀ := Finset.sum_le_sum fun x hx => hx₀_max x hx
-          _ = (A.card : ℝ) * win x₀ := by rw [Finset.sum_const, nsmul_eq_mul]
+    obtain ⟨x₀, hx₀A, hx₀_max⟩ := Finset.exists_max_image A (fun z => (acppWindow P z : ℝ)) hA_ne
+    have hwin_ge : (A.card : ℝ) / 2 ≤ (acppWindow P x₀ : ℝ) := by
+      have hsum_le : ∑ x ∈ A, (acppWindow P x : ℝ) ≤ (A.card : ℝ) * (acppWindow P x₀ : ℝ) := by
+        calc ∑ x ∈ A, (acppWindow P x : ℝ) ≤ ∑ _ ∈ A, (acppWindow P x₀ : ℝ) :=
+              Finset.sum_le_sum fun x hx => hx₀_max x hx
+          _ = (A.card : ℝ) * (acppWindow P x₀ : ℝ) := by rw [Finset.sum_const, nsmul_eq_mul]
       have hsum_ge := hOP.window_antichain_sum A hA_anti
       have hA_pos : (0 : ℝ) < (A.card : ℝ) := Nat.cast_pos.mpr (by omega)
       have hsq : (A.card : ℝ) * ((A.card : ℝ) / 2) = (A.card : ℝ) ^ 2 / 2 := by ring
-      have hcomb : (A.card : ℝ) * ((A.card : ℝ) / 2) ≤ (A.card : ℝ) * win x₀ := by linarith
+      have hcomb : (A.card : ℝ) * ((A.card : ℝ) / 2) ≤ (A.card : ℝ) * (acppWindow P x₀ : ℝ) := by linarith
       exact le_of_mul_le_mul_left hcomb hA_pos
     let i₀ := v_ord.symm x₀
     have hex_adj : ∃ y₀ : V, x₀ ≠ y₀ ∧ |(avgRank0 P x₀ : ℝ) - (avgRank0 P y₀ : ℝ)| ≤ G := by
@@ -4701,20 +4661,20 @@ theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableE
     have hs3_pos : 0 < Real.sqrt 3 := by
       have hlo := sqrt3_rat_bracket.1
       unfold sqrt3Lo at hlo; push_cast at hlo; linarith
-    have hdev_lb : (A.card : ℝ) / (2 * Real.sqrt 3) ≤ dev x₀ y₀ := by
-      have h1 : (A.card : ℝ) / 2 / Real.sqrt 3 ≤ win x₀ / Real.sqrt 3 :=
+    have hdev_lb : (A.card : ℝ) / (2 * Real.sqrt 3) ≤ orderPolytopeDev P x₀ y₀ := by
+      have h1 : (A.card : ℝ) / 2 / Real.sqrt 3 ≤ (acppWindow P x₀ : ℝ) / Real.sqrt 3 :=
         div_le_div_of_nonneg_right hwin_ge (le_of_lt hs3_pos)
-      have h2 := hOP.dev_ge_win_div_sqrt3 x₀ y₀ hne_xy
+      have h2 := acppWindow_div_sqrt3_le_orderPolytopeDev P hne_xy
       have hrew : (A.card : ℝ) / 2 / Real.sqrt 3 = (A.card : ℝ) / (2 * Real.sqrt 3) := by
         rw [div_div]
       linarith
-    have h65 := (acpp_lemma65_dev_and_sep P dev win hOP hτ_pos hbal hne_xy).1
+    have h65 := (acpp_lemma65_dev_and_sep P hOP hτ_pos hbal hne_xy).1
     have hG_ge_A : τ * (A.card : ℝ) / (2 * Real.sqrt 3) ≤ G := by
-      have h1' : dev x₀ y₀ * τ ≤ |(avgRank0 P x₀ : ℝ) - (avgRank0 P y₀ : ℝ)| :=
+      have h1' : orderPolytopeDev P x₀ y₀ * τ ≤ |(avgRank0 P x₀ : ℝ) - (avgRank0 P y₀ : ℝ)| :=
         (le_div_iff₀ hτ_pos).mp h65
-      have h1 : τ * dev x₀ y₀ ≤ |(avgRank0 P x₀ : ℝ) - (avgRank0 P y₀ : ℝ)| := by
+      have h1 : τ * orderPolytopeDev P x₀ y₀ ≤ |(avgRank0 P x₀ : ℝ) - (avgRank0 P y₀ : ℝ)| := by
         rw [mul_comm]; exact h1'
-      have h2 : τ * ((A.card : ℝ) / (2 * Real.sqrt 3)) ≤ τ * dev x₀ y₀ :=
+      have h2 : τ * ((A.card : ℝ) / (2 * Real.sqrt 3)) ≤ τ * orderPolytopeDev P x₀ y₀ :=
         mul_le_mul_of_nonneg_left hdev_lb (le_of_lt hτ_pos)
       have h3 : τ * ((A.card : ℝ) / (2 * Real.sqrt 3)) = τ * (A.card : ℝ) / (2 * Real.sqrt 3) := by ring
       linarith
@@ -4735,7 +4695,7 @@ theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableE
     have hlogG_pos : 0 < Real.log G := Real.log_pos hG_gt1
     let ℓ : ℝ := c_ell * G * (Real.log G) ^ 2 / τ ^ 2
     have hℓ_pos : 0 < ℓ := by dsimp only [ℓ]; positivity
-    rcases acpp_canopy_cond_height_loss P dev win hOP v_ord hmono k₀ hk₀
+    rcases acpp_canopy_cond_height_loss P hOP hHaqi v_ord hmono k₀ hk₀
         rfl hG_pos hG_max hτ_pos hη_pos hη_lt hℓ_pos hbal hj₀ hconc with
       ⟨_, B, _, _, _, _, _, hB_anti, hB_ge, hB_span⟩
     have hB_card2 : 2 ≤ B.card := by
@@ -4746,7 +4706,7 @@ theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableE
       have hsq : (1 : ℝ) ^ 2 < ((1 - η) * G) ^ 2 := pow_lt_pow_left₀ h1ηG (by norm_num) (by decide)
       have hrew : ((1 - η) * G) ^ 2 = (1 - η) ^ 2 * G ^ 2 := by ring
       linarith
-    rcases acpp_canopy_antichain_pair_transfer P dev win hOP B hB_anti hB_card2
+    rcases acpp_canopy_antichain_pair_transfer P hOP B hB_anti hB_card2
         hτ_pos hη_lt hG_gt1 hden_pos hB_ge hB_span with
       ⟨_, _, _, _, _, _, hpos_ge⟩
     linarith
@@ -4843,190 +4803,6 @@ theorem base_canopy_uniform :
   refine ⟨fun G hG => ?_, fun G hG => ?_⟩
   · exact canopy_uniform_step (by norm_num) hG (by norm_num) (by norm_num) (by norm_num) (by norm_num) hbase1
   · exact canopy_uniform_step (by norm_num) hG (by norm_num) (by norm_num) (by norm_num) (by norm_num) hbase2
-
-private theorem rat_cast_inv_two_pow_add_lt (n : ℕ) {q : ℚ} {c x : ℝ}
-    (h : (1 : ℚ) / (2 : ℚ) ^ n < q) (hcx : c + (q : ℝ) < x) :
-    c + (1 : ℝ) / (2 : ℝ) ^ n < x := by
-  have h' : (((1 : ℚ) / (2 : ℚ) ^ n : ℚ) : ℝ) < (q : ℝ) := Rat.cast_strictMono h
-  push_cast at h'
-  linarith
-
-private theorem inv_two_pow_lt_1024 (n : ℕ) (hn : 10 < n) :
-    (1 : ℚ) / (2 : ℚ) ^ n < (1 : ℚ) / 1024 := by
-  have hlt : (1024 : ℚ) < (2 : ℚ) ^ n := by
-    have h1 : (1024 : ℚ) = (2 : ℚ) ^ 10 := by norm_num
-    rw [h1]
-    exact pow_lt_pow_right₀ (by norm_num) hn
-  exact one_div_lt_one_div_of_lt (by norm_num) hlt
-
-private theorem seven_le_akRangeL_E_BFT_at (K2 : ℕ) :
-    7 ≤ akRangeL (E_BFT_at K2) := by
-  have h4pos : 0 < 4 ^ K2 := pow_pos (by decide) K2
-  have h4le9 : 4 ^ K2 ≤ 9 ^ K2 := Nat.pow_le_pow_left (by decide) K2
-  have hE_ge2 : 2 ≤ E_BFT_at K2 := by
-    unfold E_BFT_at
-    have hnum : 2 * 4 ^ K2 ≤ 1680 * 9 ^ K2 + 4 ^ K2 - 1 := by omega
-    exact (Nat.le_div_iff_mul_le h4pos).mpr hnum
-  have h12 : (E_BFT_at K2) ^ 12 < akRangeL (E_BFT_at K2) :=
-    pow_twelve_lt_akRangeL (E_BFT_at K2) (by omega)
-  have h7 : 7 ≤ (E_BFT_at K2) ^ 12 :=
-    le_trans (by decide : 7 ≤ 2 ^ 12) (Nat.pow_le_pow_left hE_ge2 12)
-  omega
-
-/-- **Conditional Global BFT Tower Assembly (Theorem 7(2) Three-Way Global Case Split)**:
-Assembles the full three-way global case split inside pure-kernel Lean 4 for any finite non-chain
-poset `P` at the tightened Theorem 7 BFT parameter tuple `(K_BFT_dagger, G₀ = 40,800,000, L_BFT_dagger)`
-to establish `cBFT + etaDagger L_BFT_dagger < posetBalance P`:
-1. Large width (`¬ posetWidthLe P K_BFT_dagger`): wires `tightened_canopy_uniform` and
-   `acpp_large_width_canopy_lower_bound` directly from the parameter-free atomic order-polytope
-   inequalities `ACPPOrderPolytopeHyp P dev win` (proving Prop. 6.1, Lemmas 6.5–6.7, conditional
-   height loss, `2b - 1 ≥ (1 - η) G`, and adjacent-pair transfer back to `P` in pure-kernel Lean 4)
-   to obtain `cBFT + etaDagger L_BFT_dagger < cBFT + 1 / 1024 < cBFT + 1 / 700 < e⁻¹ - 90057/1000000 < δ(P)`;
-2. Bounded width (`posetWidthLe P K_BFT_dagger`) with `posetBalance P > 5 / 18`: closes directly
-   by the numerical comparison `cBFT + etaDagger L_BFT_dagger < cBFT + 1 / 1024 < 5 / 18 < δ(P)`;
-3. Bounded width (`posetWidthLe P K_BFT_dagger`) with `posetBalance P ≤ 5 / 18`: wires
-   `ak25b_range_bridge_specializations` under the hypothesized quantitative instantiation
-   `AK25bQuantitativeHyp` of AK25b Theorem 3.2 to bound `∀ v, incompDeg P v ≤ L_BFT_dagger`,
-   then applies `acpp_small_range_poset_bridge` at `D = L_BFT_dagger ≥ 7` under
-   `ACPPExtremalTripleHyp` (eliminating any redundant `D ≤ 6` premise).
-After the three-way case split, applies the common tower conversion `eps_dagger_three_level_tower`
-(`1 / 2 ^ (2 ^ (2 ^ 66)) < etaDagger L_BFT_dagger`) to conclude both
-`cBFT + etaDagger L_BFT_dagger < posetBalance P` and
-`cBFT + 1 / 2 ^ (2 ^ (2 ^ 66)) < posetBalance P`. -/
-theorem global_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-    (hnc : ∃ x y : V, P.incomp x y)
-    (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-    (hOP : ACPPOrderPolytopeHyp P dev win)
-    (hAK : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))) :
-    cBFT + (etaDagger L_BFT_dagger : ℝ) < (posetBalance P : ℝ) ∧
-    cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 66)) < (posetBalance P : ℝ) := by
-  have _ := hnc
-  suffices hdag : cBFT + (etaDagger L_BFT_dagger : ℝ) < (posetBalance P : ℝ) by
-    exact ⟨hdag, rat_cast_inv_two_pow_add_lt (2 ^ (2 ^ 66)) eps_dagger_three_level_tower.1 hdag⟩
-  have heta_lt_1024 : etaDagger L_BFT_dagger < (1 : ℚ) / 1024 :=
-    lt_trans eps_dagger_three_level_tower.2.1 (inv_two_pow_lt_1024 (2 ^ 66)
-      (lt_of_lt_of_le (by decide : 10 < 2 ^ 4)
-        (Nat.pow_le_pow_right (by decide : 0 < 2) (by decide : 4 ≤ 66))))
-  have heta_lt_1024_r : (etaDagger L_BFT_dagger : ℝ) < (1 : ℝ) / 1024 := by
-    have h : (etaDagger L_BFT_dagger : ℝ) < ((1 / 1024 : ℚ) : ℝ) := Rat.cast_strictMono heta_lt_1024
-    push_cast at h; exact h
-  have hc_pos : (0 : ℝ) < cBFT := by
-    have hlo := cBFT_rat_bracket.1
-    unfold cBFTLo sqrt5Hi at hlo; push_cast at hlo; linarith
-  have hc_518 : cBFT + (1 : ℝ) / 1024 < (5 : ℝ) / 18 := by
-    have hc_hi := cBFT_rat_bracket.2
-    unfold cBFTHi sqrt5Lo at hc_hi
-    push_cast at hc_hi
-    linarith
-  have hmarg : cBFT + 1 / 700 < Real.exp (-1) - 90057 / 1000000 :=
-    tightened_canopy_certificates.2.1.2.2
-  have hcanopy_or := acpp_large_width_canopy_lower_bound P dev win hOP K_BFT_dagger
-    (by unfold K_BFT_dagger; omega)
-    (G₀ := 40800000) (τ := 90057 / 1000000) (c_ell := 59 / 10) (η := 1 / 22)
-    (by norm_num) (by linarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    K_dagger_thresholds_exact_ceil.2.2.2.1
-    (fun G hG => by
-      rcases tightened_canopy_uniform.2.1 G hG with ⟨⟨j₀, _, hj₀_hi, hfloor⟩, hconc, hdef, _⟩
-      refine ⟨⟨j₀, ?_, lt_of_le_of_lt hfloor hconc⟩, hdef, by linarith⟩
-      have hm := mul_le_mul_of_nonneg_right hj₀_hi (by linarith : (0 : ℝ) ≤ G)
-      have hrew : (59 / 10 : ℝ) * (Real.log G) ^ 2 / (90057 / 1000000 : ℝ) ^ 2 * G =
-          (59 / 10 : ℝ) * G * (Real.log G) ^ 2 / (90057 / 1000000 : ℝ) ^ 2 := by ring
-      linarith)
-  rcases hcanopy_or with hw | hexp_gt
-  · by_cases h518 : (5 : ℚ) / 18 < posetBalance P
-    · have h518_r : (5 : ℝ) / 18 < (posetBalance P : ℝ) := by
-        have h : ((5 / 18 : ℚ) : ℝ) < (posetBalance P : ℝ) := Rat.cast_strictMono h518
-        push_cast at h; exact h
-      linarith
-    · have hbal518 : posetBalance P ≤ (5 : ℚ) / 18 := le_of_not_gt h518
-      have hdeg_L : ∀ v : V, incompDeg P v ≤ L_BFT_dagger := fun v =>
-        ((ak25b_range_bridge_specializations P).2.2.1 hw hbal518 hAK v).1
-      have hL_ge7 : 7 ≤ L_BFT_dagger := seven_le_akRangeL_E_BFT_at (K_BFT_dagger ^ 2)
-      exact (acpp_small_range_poset_bridge P L_BFT_dagger hL_ge7 hdeg_L hACPP).1
-  · linarith
-
-/-- **Corollary 6 Base-Parameter Global Case-Split Assembly (`global_base_bft_tower_conditional_assembly`)**:
-Assembles the full three-way global case split inside pure-kernel Lean 4 for any finite non-chain
-poset `P` at Corollary 6's base BFT parameter tuple `(K_BFT, G₀ = (19 / 7)^22, L_BFT)` to
-establish `cBFT + etaStar L_BFT < posetBalance P`:
-1. Large width (`¬ posetWidthLe P K_BFT`): wires `base_canopy_uniform` and
-   `acpp_large_width_canopy_lower_bound` from the parameter-free atomic order-polytope
-   inequalities `ACPPOrderPolytopeHyp P dev win` to obtain
-   `cBFT + etaStar L_BFT < cBFT + 1 / 1024 < cBFT + 1 / 700 < e⁻¹ - 9/100 < δ(P)`;
-2. Bounded width (`posetWidthLe P K_BFT`) with `posetBalance P > 5 / 18`: closes directly by the
-   numerical comparison `cBFT + etaStar L_BFT < cBFT + 1 / 1024 < 5 / 18 < δ(P)`;
-3. Bounded width (`posetWidthLe P K_BFT`) with `posetBalance P ≤ 5 / 18`: wires
-   `ak25b_range_bridge_specializations` under the hypothesized quantitative instantiation
-   `AK25bQuantitativeHyp` of AK25b Theorem 3.2 to bound `∀ v, incompDeg P v ≤ L_BFT`,
-   then applies `acpp_small_range_poset_bridge` at `D = L_BFT ≥ 7` under `ACPPExtremalTripleHyp`.
-After the three-way case split, applies the common tower conversion
-`eps_star_three_level_tower_and_refute_two_level` (`1 / 2 ^ (2 ^ (2 ^ 79)) < etaStar L_BFT`) to
-conclude both `cBFT + etaStar L_BFT < posetBalance P` and
-`cBFT + 1 / 2 ^ (2 ^ (2 ^ 79)) < posetBalance P`. -/
-theorem global_base_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ)
-    (hnc : ∃ x y : V, P.incomp x y)
-    (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P)
-    (hOP : ACPPOrderPolytopeHyp P dev win)
-    (hAK : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT) :
-    cBFT + (etaStar L_BFT : ℝ) < (posetBalance P : ℝ) ∧
-    cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 79)) < (posetBalance P : ℝ) := by
-  have _ := hnc
-  suffices hstar : cBFT + (etaStar L_BFT : ℝ) < (posetBalance P : ℝ) by
-    exact ⟨hstar, rat_cast_inv_two_pow_add_lt (2 ^ (2 ^ 79))
-      eps_star_three_level_tower_and_refute_two_level.2.1 hstar⟩
-  have heta_lt_1024 : etaStar L_BFT < (1 : ℚ) / 1024 :=
-    lt_trans eps_star_three_level_tower_and_refute_two_level.2.2.1
-      (lt_trans eps_star_three_level_tower_and_refute_two_level.2.2.2
-        (inv_two_pow_lt_1024 80 (by decide)))
-  have heta_lt_1024_r : (etaStar L_BFT : ℝ) < (1 : ℝ) / 1024 := by
-    have h : (etaStar L_BFT : ℝ) < ((1 / 1024 : ℚ) : ℝ) := Rat.cast_strictMono heta_lt_1024
-    push_cast at h; exact h
-  have hc_pos : (0 : ℝ) < cBFT := by
-    have hlo := cBFT_rat_bracket.1
-    unfold cBFTLo sqrt5Hi at hlo; push_cast at hlo; linarith
-  have hc_518 : cBFT + (1 : ℝ) / 1024 < (5 : ℝ) / 18 := by
-    have hc_hi := cBFT_rat_bracket.2
-    unfold cBFTHi sqrt5Lo at hc_hi
-    push_cast at hc_hi
-    linarith
-  have hmarg : cBFT + 1 / 700 < Real.exp (-1) - 9 / 100 :=
-    (base_canopy_uniform.2 ((19 / 7 : ℝ) ^ 22) le_rfl).2.2.2
-  have hcanopy_or := acpp_large_width_canopy_lower_bound P dev win hOP K_BFT
-    (by unfold K_BFT; omega)
-    (G₀ := (19 / 7 : ℝ) ^ 22) (τ := 9 / 100) (c_ell := 25) (η := 1 / 2)
-    (by norm_num) (by linarith) (by norm_num) (by norm_num) (by norm_num)
-    (by
-      have h := pow_lt_pow_left₀ (by norm_num : (1 : ℝ) < 19 / 7)
-        (by norm_num : (0 : ℝ) ≤ 1) (by decide : 22 ≠ 0)
-      rwa [one_pow] at h)
-    K_thresholds_exact_ceil.2.2.2
-    (fun G hG => by
-      rcases base_canopy_uniform.2 G hG with ⟨⟨j₀, _, hj₀_hi, hfloor⟩, hconc, hdef, _⟩
-      refine ⟨⟨j₀, ?_, lt_of_le_of_lt hfloor hconc⟩, hdef, ?_⟩
-      · have hm := mul_le_mul_of_nonneg_right hj₀_hi (le_trans (by positivity) hG : (0 : ℝ) ≤ G)
-        have hrew : (25 : ℝ) * (Real.log G) ^ 2 / (9 / 100 : ℝ) ^ 2 * G =
-            (25 : ℝ) * G * (Real.log G) ^ 2 / (9 / 100 : ℝ) ^ 2 := by ring
-        linarith
-      · have hG_big : (4 : ℝ) < G := by
-          have h2 : (2 : ℝ) ≤ 19 / 7 := by norm_num
-          have h22 : (2 : ℝ) ^ 22 ≤ (19 / 7 : ℝ) ^ 22 := pow_le_pow_left₀ (by norm_num) h2 22
-          have h4 : (4 : ℝ) < (2 : ℝ) ^ 22 := by norm_num
-          linarith
-        linarith)
-  rcases hcanopy_or with hw | hexp_gt
-  · by_cases h518 : (5 : ℚ) / 18 < posetBalance P
-    · have h518_r : (5 : ℝ) / 18 < (posetBalance P : ℝ) := by
-        have h : ((5 / 18 : ℚ) : ℝ) < (posetBalance P : ℝ) := Rat.cast_strictMono h518
-        push_cast at h; exact h
-      linarith
-    · have hbal518 : posetBalance P ≤ (5 : ℚ) / 18 := le_of_not_gt h518
-      have hdeg_L : ∀ v : V, incompDeg P v ≤ L_BFT := fun v =>
-        ((ak25b_range_bridge_specializations P).2.1 hw hbal518 hAK v).1
-      have hL_ge7 : 7 ≤ L_BFT := seven_le_akRangeL_E_BFT_at (K_BFT ^ 2)
-      exact (acpp_small_range_poset_bridge P L_BFT hL_ge7 hdeg_L hACPP).2
-  · linarith
 
 end AK25bSpecializations
 

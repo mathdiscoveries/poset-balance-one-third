@@ -2,20 +2,20 @@
 version: "v0.4"
 
 project:
-  name: "Quantitative Barrier Sharpening, Series-Parallel Gap, Contested-Upset Packing, and Majority Cycles for the 1/3-2/3 Poset Balance Conjecture"
+  name: "Fiber Sharpening, Conditional Tower Bounds, Packing, Cycles, and a Lean 4 Proof of Ma's 8/21 Gap for 1/3-2/3"
   description: >-
     For finite posets P with balance delta(P) = max_{x || y} min(P[x < y], P[y < x]) (0 for chains),
     this Lean 4 + Mathlib package formalizes partial results on four fronts of the 1/3-2/3
     conjecture. First: minimal-element displacement (|min(P)| >= 2, degree <= D on min(P) implies
     h(v_1) - 1 >= 1/(D+1)), Turan-Karamata-Chain fiber bounds e(P) <= S^dagger(D)#(y<w<x)
-    (pi(P) <= D, D >= 3, x || y, #(y<w<x) > 0; S^dagger(7) = 1,075,648), ACPP Claim 2.5/4.3 bridges,
-    canopy cut/height-loss/pair-transfer with uniform G >= G_0 certificates, conditional AK25b
-    bridges, tower cuts 2^(-2^(2^79)) and 2^(-2^(2^66)), and conditional BFT global assemblies.
-    Second: on non-chain series-parallel posets SP, delta(P) = 1/3 iff P in T (classes a(n) - 1),
+    (pi(P) <= D, D >= 3, x || y, #(y<w<x) > 0; S^dagger(7) = 1,075,648), unique-minimum stripping
+    min2Core_reduction, ACPP Claim 2.5/4.3 bridges, generic antichain-pair and canopy bounds,
+    base/tightened width and range dichotomies, and conditional BFT tower assemblies
+    (2^(-2^(2^79)), 2^(-2^(2^66)), 2^(-2^(2^65))) for all non-chains. Second: on non-chain
+    series-parallel posets SP, Lean 4 formalization of delta(P) = 1/3 iff P in T (classes a(n) - 1),
     gap (1/3, 8/21) attained by W_7, and unique accumulation point 1/2 given KahnSaksRangeBound.
-    Third: with k = |contestedMin(P)|, (k+2)|min(P)| > 2^(k+1) implies delta(P) >= 1/3. Fourth: chordless majority-cycle
-    equivalence, 3-chain-cover 4-cycle obstruction, and Fibonacci posets F_n (e(F_n) = F_{n+1},
-    |J(F_n)| = 2n (n >= 1), delta(F_n) = F_{n-1}/F_{n+1} (n >= 3)).
+    Third: (k+2)|min(P)| > 2^(k+1) implies delta(P) >= 1/3. Fourth: chordless majority-cycle
+    equivalence, 3-chain-cover 4-cycle obstruction, and Fibonacci posets F_n.
     https://mathdiscoveries.org/results/poset-balance-one-third
   authors:
     - "Tyler B. Hughes"
@@ -25,10 +25,10 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.LO"]
-  msc2020: ["06A07", "05A15", "05C20", "68V20"]
+  msc2020: ["06A07", "05A15", "05C20"]
 
 sources:
-  - title: "Quantitative Barrier Sharpening, Series-Parallel Gap, Contested-Upset Packing, and Majority Cycles for the 1/3-2/3 Poset Balance Conjecture"
+  - title: "Fiber Sharpening, Conditional Tower Bounds, Packing, Cycles, and a Lean 4 Proof of Ma's 8/21 Gap for 1/3-2/3"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25108798"
@@ -36,7 +36,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25108798"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states the results formalized here across 69 compared theorems (75 Spec theorems total in Challenge.lean including 6 foundational well-formedness helpers, plus 5 internal constant-arithmetic helper lemmas in the library; 607 explicit #print axioms queries in Verify.lean spanning the 14 implementation modules within the 19-file Lean package, with 276 public Sanity.lean theorems checked separately by the kernel; 11 of 15 non-open main results (73%; 8 of 11 abstract claims, 73%) proved unconditionally in pure-kernel Lean 4, 2 of 15 (2 abstract) proved in Lean given the ACPP/AK25b hypotheses (Corollary 6 and Theorem 7), 1 of 15 (1 abstract) proved in Lean given the Kahn-Saks/AK25b range hypothesis KahnSaksRangeBound (Proposition 11), 1 of 15 (0 abstract) certified only outside Lean (Proposition 16), and 1 open conjecture (Conjecture 1, excluded from proved denominators); Theorem 4 (acpp_sharpened_eta_bound) is the five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally, while its consequence for actual posets is Corollary 6 via acpp_small_range_poset_bridge conditional on ACPPExtremalTripleHyp; sDagger_three holds by definition with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; pure-kernel canopy cut / height-loss / adjacent-pair transfer / large-width dichotomy from atomic ACPPOrderPolytopeHyp, base and tightened uniform G >= G_0 canopy certificates, adapted ACPP Claim 2.5 monotonicity / Claim 4.3 displacement, conditional quantitative AK25b quarter-pair / slope-growth / range bridges, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/poset-balance-one-third."
+    note: "The companion paper. It states the results formalized here across 89 compared declarations (74 parametric/structural entries including conditional assemblies and order-polytope/canopy/range helpers, plus 15 closed numeric, finite-witness, or definitional checks; 95 Spec declarations total in Challenge.lean including 6 foundational well-formedness helpers, plus 5 internal constant-arithmetic helper lemmas in the library; 642 explicit #print axioms queries in Verify.lean spanning the 16 implementation modules within the 21-file, 30,000+-line Lean package, with 322 public Sanity.lean theorems checked separately by the kernel; 6 of 9 non-open core main results (67%) proved unconditionally in pure-kernel Lean 4, plus 4 supporting structural results [Lemma 2, Theorem 4 real-valued five-branch arithmetic envelope, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality] and 1 closed numerical certificate [Proposition 5] also proved unconditionally in Lean 4, two of the 9 core main results proved conditionally in Lean given the ACPP/Haqi hypotheses and the conjectural explicit-constant maximum-pair range cap AK25bQuantitativeHyp [Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window proofs, pure-kernel Cauchy-Schwarz and Haqi order-duality bounds, unique-minimum stripping, and global tower assemblies], 1 of 9 proved conditionally in Lean given KahnSaksRangeBound [Proposition 11], 1 empirical zero-float verification appendix outside the main denominator [Proposition 16], and 1 open conjecture [Conjecture 1, excluded from proved denominators]; sDagger_three is a definitional check with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/poset-balance-one-third."
   - title: "Balancing extensions in posets of large width"
     authors:
       - "M. Aires"
@@ -56,7 +56,7 @@ sources:
     location: "arXiv:2510.26134v1 (2025)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bounded-width concentration Theorem 1.7, Theorem 2.6, Theorem 3.1, and Secs. 3-4 (Sec. 1, Cor. 6, Prop. 11, Secs. 3, 5)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bounded-width concentration Theorem 1.6, Kahn-Saks-to-range Theorem 1.7, Theorem 2.6, Theorem 3.1, and Secs. 2-4 (Sec. 1, Cor. 6, Prop. 11, Secs. 3, 6)."
   - title: "Breaking the infinite barrier in the 1/3–2/3 conjecture"
     authors:
       - "M. Aires"
@@ -160,10 +160,10 @@ sources:
       - "A. Haqi"
     id: "https://arxiv.org/abs/2608.12678"
     type: paper
-    location: "arXiv:2608.12678 (2026)"
+    location: "arXiv:2608.12678v2 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Haqi–Kahn ideal inequality underlying ACPP Sec. 6 and the cited ACPPOrderPolytopeHyp (Sec. 5)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4.1 unweighted ideal inequality (resolving Kahn's ideal conjecture) packaged as standalone atomic HaqiIdealHyp, from which ACPP Lemma 5.5 (haqi_ideal_gap_bound) is derived by order duality in pure-kernel Lean 4 (Sec. 5)."
   - title: "A sharp 8/21 balance gap for series-parallel posets, generating functions of Cov(2,2) series-parallel orders, and plane Hasse drawings of bounded degree"
     authors:
       - "N. Ma"
@@ -181,7 +181,7 @@ sources:
     location: "Electron. J. Combin. 19(2) (2012), #P29"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review and secondary citation checked) proving the 1/3 lower bound for finite N-free posets, which already covers the series-parallel class; Theorem 10's contributions beyond Zaguia's 1/3 lower bound are the equality locus classification delta(P) = 1/3 iff P in T, the unlabeled isomorphism-class enumeration a(n) - 1, and the sharp (1/3, 8/21) gap attained by W_7 (Thm. 10, Sec. 5)."
+    note: "Background source (abstract/review and secondary citation checked) proving the 1/3 lower bound for finite N-free posets, which already covers the series-parallel class; beyond Zaguia's 1/3 lower bound, Ma (2026, doi:10.5281/zenodo.24484692) states the all-orders series-parallel equality locus delta(P) = 1/3 iff P in T, the sharp (1/3, 8/21) gap, and the W_7 witness, and Gupta (2026, arXiv:2607.23926v2, Prop. 3) gives the a(n) - 1 Narayana count, while Theorem 10 supplies an independent pure-kernel Lean 4 proof and unlabeled order-isomorphism classification formalizing Ma's gap and extending Aigner (1985) and Gupta (2026) to all orders (Thm. 10, Sec. 5)."
   - title: "The gold partition conjecture and the Lexicographic sum of posets"
     authors:
       - "E. R. Dolores-Cuenca"
@@ -241,11 +241,235 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source (abstract/review checked). Width-2 gap and thinness asymptotics context (Sec. 5)."
+  - title: "Interval orders and linear extension cycles"
+    authors:
+      - "G. Brightwell"
+      - "P. C. Fishburn"
+      - "P. Winkler"
+    id: "Ars Combin. 36 (1993), 283-288"
+    type: paper
+    location: "Ars Combin. 36 (1993), 283–288"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Linear-extension majority cycles in interval orders (Sec. 6)."
+  - title: "A family of partially ordered sets with small balance constant"
+    authors:
+      - "E. Chen"
+    id: "https://doi.org/10.37236/7337"
+    type: paper
+    location: "Electron. J. Combin. 25(4) (2018), #P4.43; arXiv:1709.05753"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Small-balance poset family context alongside Peczarski 2019 and Fibonacci posets (Sec. 6)."
+  - title: "Cycle-free cuts of mutual rank probability relations"
+    authors:
+      - "K. De Loof"
+      - "B. De Baets"
+      - "H. De Meyer"
+    id: "https://www.kybernetika.cz/content/2014/5/814"
+    type: paper
+    location: "Kybernetika 50(5) (2014), 814–837"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Mutual-rank probability cut acyclicity context adjacent to Thm. 13 (Sec. 6)."
+  - title: "Linear extension majority cycles in height-1 orders"
+    authors:
+      - "K. Ewacha"
+      - "P. C. Fishburn"
+      - "W. V. Gehrlein"
+    id: "https://doi.org/10.1007/BF00346127"
+    type: paper
+    location: "Order 6(4) (1990), 313–318; Zbl 0708.06002"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Classical linear-extension majority-cycle results in height-1 orders (Sec. 6)."
+  - title: "Balance constants for Coxeter groups"
+    authors:
+      - "C. Gaetz"
+      - "Y. Gao"
+    id: "https://doi.org/10.1090/tran/9040"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 376 (2023), 8973–9000; arXiv:2005.09719"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Coxeter-group generalization of balance constants (Sec. 6)."
+  - title: "Linear extension majority cycles on partial orders"
+    authors:
+      - "W. V. Gehrlein"
+      - "P. C. Fishburn"
+    id: "https://doi.org/10.1007/BF02204855"
+    type: paper
+    location: "Ann. Oper. Res. 23(1) (1990), 311–322; Zbl 0715.90008"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Classical linear-extension majority-cycle theory on finite partial orders (Sec. 6)."
+  - title: "The geometry of logconcave functions and sampling algorithms"
+    authors:
+      - "L. Lovász"
+      - "S. Vempala"
+    id: "https://doi.org/10.1002/rsa.20135"
+    type: paper
+    location: "Random Structures Algorithms 30(3) (2007), 307–358"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Log-concave balance and tail inequalities underlying ACPP Secs. 5.1–5.2 and (H2) (Sec. 2)."
+  - title: "On the 1/3-2/3 conjecture"
+    authors:
+      - "E. J. Olson"
+      - "B. E. Sagan"
+    id: "https://doi.org/10.1007/s11083-017-9450-3"
+    type: paper
+    location: "Order 35(3) (2018), 581–596; arXiv:1706.04985"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Structured poset families satisfying 1/3-2/3 (Sec. 6)."
+  - title: "The FKG inequality and some monotonicity properties of partial orders"
+    authors:
+      - "L. A. Shepp"
+    id: "https://doi.org/10.1137/0601034"
+    type: paper
+    location: "SIAM J. Algebraic Discrete Methods 1(3) (1980), 295–299"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Classical FKG monotonicity background for linear extensions of partial orders (Sec. 5)."
+  - title: "The XYZ conjecture and the FKG inequality"
+    authors:
+      - "L. A. Shepp"
+    id: "https://doi.org/10.1214/aop/1176993791"
+    type: paper
+    location: "Ann. Probab. 10(3) (1982), 824–827; Zbl 0484.60010"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Continuous XYZ / FKG correlation inequality underlying ACPP Lemma 5.4 and (H2a)(iv) (shepp_correlation, Secs. 2, 3.2, 5)."
+  - title: "Greedy balanced pairs in N-free ordered sets"
+    authors:
+      - "I. Zaguia"
+    id: "https://doi.org/10.1016/j.dam.2020.10.026"
+    type: paper
+    location: "Discrete Appl. Math. 289 (2021), 539–544"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Greedy balanced pairs in finite N-free posets adjacent to Thm. 10 (Sec. 6)."
+  - title: "The recognition of series parallel digraphs"
+    authors:
+      - "J. Valdes"
+      - "R. E. Tarjan"
+      - "E. L. Lawler"
+    id: "https://doi.org/10.1137/0211023"
+    type: paper
+    location: "SIAM J. Comput. 11(2) (1982), 298–313"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Induced N-free characterization of finite series-parallel posets (outside Lean 4, which quantifies over inductive ordinal/parallel-sum trees; Thm. 10, Sec. 2, Sec. 6)."
+  - title: "Sharp balance spectral gaps above 1/3: an unconditional sqrt(2/17) lower bound for width-2 posets and the exact third gap 2/5 for series-parallel posets"
+    authors:
+      - "N. Ma"
+    id: "https://doi.org/10.5281/zenodo.24671918"
+    type: paper
+    location: "Zenodo (2026-11-30)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked; unrefereed and not verified here). Separate companion preprint claiming exclusion of series-parallel balances in (8/21, 2/5) (Sec. 6 Open Question 3)."
+  - title: "Complete classification of the delta=2/5 equality locus and exact fourth balance spectral gap delta_4=11/27 for finite series-parallel posets"
+    authors:
+      - "N. Ma"
+    id: "https://doi.org/10.5281/zenodo.24687944"
+    type: paper
+    location: "Zenodo (2026-11-30)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked; unrefereed and not verified here). Separate companion preprint claiming the fourth series-parallel balance minimum is 11/27 attained by Q_1 (Sec. 6 Open Question 3)."
+  - title: "Two combinatorial applications of the Aleksandrov-Fenchel inequalities"
+    authors:
+      - "R. P. Stanley"
+    id: "https://doi.org/10.1016/0097-3165(81)90053-4"
+    type: paper
+    location: "J. Combin. Theory Ser. A 31(1) (1981), 56–65; Zbl 0484.05012"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked). Log-concavity of linear-extension rank distributions cited in (H3) (stanley_and_modal_mass) and Sec. 5."
+  - title: "The Probabilistic Method"
+    authors:
+      - "N. Alon"
+      - "J. H. Spencer"
+    id: "https://doi.org/10.1002/9780470277331"
+    type: book
+    location: "3rd ed., Wiley (2008)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (metadata checked). Standard monograph reference for the Caro-Wei independence-number bound used in Theorem 7(1) (turan_karamata_chain_slot_bound; original Caro 1979 / Wei 1981 technical reports uninspected)."
+  - title: "Gold partitions and balanced comparisons in partially ordered sets of width three"
+    authors:
+      - "C. D. Long"
+    id: "https://hexagonmath.org/abs/2612.00793v1"
+    type: paper
+    location: "hexagon:2612.00793v1 (2026-12-08)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting the Gold Partition Conjecture and delta = 1/3 equality classification for width <= 3 (Secs. 1, 5)."
+  - title: "A finite roadmap to the 1/3-2/3 Conjecture"
+    authors:
+      - "S. H. Chan"
+    id: "https://hexagonmath.org/abs/2612.01981v3"
+    type: paper
+    location: "hexagon:2612.01981v3 (2026-12-14)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) presenting a finite-reduction algorithm and reporting ChatGPT results for width <= 5 and width >= 30 (Secs. 1, 5)."
+  - title: "The 1/3-2/3 conjecture by early prefixes and conditional insertion"
+    authors:
+      - "S. Heilman"
+    id: "https://hexagonmath.org/abs/2612.02085v2"
+    type: paper
+    location: "hexagon:2612.02085v2 (2026-12-14)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting a computer-assisted proof of the general 1/3-2/3 conjecture (Secs. 1, 5)."
+  - title: "A gap above one third in the balance constants of finite posets"
+    authors:
+      - "A. Aguilera"
+    id: "https://arxiv.org/abs/2612.27594v1"
+    type: paper
+    location: "arXiv:2612.27594v1 (2026-12-16)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting the general delta = 1/3 equality locus T and delta(P) > 1/3 + 10^-8 for non-chains outside T with Lean finite checks (Secs. 1, 5)."
+  - title: "A formal verification of the 1/3-2/3 Conjecture and the Brightwell-Sah Conjecture"
+    authors:
+      - "M. Aires"
+      - "M. Bai"
+      - "S. H. Chan"
+      - "S. Heilman"
+    id: "https://hexagonmath.org/abs/2612.03278v1"
+    type: paper
+    location: "hexagon:2612.03278v1 (2026-12-17)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting a Lean 4 (native_decide, assuming Kahn-Saks log-concavity) verification of delta(P) > 1/3 + 11/30,000 for non-chains outside T (Secs. 1, 5)."
+  - title: "Linear extensions of finite posets"
+    authors:
+      - "S. H. Chan"
+      - "I. Pak"
+    id: "https://doi.org/10.4171/emss/97"
+    type: paper
+    location: "EMS Surv. Math. Sci. (2025); doi:10.4171/emss/97"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background survey (metadata checked) on linear extensions of finite posets (Sec. 5)."
+  - title: "Complete classification of the 8/21 balance-gap equality locus and certified Polya singularity constants for series-parallel Cov(2,2) posets"
+    authors:
+      - "N. Ma"
+    id: "https://doi.org/10.5281/zenodo.24662124"
+    type: paper
+    location: "Zenodo (2026-11-29)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (abstract/review checked; unrefereed and not verified here). Companion preprint classifying the delta = 8/21 equality locus for finite series-parallel posets, overlapping the 8/21 gap context (Sec. 6)."
 
 related_formalizations: []
 
 status:
-  scope: "11 of 15 non-open main results unconditionally in Lean Kernel (73%; 8 of 11 abstract claims, 73%; including full Theorem 10 unlabeled isomorphism-class enumeration and Theorem 15 signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), 2 of 15 (2 abstract) Lean given ACPP/AK25b hypotheses (Corollary 6 and Theorem 7, through the global assemblies), 1 of 15 (1 abstract) Lean given Kahn-Saks/AK25b range (Proposition 11 given KahnSaksRangeBound), 1 of 15 (0 abstract) Cert Only outside Lean (Proposition 16), and 1 open (Conjecture 1, excluded from proved denominators). Theorem 4 (acpp_sharpened_eta_bound) is the five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally, while its consequence for actual posets is Corollary 6 via acpp_small_range_poset_bridge conditional on ACPPExtremalTripleHyp; sDagger_three holds by definition (42 hard-coded at D = 3) and turan_karamata_chain_slot_bound carries the D = 3 slot-bound content. Lean also proves the shared original combinatorial, algebraic, real-analytic base and tightened uniform G >= G_0 canopy (with floor j_0), pure-kernel canopy cut / conditional height loss / adjacent-pair transfer / large-width dichotomy (C68-C70), adapted ACPP Claim 2.5 monotonicity / rigid-structure / Claim 4.3 displacement / M/6 glue, and quantitative AK25b quarter-pair (C67) / variance-to-range / slope-growth cap bridge components of Corollary 6 and Theorem 7, and conditional three-way global tower assemblies for both Corollary 6 base and Theorem 7 tightened BFT parameter regimes (unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md), across 69 compared theorems (75 Spec theorems total in Challenge.lean including 6 foundational helpers, plus 5 internal constant-arithmetic helper lemmas in the library; turan_karamata_chain_slot_bound is a theorem, not a definition) and 607 explicit #print axioms queries in Verify.lean spanning the 14 implementation modules (excluding compiler-generated projections and recursors such as PosetBalance.SPPoset.rec) within the 19-file (27,557-line) Lean package (293 theorem declarations in Sanity.lean: 276 public including 63 hypothesis-satisfiability witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems) in pure-kernel Lean 4 + Mathlib (in Solution.lean and the audited library: 0 sorry, 0 native_decide, standard axioms only; Challenge.lean intentionally holds 69 Palomar Comparator proof placeholders)."
+  scope: "6 of 9 non-open core main results unconditionally in Lean Kernel (67%: Lemma 3 including single-neighborhood containment one_neighborhood_deletion_subset_incompNbhd, Theorems 10 including full unlabeled isomorphism-class enumeration, 12, 13, 14, and 15 including signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), plus 4 supporting structural results (Lemma 2 minimal-element displacement, Theorem 4 real-valued five-branch D >= 7 arithmetic envelope over Theorem11Case with no poset, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality) and 1 closed numerical certificate (Proposition 5 three-level tower bounds) also proved unconditionally in Lean Kernel, two of the 9 core main results conditionally in Lean given the ACPP/Haqi hypotheses and the conjectural explicit-constant maximum-pair range cap AK25bQuantitativeHyp (Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window proofs, pure-kernel Cauchy-Schwarz and Haqi order-duality bounds, unique-minimum stripping, and conditional global tower assemblies), one of the 9 core main results conditionally in Lean given KahnSaksRangeBound (Proposition 11), 1 empirical zero-float verification appendix outside the main denominator (Proposition 16, not attempted in Lean), and 1 open conjecture (Conjecture 1, excluded from proved denominators). sDagger_three is a definitional check (42 hard-coded at D = 3) while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content. Across 89 compared declarations (74 parametric/structural entries including helpers + 15 closed numeric, finite-witness, or definitional checks; 95 Spec declarations total in Challenge.lean including 6 foundational helpers, plus 5 internal constant-arithmetic helper lemmas in the library) and 642 explicit #print axioms queries in Verify.lean spanning the 16 implementation modules within the 21-file (30,000+-line) Lean package (352 theorem declarations in Sanity.lean: 322 public including 91 hypothesis-satisfiability witnesses, checked separately by the kernel axiom audit, + 30 private supporting theorems) in pure-kernel Lean 4 + Mathlib (in Solution.lean and the audited library: 0 sorry, 0 native_decide, standard axioms only; Challenge.lean intentionally holds 89 Palomar Comparator proof placeholders)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -255,22 +479,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "cloud build VM"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel via lake build (covering the PosetBalance library, its Solution.lean re-export, and Challenge.lean) and the PosetBalance/Verify.lean implementation audit recorded in PosetBalance/receipt.json (which imports PosetBalance; Solution.lean is outside the receipt's input manifest, and Challenge.lean intentionally holds 69 Palomar Comparator proof placeholders; independent Palomar Comparator verification and automated editorial review are pending submission)."
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel via lake build (covering the PosetBalance library, its Solution.lean re-export, and Challenge.lean) and the PosetBalance/Verify.lean implementation audit recorded in PosetBalance/receipt.json (which imports PosetBalance; Solution.lean is outside the receipt's input manifest, and Challenge.lean intentionally holds 89 Palomar Comparator proof placeholders; independent Palomar Comparator verification and automated editorial review are pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "Four external boundaries remain outside the Lean 4 kernel due to external literature not in Mathlib, an explicit conditional hypothesis (AK25bQuantitativeHyp), or an external computational certificate (documented in BARRIERS.md): (1) Corollary 6's conditional external inputs (global_base_bft_tower_conditional_assembly wires all three global branches inside Lean 4 at the base Corollary 6 BFT parameter tuple K_BFT, G_0 = (19/7)^22, c_ell = 25, L_BFT conditional on three cleanly separated external premises: the explicit_conditional_hypothesis non-circular BFT/ACPP case certificate ACPPExtremalTripleHyp and the external_literature_not_in_mathlib parameter-free atomic order-polytope inequalities ACPPOrderPolytopeHyp of ACPP Secs. 5.1-5.2 & eq. (6.11) on genuine poset objects using abstract real maps dev, win with single window scale a_x = win(x) (1 <= a_x, sum_{x in B} a_x >= |B|^2/2, dev(x, y) >= a_x / sqrt(3) for all x != y) and zero custom canopy constants with affirmative calibrations on FinPoset.chain 2 and posetT — together with the explicit_conditional_hypothesis AK25bQuantitativeHyp separating Stanley + Thm. 2.6 from Thms. 3.1-3.2 unidirectional conditioning on genuine subsets A' subset A_0, B' subset B_0 with exact integer guards |A_0| <= 2|A'|, |B_0| <= 2|B'|, (1/4)-pair bound, and the hypothesized explicit-constant Sec. 4 dichotomy bound strictly to that conditioned quintuple (Q, A', B', I_A, I_B), noting its explicit numerical constants (1680, 288, etc.) do not appear verbatim in arXiv:2510.26134v1 and Q is not constrained to extend P or to an explicit conditioning event R; Peczarski D <= 6 and Gupta n <= 14 are not required by global_base_bft_tower_conditional_assembly), (2) Theorem 7's conditional external inputs (global_bft_tower_conditional_assembly wires all three global branches inside Lean 4 at the tightened Theorem 7 BFT parameter tuple K_BFT_dagger, G_0 = 40800000, L_BFT_dagger conditional on the same premises: the external_literature_not_in_mathlib ACPPOrderPolytopeHyp together with the explicit_conditional_hypothesis premises ACPPExtremalTripleHyp and AK25bQuantitativeHyp, with all canopy cut, tail concentration, conditional height loss, 2|B| - 1 >= (1 - eta)G, adjacent-pair transfer, and AK25b quarter-pair / slope-growth deductions proved in pure-kernel Lean 4), (3) Proposition 11's external_literature_not_in_mathlib hypothesis KahnSaksRangeBound (Aires 2026 arXiv:2609.30895 and Aires-Kahn 2025 arXiv:2510.26134v1 Theorem 1.7), and (4) Proposition 16's external_compute_scale hermetic zero-float stdlib/AST-checked exact int/fractions.Fraction verification suite (0 floats, 0 complex, 0 ast.Div; archived at https://mathdiscoveries.org/results/poset-balance-one-third), certifying outside Lean's kernel Tables 1 & 3, Table 2 integer K ceilings and 13/14/16 K^2 checks (while L(E) and reciprocal tower bounds are proved in Lean 4), the 89-pair finite series-parallel screen (b <= 17, using {1, 2} at a = 3 over 205,686 composition pairs), 1,300 Fishburn interval orders, 11,756 series-parallel posets through order 9 (8,660 at order 9), C_1 + C_4, P_pack primality/automorphism/width/height checks, Hamming k = 1..7 threshold checks, and 6/6 internal mathematical calibration checks (while Sanity.lean proves six internal mathematical calibration checks in Lean 4, including e(F_5) > 7 and (contestedMin posetT).card = 1 and 2^(4+1)/(4+2) != 4). ACPPExtremalTripleHyp is classed as an explicit conditional hypothesis: its caseD_rigid branch carries hmin2 : 2 <= (minElems P).card; the cited BFT/ACPP classification supplies that branch directly only for posets with at least two minimal elements (for example, every poset whose incomparability graph has no isolated vertex), and the paper's reduction to a maximizing non-singleton component of the incomparability graph is not formalized, so for posets with a unique minimum (such as 1 oplus P_0) this hypothesis is stronger than the cited literature."
+  divergences: "Four external boundaries remain outside the Lean 4 kernel due to external literature not in Mathlib, explicit conditional hypotheses (ACPPExtremalTripleCoreHyp and AK25bQuantitativeHyp), or an external computational certificate (documented in BARRIERS.md): (1) Corollary 6's conditional external inputs (global_base_bft_tower_any_nonchain, cor6_large_width_{one_third,bft}, cor6_large_range_{one_third,bft}, and acpp_small_range_poset_bridge_any_nonchain wire every Corollary 6 clause inside pure-kernel Lean 4 for every finite non-chain poset P — including unique-minimum posets 1 oplus P_0 via the unconditionally proved unique-minimum stripping reduction min2Core_reduction, unconditional order-polytope deviation/window and Cauchy-Schwarz proofs in PosetBalance/OrderPolytope.lean, and pure-kernel order-duality derivation haqi_ideal_gap_bound — conditional on four cleanly separated external premises: the explicit_conditional_hypothesis hmin2-free BFT/ACPP classification ACPPExtremalTripleCoreHyp applied on min2Core P, the external_literature_not_in_mathlib hardened 4-field concrete order-polytope inequalities ACPPOrderPolytopeHyp P of ACPP Secs. 5.1-5.2, the external_literature_not_in_mathlib standalone HaqiIdealHyp V of Haqi 2026 arXiv:2608.12678v2 Thm. 4.1 unweighted form, and the explicit_conditional_hypothesis AK25bQuantitativeHyp noting its explicit numerical constants do not appear verbatim in arXiv:2510.26134v1 and Q is not constrained to extend P or an explicit event R), (2) Theorem 7's conditional external inputs (global_bft_tower_any_nonchain, global_bft_tower_1e5_any_nonchain, thm7_antichain_pair_balance_bound, thm7_tightened_large_width_{one_third,bft,1e5}, and thm7_tightened_large_range_{bft,1e5} wire every Theorem 7 clause inside pure-kernel Lean 4 for every finite non-chain poset P under the same cleanly separated premises ACPPOrderPolytopeHyp P, HaqiIdealHyp V, ACPPExtremalTripleCoreHyp (min2Core P), and AK25bQuantitativeHyp), (3) Proposition 11's external_literature_not_in_mathlib hypothesis KahnSaksRangeBound (Aires 2026 arXiv:2609.30895 and Aires-Kahn 2025 arXiv:2510.26134v1 Theorem 1.7), and (4) Proposition 16's empirical zero-float stdlib/AST-checked exact int/fractions.Fraction verification appendix outside the main-results denominator (0 floats, 0 complex, 0 ast.Div; not attempted in Lean 4; archived at https://mathdiscoveries.org/results/poset-balance-one-third)."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via PosetBalance/Verify.lean (607 explicit #print axioms queries spanning the 14 implementation modules, excluding compiler-generated projections and recursors such as PosetBalance.SPPoset.rec) and PosetBalance/Sanity.lean (293 theorem declarations: 276 public including 63 hypothesis-satisfiability witnesses, checked separately by the kernel axiom audit, + 17 private supporting theorems; KahnSaksRangeBound is a cited external proposition stripped from the witness requirement rather than calibrated in Sanity.lean, while ACPPExtremalTripleHyp (explicit conditional hypothesis, kept in hypothesis-satisfiability propositions), ACPPOrderPolytopeHyp (cited and stripped on C66, C68-C70, C72 with matching cited hypothesis-satisfiability witnesses), and AK25bQuantitativeHyp (explicit conditional hypothesis, kept in hypothesis-satisfiability propositions) carry affirmative and negative calibrations; in Solution.lean and the audited library: zero sorry, zero native_decide, standard axioms only, while Challenge.lean intentionally holds 69 Palomar Comparator proof placeholders). Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 75 formal Lean theorem statements against their informal mathematical statements; the pinned PosetBalance/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked via PosetBalance/Verify.lean (642 explicit #print axioms queries spanning the 16 implementation modules, excluding compiler-generated projections and recursors such as PosetBalance.SPPoset.rec) and PosetBalance/Sanity.lean (352 theorem declarations: 322 public including 91 hypothesis-satisfiability witnesses, checked separately by the kernel axiom audit, + 30 private supporting theorems; KahnSaksRangeBound is a cited external proposition stripped from the witness requirement rather than calibrated in Sanity.lean, while ACPPOrderPolytopeHyp, HaqiIdealHyp, ACPPExtremalTripleCoreHyp, and AK25bQuantitativeHyp carry genuine concrete affirmative and negative calibrations, plus unique-minimum stripping calibrations on 1 oplus posetT; in Solution.lean and the audited library: zero sorry, zero native_decide, standard axioms only, while Challenge.lean intentionally holds 89 Palomar Comparator proof placeholders). Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 95 formal Lean theorem statements against their informal mathematical statements; the pinned PosetBalance/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "PosetBalance"
@@ -282,7 +506,7 @@ alignment:
     - name: "extCount_posetF5_eq_slot_formula"
       informal: "Exact D = 2 evaluation on F_5: e(F_5) = 8 = 2(2 + 2)(2 + 1)^(2 - 2) (certifies the value e(F_5) = totalSlotBound 2 rather than sharpness of the universal D = 2 slot factor 8)."
     - name: "acpp_sharpened_eta_bound"
-      informal: "Theorem 4. Five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally: delta > C_BFT + eta_D^* (its consequence for actual posets is Corollary 6, via acpp_small_range_poset_bridge and conditional on ACPPExtremalTripleHyp)."
+      informal: "Theorem 4. Five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally: delta > C_BFT + eta_D^* (its consequence for actual posets is Corollary 6, via acpp_small_range_poset_bridge_any_nonchain and conditional on ACPPExtremalTripleCoreHyp (min2Core P))."
     - name: "L_one_third_lt_pow"
       informal: "Theorem 5 large-range 1/3 bound. L_{1/3} < 3^(13 K_{1/3}^2) and 13 K_{1/3}^2 < 6.51 * 10^26."
     - name: "L_BFT_tower_bounds"
@@ -377,8 +601,6 @@ alignment:
       informal: "Corollary 6(1) & Theorem 7(1). For x < z, x || y, y || z, cover (no w with x < w < z), and tripleBefore(y,w,x) = tripleBefore(z,w,y) = 0 for all w, proves all four weak inclusions between strict upper/lower neighborhoods (U_P(y) <= U_P(x), D_P(x) <= D_P(y), U_P(z) <= U_P(y), D_P(y) <= D_P(z)), incompNbhd(P, y) = {x, z}, and avgRank0(P, y) = |D_P(y)| + 1 - pairProb(P, y, x) + pairProb(P, z, y)."
     - name: "acpp_rigid_displacement_imp_M_div_six"
       informal: "Corollary 6(1) & Theorem 7(1). For rational a < 1/3, 0 < M, and M <= a - (1 - a)(1 - 3a)/(1 - 2a), proves ACPP Lemma 4.2 M/6 recovery cBFT + M/6 < a."
-    - name: "acpp_small_range_poset_bridge"
-      informal: "Corollary 6(1) & Theorem 7(1). Poset consequence of Theorem 4's real-valued fiber envelope (and of Theorem 7(1)'s tightened envelope) conditional on ACPPExtremalTripleHyp: for D >= 7, incompDeg(P, v) <= D for all v, and 1/3 <= posetBalance(P) or ACPPExtremalTripleHyp(P), proves cBFT + etaDagger(D) < posetBalance(P) and cBFT + etaStar(D) < posetBalance(P)."
     - name: "spOfNonemptyBlocks_iso_iff"
       informal: "Theorem 10. Two canonical {1, T} ordinal sums are order-isomorphic iff their List Bool codes are equal."
     - name: "tFamily_existsUnique_canonical_iso"
@@ -399,17 +621,59 @@ alignment:
       informal: "Corollary 6(1) & Theorem 7(1). Strict monotonicity of acppClaim25F on [0, infinity) and antitonicity of R -> acppClaim25F(1 - R/S) on 0 <= R <= S, S > 0."
     - name: "acpp_rigid_claim43_displacement_bound"
       informal: "Corollary 6(1) & Theorem 7(1). Pure-kernel ACPP Claim 4.3 & Lemma 4.2 rigid-triple displacement recovery from adjacent_inversions_imp_rigid_structure and cut-splicing bijections: identifies k_0 = |lowerSet(y)|, bounds pairProb(y,x), pairProb(z,y) <= delta(P), proves both Claim 4.3 displacement inequalities for delta(P) <= 1/3, and exports avgRank0(v_0) <= max |d_{k_0}| |d_{k_2}| and avgRank0(v_0) <= a - V(a) (with max |d_{k_0}| |d_{k_2}| <= a - V(a) an immediate consequence)."
-    - name: "global_bft_tower_conditional_assembly"
-      informal: "Theorem 7(2). Conditional global three-way BFT tower assembly at the tightened Theorem 7 BFT parameter tuple (K_BFT_dagger, G_0 = 40800000, L_BFT_dagger): splits into (1) large width (not posetWidthLe(P, K_BFT_dagger)) via acpp_large_width_canopy_lower_bound and tightened_canopy_uniform from atomic ACPPOrderPolytopeHyp, (2) bounded width with delta(P) > 5/18 closed directly by cBFT + etaDagger(L_BFT_dagger) < cBFT + 1/1024 < 5/18 < delta(P), and (3) bounded width with delta(P) <= 5/18 via ak25b_range_bridge_specializations (from two-field AK25bQuantitativeHyp) and acpp_small_range_poset_bridge at D = L_BFT_dagger >= 7 (from ACPPExtremalTripleHyp), then applies eps_dagger_three_level_tower to conclude cBFT + etaDagger(L_BFT_dagger) < delta(P) and cBFT + 2^(-2^(2^66)) < delta(P)."
     - name: "ak25b_quarter_pair_range_bound"
       informal: "Corollary 6(3) / AK25b Secs. 3-4. Standalone pure-kernel conditional deductions for finite posets P, Q and finsets A_0, B_0, A', B', I_A, I_B given calibrated parameters 0 < eps_1 <= 1 and E >= 1680 / eps_1, nonemptiness A_0.Nonempty, cardinality order |A_0| <= |B_0|, subset and integer half-size guards A' subset A_0, |A_0| <= 2|A'|, |B_0| <= 2|B'|, span enclosure B' subset I_B, (1/4)-pair bound |I_A||I_B| <= 4|A'||B'|, per-element variance bound forall x in A_0, rankVar(P, x) <= 603 / eps_1^2, conditioning variance bound (1/2) sum_{x in A'} rankVar(Q, x) <= sum_{x in A'} rankVar(P, x), and the Sec. 4 heavy-mode dichotomy triggered when 2 * akKML(E) < |B'|: proves A'.Nonempty, B'.Nonempty, |I_A| <= 4|A'|, |B_0| <= 2|I_B|, and |B_0| <= 4 * akKML(E) (whereas B' subset B_0, A' subset I_A, and Q-incomparability of I_A, I_B are supplied by the enclosing AK25bQuantitativeHyp witness rather than assumed here)."
+    - name: "orderPolytopeDev_symm"
+      informal: "Corollary 6 & Theorem 7(2). Unconditional symmetry of concrete order-polytope deviation: orderPolytopeDev(P, x, y) = orderPolytopeDev(P, y, x)."
+    - name: "orderPolytopeDev_pos"
+      informal: "Corollary 6 & Theorem 7(2). Unconditional strict positivity of concrete order-polytope deviation: x != y implies 0 < orderPolytopeDev(P, x, y)."
+    - name: "acppWindow_ge_one"
+      informal: "Corollary 6 & Theorem 7(2) / ACPP Lemma 5.3 part 1. Unconditional window lower bound 1 <= acppWindow(P, x) for every vertex x."
+    - name: "acppWindow_div_sqrt3_le_orderPolytopeDev"
+      informal: "Corollary 6 & Theorem 7(2) / ACPP Lemma 5.3 part 2 (AK25a eq. (24)). Unconditional pure-kernel discrete-fiber proof of acppWindow(P, x) / sqrt(3) <= orderPolytopeDev(P, x, y) for distinct x != y."
+    - name: "cond_height_cauchy_schwarz"
+      informal: "Corollary 6 & Theorem 7(2) / ACPP eq. (6.11). Unconditional pure-kernel finite Cauchy-Schwarz conditional-height shift bound for any poset extension Q of P, bounding |Delta h_Q - Delta h_P| by both sqrt(rankDiffVar(P, s, t)) * sqrt((1 - rho)/rho) and orderPolytopeDev(P, s, t) * sqrt((1 - rho)/rho)."
+    - name: "haqi_ideal_gap_bound"
+      informal: "Corollary 6 & Theorem 7(2) / ACPP Lemma 5.5. Pure-kernel order-duality derivation from standalone HaqiIdealHyp(V) (Haqi 2026 arXiv:2608.12678v2 Thm. 4.1 unweighted form): for any nonempty proper Q-ideal I, there exist s in I and t in V \\ I with h_Q(t) - h_Q(s) <= |max_Q(I)| + |min_Q(V \\ I)| - 1."
     - name: "acpp_canopy_cond_height_loss"
-      informal: "Corollary 6 & Theorem 7(2). Pure-kernel canopy cut poset Q on P from atomic ACPPOrderPolytopeHyp, height-sorted bijection v_ord attaining maximal adjacent gap G > 0 at (v_ord k_0, v_ord (k_0 + 1)) (k_0 + 1 < |V|), real parameters 0 < tau, 0 < eta < 1, 0 < ell, nonnegative integer j_0 : Nat with j_0 * G <= ell, low balance posetBalance(P) <= exp(-1) - tau, and concentration certificate canopyConcentrationAt(G, tau, j_0) < eta^2 tau^2 / (1 + eta^2 tau^2): constructs Q and canopy antichain B proving Q extends P with exact conditioning event E = linearExtensions(Q) and extCount(Q) > 0, tail concentration 1 - extCount(Q)/extCount(P) <= canopyConcentrationAt(G, tau, j_0), free-eta conditional height loss (1 - eta)G <= h_Q(t) - h_Q(s) on I x (V \\ I), and canopy antichain B of P with (1 - eta)G <= 2|B| - 1 and h_P-span <= ell."
+      informal: "Corollary 6 & Theorem 7(2). Pure-kernel canopy cut poset Q on P from hardened 4-field ACPPOrderPolytopeHyp(P) and standalone HaqiIdealHyp(V), height-sorted bijection v_ord attaining maximal adjacent gap G > 0 at (v_ord k_0, v_ord (k_0 + 1)) (k_0 + 1 < |V|), real parameters 0 < tau, 0 < eta < 1, 0 < ell, nonnegative integer j_0 : Nat with j_0 * G <= ell, low balance posetBalance(P) <= exp(-1) - tau, and concentration certificate canopyConcentrationAt(G, tau, j_0) < eta^2 tau^2 / (1 + eta^2 tau^2): constructs Q and canopy antichain B proving Q extends P with exact conditioning event E = linearExtensions(Q) and extCount(Q) > 0, tail concentration 1 - extCount(Q)/extCount(P) <= canopyConcentrationAt(G, tau, j_0), free-eta conditional height loss (1 - eta)G <= h_Q(t) - h_Q(s) on I x (V \\ I), and canopy antichain B of P with (1 - eta)G <= 2|B| - 1 and h_P-span <= ell."
     - name: "acpp_canopy_antichain_pair_transfer"
-      informal: "Corollary 6 & Theorem 7(2). Pure-kernel adjacent-pair transfer from any P-antichain B with |B| >= 2, real parameters 0 < tau, eta < 1, 1 < G, 0 < (1 - eta)^2 G^2 - 1, (1 - eta)G <= 2|B| - 1, and h_P-span <= c_ell G (log G)^2 / tau^2 under atomic ACPPOrderPolytopeHyp (a_x = win(x)): sorts B by avgRank0, applies weighted telescoping, and produces an actual incomparable pair (x, y) in B with e^(-1) - canopyDeficit(G, tau, c_ell, eta) <= pairBalance(P, x, y) <= posetBalance(P)."
+      informal: "Corollary 6 & Theorem 7(2). Pure-kernel adjacent-pair transfer from any P-antichain B with |B| >= 2, real parameters 0 < tau, eta < 1, 1 < G, 0 < (1 - eta)^2 G^2 - 1, (1 - eta)G <= 2|B| - 1, and h_P-span <= c_ell G (log G)^2 / tau^2 under hardened 4-field ACPPOrderPolytopeHyp(P) (concrete acppWindow): sorts B by avgRank0, applies weighted telescoping, and produces an actual incomparable pair (x, y) in B with e^(-1) - canopyDeficit(G, tau, c_ell, eta) <= pairBalance(P, x, y) <= posetBalance(P)."
     - name: "acpp_large_width_canopy_lower_bound"
-      informal: "Corollary 6 & Theorem 7(2). Unified pure-kernel large-width canopy dichotomy posetWidthLe(P, K) or exp(-1) - tau < posetBalance(P) from parameter-free atomic ACPPOrderPolytopeHyp for any K >= 1 and real parameters 0 < tau < exp(-1), 0 < eta < 1, 0 < c_ell, 1 < G_0 satisfying 2 sqrt(3) G_0 / tau <= K and the uniform forall G >= G_0 certificates (nonnegative integer cut witness exists j_0 : Nat with cut-length bound j_0 * G <= c_ell G (log G)^2 / tau^2 and canopyConcentrationAt(G, tau, j_0) < eta^2 tau^2 / (1 + eta^2 tau^2), canopyDeficit(G, tau, c_ell, eta) < tau, and 1 < (1 - eta)G)."
+      informal: "Corollary 6 & Theorem 7(2). Unified pure-kernel large-width canopy dichotomy posetWidthLe(P, K) or exp(-1) - tau < posetBalance(P) from hardened 4-field ACPPOrderPolytopeHyp(P) and standalone HaqiIdealHyp(V) for any K >= 1 and real parameters 0 < tau < exp(-1), 0 < eta < 1, 0 < c_ell, 1 < G_0 satisfying 2 sqrt(3) G_0 / tau <= K and the uniform forall G >= G_0 certificates (nonnegative integer cut witness exists j_0 : Nat with cut-length bound j_0 * G <= c_ell G (log G)^2 / tau^2 and canopyConcentrationAt(G, tau, j_0) < eta^2 tau^2 / (1 + eta^2 tau^2), canopyDeficit(G, tau, c_ell, eta) < tau, and 1 < (1 - eta)G)."
     - name: "base_canopy_uniform"
       informal: "Corollary 6. Uniform forall G >= (19/7)^25 (base 1/3 regime: c_ell = 25) and forall G >= (19/7)^22 (base BFT regime: c_ell = 25) concentration, deficit, target margin, and nonnegative integer floor j_0 canopy certificates."
-    - name: "global_base_bft_tower_conditional_assembly"
-      informal: "Corollary 6. Conditional global three-way BFT tower assembly at the base Corollary 6 BFT parameter tuple (K_BFT, G_0 = (19/7)^22, c_ell = 25, L_BFT): splits into (1) large width (not posetWidthLe(P, K_BFT)) via acpp_large_width_canopy_lower_bound and base_canopy_uniform from atomic ACPPOrderPolytopeHyp, (2) bounded width with delta(P) > 5/18 closed directly by cBFT + etaStar(L_BFT) < cBFT + 1/1024 < 5/18 < delta(P), and (3) bounded width with delta(P) <= 5/18 via ak25b_range_bridge_specializations (from two-field AK25bQuantitativeHyp) and acpp_small_range_poset_bridge at D = L_BFT >= 7 (from ACPPExtremalTripleHyp), then applies eps_star_three_level_tower_and_refute_two_level to conclude cBFT + etaStar(L_BFT) < delta(P) and cBFT + 2^(-2^(2^79)) < delta(P)."
+    - name: "one_neighborhood_deletion_subset_incompNbhd"
+      informal: "Lemma 3. Single-neighborhood containment: for x || y and #(y < w < x) > 0, there exists v in {x, y, w} such that oneNbhdDeletionSet(P, x, y, w) subset incompNbhd(P, v)."
+    - name: "min2Core_reduction"
+      informal: "Unique-minimum stripping reduction: for every finite non-chain poset P, its canonical stripped core min2Core(P) = P[V \\ strictLowerChain(P)] is a non-chain with |min(min2Core(P))| >= 2, identical posetBalance, identical incompDeg on core vertices, and identical posetWidthLe(K) for all K >= 1."
+    - name: "strip_unique_min_reduction"
+      informal: "Single-step unique-minimum stripping reduction: if minElems(P) = {m} and P is a non-chain, then m < z for all z != m, and P[V \\ {m}] is a non-chain with identical posetBalance, incompDeg, and posetWidthLe(K) for all K >= 1."
+    - name: "acpp_small_range_poset_bridge_any_nonchain"
+      informal: "Corollary 6(1) & Theorem 7(1). Small-range poset bridge for any finite non-chain poset P (including unique-minimum posets 1 oplus P_0) via min2Core_reduction, using hmin2-free ACPPExtremalTripleCoreHyp(min2Core(P)) to prove cBFT + etaDagger(D) < delta(P) and cBFT + etaStar(D) < delta(P) for D >= 7."
+    - name: "cor6_large_width_one_third"
+      informal: "Corollary 6(2). Base large-width 1/3 dichotomy under hardened 4-field ACPPOrderPolytopeHyp(P) and standalone HaqiIdealHyp(V): posetWidthLe(P, K_one_third) or (exp(-1) - 17/500 < delta(P) and 1/3 < delta(P))."
+    - name: "cor6_large_width_bft"
+      informal: "Corollary 6(2). Base large-width BFT dichotomy under hardened 4-field ACPPOrderPolytopeHyp(P) and standalone HaqiIdealHyp(V): posetWidthLe(P, K_BFT) or (exp(-1) - 9/100 < delta(P) and cBFT + 1/700 < delta(P))."
+    - name: "cor6_large_range_one_third"
+      informal: "Corollary 6(3). Base large-range 1/3 dichotomy under ACPPOrderPolytopeHyp(P), HaqiIdealHyp(V), and AK25bQuantitativeHyp(K_one_third): (forall v, incompDeg(P, v) <= L_one_third) or 1/3 < delta(P)."
+    - name: "cor6_large_range_bft"
+      informal: "Corollary 6(3). Base large-range BFT dichotomy under ACPPOrderPolytopeHyp(P), HaqiIdealHyp(V), and AK25bQuantitativeHyp(K_BFT): (forall v, incompDeg(P, v) <= L_BFT) or 5/18 < delta(P)."
+    - name: "thm7_antichain_pair_balance_bound"
+      informal: "Theorem 7(2). Generic adjacent antichain-pair balance bound under hardened 4-field ACPPOrderPolytopeHyp(P) (no HaqiIdealHyp): for any height-sorted antichain B of size b >= 2, some adjacent pair satisfies exp(-1) - 2 sqrt(3) H(B) / (b(b - 1)) <= pairBalance(P, x_j, x_{j+1})."
+    - name: "thm7_tightened_large_width_one_third"
+      informal: "Theorem 7(2). Tightened large-width 1/3 dichotomy under ACPPOrderPolytopeHyp(P) and HaqiIdealHyp(V): posetWidthLe(P, K_one_third_dagger) or 1/3 < delta(P)."
+    - name: "thm7_tightened_large_width_bft"
+      informal: "Theorem 7(2). Tightened large-width BFT dichotomy under ACPPOrderPolytopeHyp(P) and HaqiIdealHyp(V): posetWidthLe(P, K_BFT_dagger) or cBFT + 1/700 < delta(P)."
+    - name: "thm7_tightened_large_width_1e5"
+      informal: "Theorem 7(2). Tightened large-width +10^-5 dichotomy under ACPPOrderPolytopeHyp(P) and HaqiIdealHyp(V): posetWidthLe(P, K_BFT_dagger_1e5) or cBFT + 1/100000 < delta(P)."
+    - name: "thm7_tightened_large_range_bft"
+      informal: "Theorem 7(2). Tightened large-range BFT dichotomy under ACPPOrderPolytopeHyp(P), HaqiIdealHyp(V), and AK25bQuantitativeHyp(K_BFT_dagger): (forall v, incompDeg(P, v) <= L_BFT_dagger) or 5/18 < delta(P)."
+    - name: "thm7_tightened_large_range_1e5"
+      informal: "Theorem 7(2). Tightened large-range +10^-5 dichotomy under ACPPOrderPolytopeHyp(P), HaqiIdealHyp(V), and AK25bQuantitativeHyp(K_BFT_dagger_1e5): (forall v, incompDeg(P, v) <= L_BFT_dagger_1e5) or cBFT + 1/100000 < delta(P)."
+    - name: "global_base_bft_tower_any_nonchain"
+      informal: "Corollary 6. Base conditional three-way global BFT tower assembly for any finite non-chain poset P via min2Core_reduction, hmin2-free ACPPExtremalTripleCoreHyp(min2Core(P)), hardened 4-field ACPPOrderPolytopeHyp(P), standalone HaqiIdealHyp(V), and AK25bQuantitativeHyp, proving cBFT + etaStar(L_BFT) < delta(P) and cBFT + 2^(-2^(2^79)) < delta(P)."
+    - name: "global_bft_tower_any_nonchain"
+      informal: "Theorem 7(2). Tightened conditional three-way global BFT tower assembly for any finite non-chain poset P via min2Core_reduction, hmin2-free ACPPExtremalTripleCoreHyp(min2Core(P)), hardened 4-field ACPPOrderPolytopeHyp(P), standalone HaqiIdealHyp(V), and AK25bQuantitativeHyp, proving cBFT + etaDagger(L_BFT_dagger) < delta(P) and cBFT + 2^(-2^(2^66)) < delta(P)."
+    - name: "global_bft_tower_1e5_any_nonchain"
+      informal: "Theorem 7(2). Tightened +10^-5 conditional three-way global BFT tower assembly for any finite non-chain poset P via min2Core_reduction, hmin2-free ACPPExtremalTripleCoreHyp(min2Core(P)), hardened 4-field ACPPOrderPolytopeHyp(P), standalone HaqiIdealHyp(V), and AK25bQuantitativeHyp, proving cBFT + etaDagger(L_BFT_dagger_1e5) < delta(P) and cBFT + 2^(-2^(2^65)) < delta(P)."

@@ -1220,6 +1220,52 @@ theorem one_neighborhood_deletion_bound
     linarith
   exact ⟨hcardT, hnat, hrat⟩
 
+/-- In all three branches of Lemma 1.1b, the deletion set `T(P; x, y, w)` lies inside a single
+incomparability neighborhood `Π_P(v)` for some `v ∈ {x, y, w}`. -/
+theorem one_neighborhood_deletion_subset_incompNbhd
+    {V : Type u} [Fintype V] [DecidableEq V]
+    (P : FinPoset V) {x y w : V} (hxy : P.incomp x y) (htriple : 0 < tripleBefore P y w x) :
+    ∃ v ∈ ({x, y, w} : Set V), oneNbhdDeletionSet P x y w ⊆ incompNbhd P v := by
+  rcases Finset.card_pos.mp htriple with ⟨σ₀, hσ₀⟩
+  rcases Finset.mem_filter.mp hσ₀ with ⟨hσ₀_mem, hσ_yw, hσ_wx⟩
+  have hσ₀_le := mem_linearExtensions.mp hσ₀_mem
+  have hwy_ne : w ≠ y := fun h => ne_of_lt hσ_yw (congrArg σ₀ h.symm)
+  have hwx_ne : w ≠ x := fun h => ne_of_lt hσ_wx (congrArg σ₀ h)
+  have hnot_wy : ¬ P.lt w y := fun h => lt_asymm hσ_yw (hσ₀_le w y h)
+  have hnot_xw : ¬ P.lt x w := fun h => lt_asymm hσ_wx (hσ₀_le x w h)
+  unfold oneNbhdDeletionSet
+  split_ifs with hyw hwx
+  · refine ⟨x, by simp, ?_⟩
+    have hwx_inc : P.incomp x w :=
+      ⟨hwx_ne.symm, hnot_xw, fun h => hxy.2.2 (P.lt_trans hyw h)⟩
+    intro z hz
+    rw [incompNbhd, Finset.mem_filter]
+    refine ⟨Finset.mem_univ z, ?_⟩
+    rcases Finset.mem_insert.mp hz with rfl | hzf
+    · exact hwx_inc
+    · exact P.incomp_symm (Finset.mem_filter.mp hzf).2.2
+  · refine ⟨y, by simp, ?_⟩
+    have hyw_inc : P.incomp y w := ⟨hwy_ne.symm, hyw, hnot_wy⟩
+    intro z hz
+    rw [incompNbhd, Finset.mem_filter]
+    refine ⟨Finset.mem_univ z, ?_⟩
+    rcases Finset.mem_insert.mp hz with rfl | hzf
+    · exact hyw_inc
+    · exact P.incomp_symm (Finset.mem_filter.mp hzf).2.2
+  · refine ⟨w, by simp, ?_⟩
+    have hwx_inc : P.incomp w x := ⟨hwx_ne, hwx, hnot_xw⟩
+    have hwy_inc : P.incomp w y := ⟨hwy_ne, hnot_wy, hyw⟩
+    intro z hz
+    rw [incompNbhd, Finset.mem_filter]
+    refine ⟨Finset.mem_univ z, ?_⟩
+    rcases Finset.mem_insert.mp hz with rfl | hz1
+    · exact hwx_inc
+    · rcases Finset.mem_insert.mp hz1 with rfl | hz2
+      · exact hwy_inc
+      · rcases Finset.mem_union.mp hz2 with hzu | hzv
+        · exact P.incomp_symm (Finset.mem_filter.mp hzu).2.2
+        · exact P.incomp_symm (Finset.mem_filter.mp hzv).2.2
+
 end Lemma11b
 
 end PosetBalance

@@ -35,7 +35,8 @@ set_option autoImplicit false
 /-!
 # Palomar Challenge Specification: `PosetBalance`
 
-Self-contained mathematical specification (Mathlib imports only) of all 69 compared theorems
+Self-contained mathematical specification (Mathlib imports only) of 89 compared declarations
+(74 structural/parametric entries and 15 closed numerical, finite-witness, or definitional checks)
 for the 1/3-2/3 poset balance conjecture package.
 Generated and checked by AI systems.
 -/
@@ -121,6 +122,15 @@ theorem isStrictPosetBool_trans {n : ℕ} {ltB : Fin n → Fin n → Bool} (h : 
 def FinPoset.ofBoolLt {n : ℕ} (ltB : Fin n → Fin n → Bool) (h : isStrictPosetBool ltB = true) : FinPoset (Fin n) :=
   FinPoset.ofStrictRel (fun i j => ltB i j = true) (fun _ _ => inferInstance)
     (isStrictPosetBool_irrefl h) (isStrictPosetBool_trans h)
+def FinPoset.subposet (P : FinPoset V) (p : V → Prop) : FinPoset {x : V // p x} where
+  le := fun x y => P.le x.val y.val
+  lt := fun x y => P.lt x.val y.val
+  le_refl := fun x => P.le_refl x.val
+  le_trans := fun h1 h2 => P.le_trans h1 h2
+  le_antisymm := fun h1 h2 => Subtype.ext (P.le_antisymm h1 h2)
+  lt_iff_le_not_ge := fun x y => P.lt_iff_le_not_ge x.val y.val
+  decLe := fun x y => P.decLe x.val y.val
+  decLt := fun x y => P.decLt x.val y.val
 end CorePoset
 section LinearExtensions
 def IsLinearExtension {V : Type u} [Fintype V] (P : FinPoset V) (σ : V ≃ Fin (Fintype.card V)) : Prop :=
@@ -236,16 +246,13 @@ def oneNbhdDeletionSet (P : FinPoset V) (x y w : V) : Finset V :=
     insert x (insert y
       ((Finset.univ.filter (fun u => P.lt u y ∧ P.incomp u w)) ∪
        (Finset.univ.filter (fun v => P.lt x v ∧ P.incomp v w))))
-/-- Lemma 2: Minimal-element displacement. -/
 theorem min_incomparability_average (P : FinPoset V) (D : ℕ) (hmin_card : 2 ≤ (minElems P).card) (hdeg : ∀ w ∈ minElems P, incompDeg P w ≤ D) (v₁ : V) : (((minElems P).card - 1 : ℕ) : ℚ) / (D + 1 : ℚ) ≤ avgRank0 P v₁ ∧ (1 : ℚ) / (D + 1 : ℚ) ≤ avgRank0 P v₁ := by sorry
 end NeighborhoodDefs
-/-- Lemma 3: One-neighborhood directional/split deletion bound. -/
 theorem one_neighborhood_deletion_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (D : ℕ) (hD : 2 ≤ D) (hdeg : ∀ v : V, incompDeg P v ≤ D) {x y w : V} (hxy : P.incomp x y) (htriple : 0 < tripleBefore P y w x) : (oneNbhdDeletionSet P x y w).card ≤ D ∧
     extCount P ≤ totalSlotBound D * tripleBefore P y w x ∧ (1 : ℚ) / (totalSlotBound D : ℚ) ≤
       (tripleBefore P y w x : ℚ) / (extCount P : ℚ) := by sorry
-/-- Exact $D = 2$ formula evaluation on $F_5$: $e(F_5) = 8 = 2(2 + 2)(2 + 1)^{2 - 2} = \texttt{totalSlotBound } 2$
-(every positive eligible triple in $F_5$ has count $\ge 2$, so $e(F_5)/t \le 4$; this certifies
-the value $e(F_5) = \texttt{totalSlotBound } 2$ rather than sharpness of the universal $D = 2$ slot factor $8$). -/
+theorem one_neighborhood_deletion_subset_incompNbhd {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) {x y w : V} (hxy : P.incomp x y) (htriple : 0 < tripleBefore P y w x) :
+    ∃ v ∈ ({x, y, w} : Set V), oneNbhdDeletionSet P x y w ⊆ incompNbhd P v := by sorry
 theorem extCount_posetF5_eq_slot_formula :
     extCount posetF5 = 2 * (2 + 2) * (2 + 1) ^ (2 - 2) := by sorry
 /-! ## Barrier Constants, Five-Branch Envelope, and Three-Level Towers -/
@@ -284,20 +291,16 @@ noncomputable def E_BFT_at (K2 : ℕ) : ℕ :=
   (1680 * 9 ^ K2 + 4 ^ K2 - 1) / 4 ^ K2
 noncomputable def E_BFT : ℕ := E_BFT_at (K_BFT ^ 2)
 noncomputable def L_BFT : ℕ := akRangeL E_BFT
-/-- Theorem 4: Five-branch $D \ge 7$ fiber envelope. -/
 theorem acpp_sharpened_eta_bound (D : ℕ) (hD : 7 ≤ D) (δ : ℝ) (hbranch : Theorem11Case D δ) :
     cBFT + (etaStar D : ℝ) < δ := by sorry
-/-- Theorem 5: Large-range $1/3$ barrier bound $L_{1/3} < 3^{13 K_{1/3}^2}$. -/
 theorem L_one_third_lt_pow :
     L_one_third < 3 ^ (13 * K_one_third ^ 2) ∧
     13 * K_one_third ^ 2 < 651 * 10 ^ 24 := by sorry
-/-- Theorem 5: Three-level tower bracket on $L_{\mathrm{BFT}}$. -/
 theorem L_BFT_tower_bounds :
     2 ^ (2 ^ 77) < 2 ^ (14 * K_BFT ^ 2) ∧
     2 ^ (14 * K_BFT ^ 2) < L_BFT ∧
     L_BFT < 2 ^ (16 * K_BFT ^ 2) ∧
     2 ^ (16 * K_BFT ^ 2) < 2 ^ (2 ^ 78) := by sorry
-/-- Theorem 5: Certified three-level sandwich for $\eta_{L_{\mathrm{BFT}}}^\star$. -/
 theorem eps_star_three_level_tower_and_refute_two_level : (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 80)) < (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 79)) ∧ (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 79)) < etaStar L_BFT ∧
     etaStar L_BFT < (1 : ℚ) / (2 : ℚ) ^ (2 ^ 80) ∧ (1 : ℚ) / (2 : ℚ) ^ (2 ^ 80) < (1 : ℚ) / (2 : ℚ) ^ 80 := by sorry
 end BarrierDefs
@@ -348,37 +351,29 @@ noncomputable def canopyConcentration (G₀ τ c_ell : ℝ) : ℝ :=
 noncomputable def canopyDeficit (G₀ τ c_ell η : ℝ) : ℝ :=
   8 * Real.sqrt 3 * c_ell * G₀ * (Real.log G₀) ^ 2 /
     (τ ^ 2 * ((1 - η) ^ 2 * G₀ ^ 2 - 1))
-/-- Theorem 7(1): Full finite-poset Turán–Karamata–Chain slot bound for all $D \ge 3$. -/
 theorem turan_karamata_chain_slot_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (D : ℕ) (hD : 3 ≤ D) (hdeg : ∀ v : V, incompDeg P v ≤ D) {x y w : V} (hxy : P.incomp x y) (htriple : 0 < tripleBefore P y w x) :
     extCount P ≤ sDagger D * tripleBefore P y w x ∧
     rDagger D ≤ (tripleBefore P y w x : ℚ) / (extCount P : ℚ) := by sorry
-/-- Theorem 7(1): Strict improvement $S^\dagger(D) < D(D+2)(D+1)^{D-2}$ for all $D \ge 3$. -/
 theorem sDagger_strict_lt_totalSlotBound (D : ℕ) (hD : 3 ≤ D) :
     sDagger D < totalSlotBound D := by sorry
-/-- Theorem 7(1): Strict anti-monotonicity of $\eta_D^\dagger$ for all $D \ge 3$. -/
 theorem etaDagger_strictAnti {D₁ D₂ : ℕ} (hD₁ : 3 ≤ D₁) (hlt : D₁ < D₂) :
     etaDagger D₂ < etaDagger D₁ := by sorry
-/-- Theorem 7(1): Exact evaluations of $S^\dagger(D)$ at $D = 3, 7, 8, 9, 10$. -/
 theorem sDagger_three : sDagger 3 = 42 := by sorry
 theorem sDagger_seven : sDagger 7 = 1075648 := by sorry
 theorem sDagger_eight : sDagger 8 = 18874368 := by sorry
 theorem sDagger_nine : sDagger 9 = 387420489 := by sorry
 theorem sDagger_ten : sDagger 10 = 9775473598 := by sorry
-/-- Theorem 7(1): Exact $D = 7$ ratios for $S^\dagger(7)$ and $\eta_7^\dagger / \eta_7^{\mathrm{ACPP}}$. -/
 theorem etaDagger_seven_ratios : (totalSlotBound 7 : ℚ) / (sDagger 7 : ℚ) = 4608 / 2401 ∧
     etaDagger 7 = 309 / 2689120000 ∧ (6511622731034927 : ℚ) < etaDagger 7 / etaACPP 7 ∧
     etaDagger 7 / etaACPP 7 < 6511622731034928 := by sorry
-/-- Theorem 7(1): Five-branch $D \ge 7$ tightened envelope $\delta > C_{\mathrm{BFT}} + \eta_D^\dagger$. -/
 theorem acpp_sharpened_eta_dagger_bound (D : ℕ) (hD : 7 ≤ D) (δ : ℝ) (hbranch : Theorem11CaseDagger D δ) :
     cBFT + (etaDagger D : ℝ) < δ := by sorry
-/-- Theorem 7(2): Weighted telescoping antichain inequality eliminating the $2\times$ loss. -/
 theorem weighted_telescoping_antichain_sum {b : ℕ} (hb : 2 ≤ b) (a : Fin b → ℝ) : ((b - 1 : ℕ) : ℝ) / (b : ℝ) * (∑ i : Fin b, a i) ≤
       ∑ i : Fin (b - 1),
         max (a ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le b 1)⟩)
             (a ⟨i.val + 1,
               Nat.lt_of_lt_of_le (Nat.add_lt_add_right i.isLt 1)
                 (Nat.le_of_eq (Nat.sub_add_cancel (Nat.le_of_succ_le hb)))⟩) := by sorry
-/-- Theorem 7(2): Certified tightened three-level tower cuts $2^{-2^{2^{66}}}$ and $2^{-2^{2^{65}}}$. -/
 theorem eps_dagger_three_level_tower : (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 66)) < etaDagger L_BFT_dagger ∧
     etaDagger L_BFT_dagger < (1 : ℚ) / (2 : ℚ) ^ (2 ^ 66) ∧ (1 : ℚ) / (2 : ℚ) ^ (2 ^ (2 ^ 65)) < etaDagger L_BFT_dagger_1e5 ∧
     etaDagger L_BFT_dagger_1e5 < (1 : ℚ) / (2 : ℚ) ^ (2 ^ 65) := by sorry
@@ -431,7 +426,6 @@ structure AK25bQuantitativeHyp {V : Type u} [Fintype V] [DecidableEq V]
               (∀ k : ℕ, k + 2 < t →
                 (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) * r k ≤ r (k + 1)) ∧
               (∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ))))
-/-- Corollary 6(3) / AK25b: Rank-tail variance bound with coefficient `22` from log-concavity. -/
 theorem rankVar_le_of_logConcave_mode {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x : V) (m : Fin (Fintype.card V)) {ε₁ : ℚ} (hε : 0 < ε₁) (hm : ε₁ ≤ rankProb P x m) (hmode : ∀ k : Fin (Fintype.card V), rankProb P x k ≤ rankProb P x m) (hlc : IsLogConcaveSeq (rankProb P x)) :
     ∃ r₀ : ℕ, 1 ≤ r₀ ∧
       (2 : ℚ) ≤ rankProb P x m * (r₀ : ℚ) ∧
@@ -439,26 +433,20 @@ theorem rankVar_le_of_logConcave_mode {V : Type u} [Fintype V] [DecidableEq V] (
       rankVar P x ≤ (r₀ : ℚ) ^ 2 + 22 * rankProb P x m * (r₀ : ℚ) ^ 3 ∧
       rankVar P x ≤ 67 * (r₀ : ℚ) ^ 2 ∧
       rankVar P x ≤ 603 / ε₁ ^ 2 := by sorry
-/-- Corollary 6(3) / AK25b: Chebyshev anti-concentration variance lower bound `1 / (288 * ε₂^2)`. -/
 theorem rankVar_gt_of_max_rankProb_le {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x : V) {ε₂ : ℚ} (hε_pos : 0 < ε₂) (hε_hi : ε₂ ≤ (1 : ℚ) / 12) (hmax : ∀ k : Fin (Fintype.card V), rankProb P x k ≤ ε₂) :
     1 / (288 * ε₂ ^ 2) < rankVar P x := by sorry
-/-- Corollary 6(3) / AK25b: Factor-of-two `4 * V_max + 4` conditioning averaging contradiction. -/
 theorem variance_averaging_exists_heavy_mode {V : Type u} [Fintype V] [DecidableEq V] (Q : FinPoset V) (A₀ A' : Finset V) {ε₁ : ℚ} {E : ℕ} (hε_pos : 0 < ε₁) (hε_le : ε₁ ≤ 1) (hE : (1680 : ℚ) / ε₁ ≤ (E : ℚ)) (hA'_ne : A'.Nonempty) (hcard : A₀.card ≤ 2 * A'.card) (hvar : (1 / 2 : ℚ) * (∑ x ∈ A', rankVar Q x) ≤ (A₀.card : ℚ) * (603 / ε₁ ^ 2)) :
     2 * (4 * (603 / ε₁ ^ 2) + 4) < 1 / (288 * (ε₁ / 1680) ^ 2) ∧
     2 * (A'.filter (fun x => ∀ k : Fin (Fintype.card V),
         rankProb Q x k ≤ 1 / (E : ℚ))).card < A'.card := by sorry
-/-- Corollary 6(3) / AK25b §4: Scalar constants, doubling-epoch cap `t < akTUpper E`, and monotonicity. -/
 theorem ak_constants_quantitative_bounds (E : ℕ) (hE : 1 ≤ E) : (1 - 1 / (8 * (E : ℚ)) <
       4 * (8 * (E : ℚ)) * (4 * (8 * (E : ℚ)) - 1) / (4 * (8 * (E : ℚ)) + 1) ^ 2) ∧ ((1 / 4 : ℚ) ≤ (1 - 1 / (8 * (E : ℚ))) ^ (8 * E)) ∧ (4 / (8 * (E : ℚ)) ≤ (1 / (E : ℚ)) / 2) ∧ (4 * (akS0 E : ℚ) / (2 : ℚ) ^ (akK0 E) ≤ (1 / (E : ℚ)) / 4) ∧ (∀ t : ℕ, (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) ^ (t - 2) < (18000 * E : ℚ) →
       t < akTUpper E) ∧ (16 * akC E * akTUpper E ≤ akKML E) ∧ (∀ E' : ℕ, E ≤ E' → akRangeL E ≤ akRangeL E') := by sorry
-/-- Corollary 6(3) / AK25b: Exact integer roundings of `E_one_third_at` and `E_BFT_at`. -/
 theorem E_BFT_at_exact_ceil (K2 : ℕ) : (E_one_third_at K2 : ℚ) = 1680 / (2 * (1 / 6 : ℚ)) ^ K2 ∧ ((E_BFT_at K2 - 1 : ℕ) : ℚ) < 1680 / (2 * (2 / 9 : ℚ)) ^ K2 ∧
     1680 / (2 * (2 / 9 : ℚ)) ^ K2 ≤ (E_BFT_at K2 : ℚ) := by sorry
-/-- Corollary 6(3) / AK25b §4: Slope-growth iteration cap `t < akTUpper E` from stepwise geometric growth. -/
 theorem ak25b_slope_growth_cap (E : ℕ) (hE : 1 ≤ E) (t : ℕ) (r : ℕ → ℚ) (hr0 : (1 / 6000 : ℚ) ≤ r 0) (hstep : ∀ k : ℕ, k + 2 < t →
       (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) * r k ≤ r (k + 1)) (hhi : ∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ)) : (1 + 1 / (4 * (akKBL2 E : ℚ) + 5)) ^ (t - 2) < (18000 * E : ℚ) ∧
     t < akTUpper E := by sorry
-/-- Corollary 6(3) / AK25b §3–4: Pure-kernel quarter-pair conditional deductions from exact integer guards. -/
 theorem ak25b_quarter_pair_range_bound {V : Type u} [Fintype V] [DecidableEq V] (P Q : FinPoset V) (A₀ B₀ A' B' I_A I_B : Finset V) {ε₁ : ℚ} {E : ℕ} (hε₁_pos : 0 < ε₁) (hε₁_le : ε₁ ≤ 1) (hE : (1680 : ℚ) / ε₁ ≤ (E : ℚ)) (hA₀_ne : A₀.Nonempty) (hA₀_le_B₀ : A₀.card ≤ B₀.card) (hA'_sub : A' ⊆ A₀) (hA_guard : A₀.card ≤ 2 * A'.card) (hB_guard : B₀.card ≤ 2 * B'.card) (hIB_sub : B' ⊆ I_B) (hqpair : I_A.card * I_B.card ≤ 4 * (A'.card * B'.card)) (hvar_P : ∀ x ∈ A₀, rankVar P x ≤ 603 / ε₁ ^ 2) (hvar_cond : (1 / 2 : ℚ) * (∑ x ∈ A', rankVar Q x) ≤ ∑ x ∈ A', rankVar P x) (hsec4 : 2 * akKML E < B'.card →
       (80 * E * I_A.card ≤ I_B.card →
         ∀ x ∈ A', ∀ k : Fin (Fintype.card V), rankProb Q x k ≤ 1 / (E : ℚ)) ∧
@@ -472,10 +460,8 @@ theorem ak25b_quarter_pair_range_bound {V : Type u} [Fintype V] [DecidableEq V] 
           (∀ k : ℕ, k + 1 < t → r k < (3 * E : ℚ)))) :
     A'.Nonempty ∧ B'.Nonempty ∧ I_A.card ≤ 4 * A'.card ∧
     B₀.card ≤ 2 * I_B.card ∧ B₀.card ≤ 4 * akKML E := by sorry
-/-- Corollary 6(3): Explicit quantitative AK25b finite-poset range bridge. -/
 theorem ak25b_quantitative_range_bridge {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (K : ℕ) {ε₀ : ℚ} (E : ℕ) (hε₀_pos : 0 < ε₀) (hε₀_hi : ε₀ ≤ (1 : ℚ) / 2) (hE : (1680 : ℚ) / (2 * ε₀) ^ (K ^ 2) ≤ (E : ℚ)) (hw : posetWidthLe P K) (hbal : posetBalance P ≤ (1 : ℚ) / 2 - ε₀) (hAK : AK25bQuantitativeHyp P K ε₀ E) :
     ∀ v : V, incompDeg P v ≤ akRangeL E := by sorry
-/-- Corollary 6(3) & Theorem 7(2): Specializations of `ak25b_quantitative_range_bridge` at all four width thresholds. -/
 theorem ak25b_range_bridge_specializations {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) : (posetWidthLe P K_one_third → posetBalance P ≤ (1 : ℚ) / 3 →
       AK25bQuantitativeHyp P K_one_third (1 / 6) E_one_third →
       ∀ v : V, incompDeg P v ≤ L_one_third ∧ incompDeg P v < 3 ^ (13 * K_one_third ^ 2)) ∧ (posetWidthLe P K_BFT → posetBalance P ≤ (5 : ℚ) / 18 →
@@ -489,7 +475,6 @@ noncomputable def canopyConcentrationAt (G τ : ℝ) (j₀ : ℕ) : ℝ :=
   2 * Real.exp 1 * (1 + Real.sqrt 3 * G / τ) *
     (1 + 2 * Real.sqrt (j₀ : ℝ) / τ + 2 / τ ^ 2) *
     Real.exp (-τ * Real.sqrt (j₀ : ℝ))
-/-- Theorem 7(2): Uniform `∀ G ≥ G₀` canopy certificates & integer floor `j₀` justification across all three regimes. -/
 theorem tightened_canopy_uniform : (∀ G : ℝ, 982000000 ≤ G →
       (∃ j₀ : ℕ,
         (31 / 5 : ℝ) * (Real.log G) ^ 2 / (17273 / 500000 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧
@@ -515,7 +500,6 @@ theorem tightened_canopy_uniform : (∀ G : ℝ, 982000000 ≤ G →
         (1 / 22 : ℝ) ^ 2 * (22869 / 250000 : ℝ) ^ 2 / (1 + (1 / 22 : ℝ) ^ 2 * (22869 / 250000 : ℝ) ^ 2) ∧
       canopyDeficit G (22869 / 250000) (59 / 10) (1 / 22) < 22869 / 250000 ∧
       cBFT + 1 / 100000 < Real.exp (-1) - 22869 / 250000) := by sorry
-/-- Theorem 7(2): Free-`η` antichain telescoping to `canopyDeficit` bridge. -/
 theorem canopy_deficit_from_antichain_telescoping {b : ℕ} (hb : 2 ≤ b) (h a : Fin b → ℝ) {G τ c_ell η δ : ℝ} (hτ : 0 < τ) (hη_lt : η < 1) (hG : 1 < G) (hden_pos : 0 < (1 - η) ^ 2 * G ^ 2 - 1) (hspan_nn : h ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hb⟩ ≤
       h ⟨b - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hb) Nat.zero_lt_one⟩) (hspan_ub : h ⟨b - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hb) Nat.zero_lt_one⟩ -
       h ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hb⟩ ≤
@@ -533,22 +517,17 @@ theorem canopy_deficit_from_antichain_telescoping {b : ℕ} (hb : 2 ≤ b) (h a 
     Real.exp (-1) - canopyDeficit G τ c_ell η ≤ δ := by sorry
 noncomputable def acppClaim25F (s : ℝ) : ℝ :=
   max ((7 / 2 : ℝ) * Real.sqrt (s ^ 2 + 1 / 4) - 1 / 4) ((7 / 2 : ℝ) * s)
-/-- Corollary 6(1) & Theorem 7(1): Strict monotonicity of `acppClaim25F` on `[0, ∞)` and antitonicity of `R ↦ acppClaim25F (1 - R / S)`. -/
 theorem acppClaim25F_strictMono_and_antitone_R : (∀ s₁ s₂ : ℝ, 0 ≤ s₁ → s₁ < s₂ → acppClaim25F s₁ < acppClaim25F s₂) ∧ (∀ R₁ R₂ S : ℝ, 0 < S → 0 ≤ R₁ → R₁ ≤ R₂ → R₂ ≤ S →
       acppClaim25F (1 - R₂ / S) ≤ acppClaim25F (1 - R₁ / S)) := by sorry
-/-- Corollary 6(1) & Theorem 7(1): Unrelaxed ACPP Claim 2.5 implies `caseDQuad R S ≤ 0` and linear gain `309/2500 > 1/(5+3√5)`. -/
 theorem acpp_claim25_imp_caseDQuad {R S : ℚ} (hS_pos : 0 < S) (hS_hi : S < (4 : ℚ) / 5) (hR_nn : 0 ≤ R) (hR_le : R ≤ S) (hclaim : (7 : ℝ) ≤ (S : ℝ) * (9 + acppClaim25F (1 - (R : ℝ) / (S : ℝ)))) :
     acppClaim25F (1 - (R : ℝ) / (S : ℝ)) =
       (7 / 2 : ℝ) * Real.sqrt ((1 - (R : ℝ) / (S : ℝ)) ^ 2 + 1 / 4) - 1 / 4 ∧
     caseDQuad R S ≤ 0 ∧ (1 : ℝ) / (5 + 3 * Real.sqrt 5) < (309 / 2500 : ℝ) := by sorry
-/-- Corollary 6(1) & Theorem 7(1): Pure-kernel adjacent-inversion rigid-structure recovery. -/
 theorem adjacent_inversions_imp_rigid_structure {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) {x y z : V} (hxz : P.lt x z) (hxy : P.incomp x y) (hyz : P.incomp y z) (hcov : ∀ w : V, ¬ (P.lt x w ∧ P.lt w z)) (htrip : ∀ w : V, tripleBefore P y w x = 0 ∧ tripleBefore P z w y = 0) : (∀ w : V, P.lt y w → P.lt x w) ∧ (∀ w : V, P.lt w x → P.lt w y) ∧ (∀ w : V, P.lt z w → P.lt y w) ∧ (∀ w : V, P.lt w y → P.lt w z) ∧
     incompNbhd P y = {x, z} ∧
     avgRank0 P y = ((lowerSet P y).card : ℚ) + 1 - pairProb P y x + pairProb P z y := by sorry
-/-- Corollary 6(1) & Theorem 7(1): ACPP Lemma 4.2 `M / 6` recovery across the full `a < 1/3` interval. -/
 theorem acpp_rigid_displacement_imp_M_div_six {a M : ℚ} (ha : a < (1 : ℚ) / 3) (hM_pos : 0 < M) (hM_le : M ≤ a - (1 - a) * (1 - 3 * a) / (1 - 2 * a)) :
     cBFT + (M : ℝ) / 6 < (a : ℝ) := by sorry
-/-- Corollary 6(1) & Theorem 7(1): ACPP Claim 4.3 & Lemma 4.2 pure-kernel rigid-triple displacement recovery. -/
 theorem acpp_rigid_claim43_displacement_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (v : Fin (Fintype.card V) ≃ V) (i₀ k₀ k₁ k₂ : Fin (Fintype.card V)) (hi₀ : i₀.val = 0) (hk₁ : k₁.val = k₀.val + 1) (hk₂ : k₂.val = k₀.val + 2) (hmono : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v i) ≤ avgRank0 P (v j)) (hxz : P.lt (v k₀) (v k₂)) (hxy : P.incomp (v k₀) (v k₁)) (hyz : P.incomp (v k₁) (v k₂)) (hcov : ∀ w : V, ¬ (P.lt (v k₀) w ∧ P.lt w (v k₂))) (htrip : ∀ w : V,
       tripleBefore P (v k₁) w (v k₀) = 0 ∧ tripleBefore P (v k₂) w (v k₁) = 0) (hspan : avgRank0 P (v k₂) ≤ avgRank0 P (v k₀) + 2) (hext : ∀ i : Fin (Fintype.card V),
       |avgRank0 P (v i) - (i.val : ℚ)| ≤
@@ -566,14 +545,137 @@ theorem acpp_rigid_claim43_displacement_bound {V : Type u} [Fintype V] [Decidabl
     avgRank0 P (v i₀) ≤
       posetBalance P -
         (1 - posetBalance P) * (1 - 3 * posetBalance P) / (1 - 2 * posetBalance P) := by sorry
-/-- Explicit conditional hypothesis on `P` itself, based on the BFT/ACPP extremal-configuration classification
-(Brightwell–Felsner–Trotter 1995; Aires–Chan–Pak–Panova arXiv:2609.30888v2 §§2–4). The `caseD_rigid` branch carries
-`hmin2 : 2 ≤ (minElems P).card`; the cited classification supplies that branch directly only for
-posets with at least two minimal elements (e.g. every poset whose incomparability graph has no
-isolated vertex). The paper's reduction to a maximizing non-singleton component of the
-incomparability graph is not formalized, so for posets with a unique minimum (such as `1 ⊕ P₀`)
-this hypothesis is stronger than the cited literature. -/
-inductive ACPPExtremalTripleHyp {V : Type u} [Fintype V] [DecidableEq V]
+def rankDiffVar {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x y : V) : ℚ :=
+  (∑ σ ∈ linearExtensions P,
+    ((((σ x).val : ℚ) - ((σ y).val : ℚ)) - (avgRank0 P x - avgRank0 P y)) ^ 2) /
+    (extCount P : ℚ)
+def orderPolytopeVar {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x y : V) : ℚ :=
+  rankDiffVar P x y +
+    (∑ σ ∈ linearExtensions P,
+      |((σ x).val : ℚ) - ((σ y).val : ℚ)| *
+        ((Fintype.card V : ℚ) + 1 - |((σ x).val : ℚ) - ((σ y).val : ℚ)|) /
+        ((Fintype.card V : ℚ) + 2)) /
+      (extCount P : ℚ)
+noncomputable def orderPolytopeDev {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x y : V) : ℝ :=
+  Real.sqrt (orderPolytopeVar P x y : ℝ)
+def acppWindow {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x : V) : ℚ :=
+  (∑ σ ∈ linearExtensions P,
+    ((((σ x).val + 1 : ℕ) : ℚ) -
+      (((Finset.univ.filter (fun y : V => P.lt y x)).sup (fun y => (σ y).val + 1) : ℕ) : ℚ))) /
+    (extCount P : ℚ)
+structure ACPPOrderPolytopeHyp {V : Type u} [Fintype V] [DecidableEq V]
+    (P : FinPoset V) : Prop where
+  log_concave_balance :
+    ∀ x y : V, x ≠ y →
+      Real.exp (-1) - |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / orderPolytopeDev P x y ≤
+        (pairBalance P x y : ℝ)
+  log_concave_tail :
+    ∀ x y : V, avgRank0 P x < avgRank0 P y →
+      (pairProb P y x : ℝ) ≤
+        Real.exp (1 - ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / orderPolytopeDev P x y)
+  window_antichain_sum :
+    ∀ B : Finset V, (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) →
+      (B.card : ℝ) ^ 2 / 2 ≤ ∑ x ∈ B, (acppWindow P x : ℝ)
+  shepp_correlation :
+    ∀ x y z : V, avgRank0 P x ≤ avgRank0 P y → avgRank0 P y ≤ avgRank0 P z →
+      orderPolytopeDev P x z ^ 2 ≤ orderPolytopeDev P x y ^ 2 + orderPolytopeDev P y z ^ 2
+def HaqiIdealHyp (V : Type u) [Fintype V] [DecidableEq V] : Prop :=
+  ∀ (Q : FinPoset V) (I : Finset V), I.Nonempty →
+    (∀ x y : V, y ∈ I → Q.lt x y → x ∈ I) →
+    ∃ x ∈ I, (∀ y ∈ I, ¬ Q.lt x y) ∧
+      (I.card : ℝ) - ((I.filter (fun u => ∀ v ∈ I, ¬ Q.lt u v)).card : ℝ) ≤ (avgRank0 Q x : ℝ)
+theorem orderPolytopeDev_symm {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x y : V) :
+    orderPolytopeDev P x y = orderPolytopeDev P y x := by sorry
+theorem orderPolytopeDev_pos {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) {x y : V} (hne : x ≠ y) :
+    0 < orderPolytopeDev P x y := by sorry
+theorem acppWindow_ge_one {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (x : V) :
+    (1 : ℝ) ≤ (acppWindow P x : ℝ) := by sorry
+theorem acppWindow_div_sqrt3_le_orderPolytopeDev {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) {x y : V} (hne : x ≠ y) :
+    (acppWindow P x : ℝ) / Real.sqrt 3 ≤ orderPolytopeDev P x y := by sorry
+theorem cond_height_cauchy_schwarz {V : Type u} [Fintype V] [DecidableEq V] (P Q : FinPoset V) (hQ_ext : ∀ x y : V, P.lt x y → Q.lt x y) (s t : V) :
+    |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) -
+      ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))| ≤
+      Real.sqrt (rankDiffVar P s t : ℝ) *
+        Real.sqrt ((1 - (extCount Q : ℝ) / (extCount P : ℝ)) /
+          ((extCount Q : ℝ) / (extCount P : ℝ))) ∧
+    |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) -
+      ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))| ≤
+      orderPolytopeDev P s t *
+        Real.sqrt ((1 - (extCount Q : ℝ) / (extCount P : ℝ)) /
+          ((extCount Q : ℝ) / (extCount P : ℝ))) := by sorry
+theorem haqi_ideal_gap_bound {V : Type u} [Fintype V] [DecidableEq V] (hHaqi : HaqiIdealHyp V) (Q : FinPoset V) (I : Finset V) (hI_ne : I.Nonempty) (hJ_ne : (Finset.univ \ I).Nonempty) (hI_ideal : ∀ x y : V, y ∈ I → Q.lt x y → x ∈ I) :
+    ∃ s ∈ I, ∃ t ∈ Finset.univ \ I,
+      (avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ) ≤
+        ((I.filter (fun x => ∀ y ∈ I, ¬ Q.lt x y)).card : ℝ) +
+        (((Finset.univ \ I).filter (fun y => ∀ x ∈ Finset.univ \ I, ¬ Q.lt x y)).card : ℝ) - 1 := by sorry
+theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (v_ord : Fin (Fintype.card V) ≃ V) (hmono : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v_ord i) ≤ avgRank0 P (v_ord j)) (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V) {G τ η ℓ : ℝ} {j₀ : ℕ} (hG_eq : G = (avgRank0 P (v_ord ⟨k₀ + 1, hk₀⟩) : ℝ) -
+      (avgRank0 P (v_ord ⟨k₀, Nat.lt_of_succ_lt hk₀⟩) : ℝ)) (hG_pos : 0 < G) (hG_max : ∀ (i : ℕ) (hi : i + 1 < Fintype.card V),
+      (avgRank0 P (v_ord ⟨i + 1, hi⟩) : ℝ) -
+        (avgRank0 P (v_ord ⟨i, Nat.lt_of_succ_lt hi⟩) : ℝ) ≤ G) (hτ_pos : 0 < τ) (hη_pos : 0 < η) (hη_lt : η < 1) (hℓ_pos : 0 < ℓ) (hbal : (posetBalance P : ℝ) ≤ Real.exp (-1) - τ) (hj₀ : (j₀ : ℝ) * G ≤ ℓ) (hconc : canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) :
+    let u := v_ord ⟨k₀, Nat.lt_of_succ_lt hk₀⟩
+    let v := v_ord ⟨k₀ + 1, hk₀⟩
+    let I := Finset.univ.filter (fun z => avgRank0 P z ≤ avgRank0 P u)
+    ∃ (Q : FinPoset V) (B : Finset V),
+      (∀ x y : V, P.lt x y → Q.lt x y) ∧
+      (∀ σ : V ≃ Fin (Fintype.card V),
+        σ ∈ linearExtensions Q ↔
+          σ ∈ linearExtensions P ∧
+          (∀ z : V, (avgRank0 P z : ℝ) ≤ (avgRank0 P u : ℝ) - ℓ → σ z < σ u) ∧
+          (∀ z : V, (avgRank0 P v : ℝ) + ℓ ≤ (avgRank0 P z : ℝ) → σ v < σ z)) ∧
+      1 - (extCount Q : ℝ) / (extCount P : ℝ) ≤ canopyConcentrationAt G τ j₀ ∧
+      0 < extCount Q ∧
+      (∀ s ∈ I, ∀ t ∈ Finset.univ \ I,
+        (1 - η) * G ≤ (avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) ∧
+      (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) ∧
+      (1 - η) * G ≤ 2 * (B.card : ℝ) - 1 ∧
+      (∀ x ∈ B, ∀ y ∈ B, (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) ≤ ℓ) := by sorry
+theorem acpp_canopy_antichain_pair_transfer {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (B : Finset V) (hB_anti : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) (hB_card : 2 ≤ B.card) {G τ c_ell η : ℝ} (hτ : 0 < τ) (hη_lt : η < 1) (hG : 1 < G) (hden_pos : 0 < (1 - η) ^ 2 * G ^ 2 - 1) (hB_ge : (1 - η) * G ≤ 2 * (B.card : ℝ) - 1) (hB_span : ∀ x ∈ B, ∀ y ∈ B,
+      (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) ≤ c_ell * G * (Real.log G) ^ 2 / τ ^ 2) :
+    ∃ x ∈ B, ∃ y ∈ B,
+      P.incomp x y ∧
+      Real.exp (-1) - canopyDeficit G τ c_ell η ≤ (pairBalance P x y : ℝ) ∧
+      Real.exp (-1) - canopyDeficit G τ c_ell η ≤ (posetBalance P : ℝ) := by sorry
+theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (K : ℕ) (hK : 1 ≤ K) {G₀ τ c_ell η : ℝ} (hτ_pos : 0 < τ) (hτ_lt : τ < Real.exp (-1)) (hη_pos : 0 < η) (hη_lt : η < 1) (hc_pos : 0 < c_ell) (hG₀ : 1 < G₀) (hK_ge : 2 * Real.sqrt 3 * G₀ / τ ≤ (K : ℝ)) (hcert : ∀ G : ℝ, G₀ ≤ G →
+      (∃ j₀ : ℕ, (j₀ : ℝ) * G ≤ c_ell * G * (Real.log G) ^ 2 / τ ^ 2 ∧
+        canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) ∧
+      canopyDeficit G τ c_ell η < τ ∧
+      1 < (1 - η) * G) :
+    posetWidthLe P K ∨ Real.exp (-1) - τ < (posetBalance P : ℝ) := by sorry
+theorem base_canopy_uniform : (∀ G : ℝ, (19 / 7 : ℝ) ^ 25 ≤ G →
+      (∃ j₀ : ℕ,
+        (25 : ℝ) * (Real.log G) ^ 2 / (17 / 500 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧
+        (j₀ : ℝ) ≤ (25 : ℝ) * (Real.log G) ^ 2 / (17 / 500 : ℝ) ^ 2 ∧
+        canopyConcentrationAt G (17 / 500) j₀ ≤ canopyConcentration G (17 / 500) 25) ∧
+      canopyConcentration G (17 / 500) 25 <
+        (1 / 2 : ℝ) ^ 2 * (17 / 500 : ℝ) ^ 2 / (1 + (1 / 2 : ℝ) ^ 2 * (17 / 500 : ℝ) ^ 2) ∧
+      canopyDeficit G (17 / 500) 25 (1 / 2) < 17 / 500 ∧
+      (1 / 3 : ℝ) < Real.exp (-1) - 17 / 500) ∧ (∀ G : ℝ, (19 / 7 : ℝ) ^ 22 ≤ G →
+      (∃ j₀ : ℕ,
+        (25 : ℝ) * (Real.log G) ^ 2 / (9 / 100 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧
+        (j₀ : ℝ) ≤ (25 : ℝ) * (Real.log G) ^ 2 / (9 / 100 : ℝ) ^ 2 ∧
+        canopyConcentrationAt G (9 / 100) j₀ ≤ canopyConcentration G (9 / 100) 25) ∧
+      canopyConcentration G (9 / 100) 25 <
+        (1 / 2 : ℝ) ^ 2 * (9 / 100 : ℝ) ^ 2 / (1 + (1 / 2 : ℝ) ^ 2 * (9 / 100 : ℝ) ^ 2) ∧
+      canopyDeficit G (9 / 100) 25 (1 / 2) < 9 / 100 ∧
+      cBFT + 1 / 700 < Real.exp (-1) - 9 / 100) := by sorry
+def strictLowerChain {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) : Finset V :=
+  Finset.univ.filter (fun u => ∀ x y : V, P.incomp x y → P.lt u x)
+def min2Core {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) :
+    FinPoset {z : V // z ∉ strictLowerChain P} :=
+  P.subposet (fun z => z ∉ strictLowerChain P)
+theorem min2Core_reduction {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hnc : ∃ x y : V, P.incomp x y) :
+    (∃ x y : {z : V // z ∉ strictLowerChain P}, (min2Core P).incomp x y) ∧
+    2 ≤ (minElems (min2Core P)).card ∧
+    posetBalance (min2Core P) = posetBalance P ∧
+    (∀ z : {z : V // z ∉ strictLowerChain P}, incompDeg (min2Core P) z = incompDeg P z.val) ∧
+    (∀ K : ℕ, 1 ≤ K → (posetWidthLe (min2Core P) K ↔ posetWidthLe P K)) := by sorry
+theorem strip_unique_min_reduction {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (m : V) (hmin : minElems P = {m}) (hnc : ∃ x y : V, P.incomp x y) :
+    (∀ z : V, z ≠ m → P.lt m z) ∧
+    (∃ x y : {z : V // z ≠ m}, (P.subposet (· ≠ m)).incomp x y) ∧
+    posetBalance (P.subposet (· ≠ m)) = posetBalance P ∧
+    (∀ z : {z : V // z ≠ m}, incompDeg (P.subposet (· ≠ m)) z = incompDeg P z.val) ∧
+    (∀ K : ℕ, 1 ≤ K → (posetWidthLe (P.subposet (· ≠ m)) K ↔ posetWidthLe P K)) := by sorry
+inductive ACPPExtremalTripleCoreHyp {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) : Prop where
   | casesABC (h : (67 : ℚ) / 242 ≤ posetBalance P)
   | caseD_nonrigid (x y w : V) (R S : ℚ)
@@ -598,108 +700,49 @@ inductive ACPPExtremalTripleHyp {V : Type u} [Fintype V] [DecidableEq V]
         |avgRank0 P (v i) - (i.val : ℚ)| ≤
           max |avgRank0 P (v k₀) - (k₀.val : ℚ)|
               |avgRank0 P (v k₂) - (k₂.val : ℚ)|)
-      (hmin2 : 2 ≤ (minElems P).card)
-/-- Corollary 6(1) & Theorem 7(1): End-to-end finite-poset small-range bridge under the explicit conditional ACPP extremal-configuration hypothesis. -/
-theorem acpp_small_range_poset_bridge {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (D : ℕ) (hD : 7 ≤ D) (hdeg : ∀ v : V, incompDeg P v ≤ D) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P) :
+theorem acpp_small_range_poset_bridge_any_nonchain {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (D : ℕ) (hD : 7 ≤ D) (hnc : ∃ x y : V, P.incomp x y) (hdeg : ∀ v : V, incompDeg P v ≤ D) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)) :
     cBFT + (etaDagger D : ℝ) < (posetBalance P : ℝ) ∧
     cBFT + (etaStar D : ℝ) < (posetBalance P : ℝ) := by sorry
-structure ACPPOrderPolytopeHyp {V : Type u} [Fintype V] [DecidableEq V]
-    (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) : Prop where
-  dev_pos : ∀ x y : V, x ≠ y → 0 < dev x y
-  dev_symm : ∀ x y : V, dev x y = dev y x
-  log_concave_balance :
-    ∀ x y : V, x ≠ y →
-      Real.exp (-1) - |(avgRank0 P x : ℝ) - (avgRank0 P y : ℝ)| / dev x y ≤
-        (pairBalance P x y : ℝ)
-  log_concave_tail :
-    ∀ x y : V, avgRank0 P x < avgRank0 P y →
-      (pairProb P y x : ℝ) ≤
-        Real.exp (1 - ((avgRank0 P y : ℝ) - (avgRank0 P x : ℝ)) / dev x y)
-  win_ge_one : ∀ x : V, 1 ≤ win x
-  dev_ge_win_div_sqrt3 : ∀ x y : V, x ≠ y → win x / Real.sqrt 3 ≤ dev x y
-  window_antichain_sum :
-    ∀ B : Finset V, (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) →
-      (B.card : ℝ) ^ 2 / 2 ≤ ∑ x ∈ B, win x
-  shepp_correlation :
-    ∀ x y z : V, dev x z ^ 2 ≤ dev x y ^ 2 + dev y z ^ 2
-  cond_height_cauchy_schwarz :
-    ∀ (Q : FinPoset V), (∀ x y : V, P.lt x y → Q.lt x y) → 0 < extCount Q →
-      ∀ s t : V,
-        |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) -
-          ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))| ≤
-          dev s t *
-            Real.sqrt ((1 - (extCount Q : ℝ) / (extCount P : ℝ)) /
-              ((extCount Q : ℝ) / (extCount P : ℝ)))
-  haqi_kahn_ideal :
-    ∀ (Q : FinPoset V), (∀ x y : V, P.lt x y → Q.lt x y) →
-      ∀ I : Finset V, I.Nonempty → (Finset.univ \ I).Nonempty →
-        (∀ x y : V, y ∈ I → Q.lt x y → x ∈ I) →
-        ∃ s ∈ I, ∃ t ∈ Finset.univ \ I,
-          (avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ) ≤
-            ((I.filter (fun x => ∀ y ∈ I, ¬ Q.lt x y)).card : ℝ) +
-            (((Finset.univ \ I).filter (fun y => ∀ x ∈ Finset.univ \ I, ¬ Q.lt x y)).card : ℝ) - 1
-/-- Corollary 6 & Theorem 7(2): Pure-kernel canopy cut, tail concentration, conditional height loss, and `2b - 1 ≥ (1 - η) G`. -/
-theorem acpp_canopy_cond_height_loss {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hOP : ACPPOrderPolytopeHyp P dev win) (v_ord : Fin (Fintype.card V) ≃ V) (hmono : ∀ i j : Fin (Fintype.card V), i ≤ j → avgRank0 P (v_ord i) ≤ avgRank0 P (v_ord j)) (k₀ : ℕ) (hk₀ : k₀ + 1 < Fintype.card V) {G τ η ℓ : ℝ} {j₀ : ℕ} (hG_eq : G = (avgRank0 P (v_ord ⟨k₀ + 1, hk₀⟩) : ℝ) -
-      (avgRank0 P (v_ord ⟨k₀, Nat.lt_of_succ_lt hk₀⟩) : ℝ)) (hG_pos : 0 < G) (hG_max : ∀ (i : ℕ) (hi : i + 1 < Fintype.card V),
-      (avgRank0 P (v_ord ⟨i + 1, hi⟩) : ℝ) -
-        (avgRank0 P (v_ord ⟨i, Nat.lt_of_succ_lt hi⟩) : ℝ) ≤ G) (hτ_pos : 0 < τ) (hη_pos : 0 < η) (hη_lt : η < 1) (hℓ_pos : 0 < ℓ) (hbal : (posetBalance P : ℝ) ≤ Real.exp (-1) - τ) (hj₀ : (j₀ : ℝ) * G ≤ ℓ) (hconc : canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) :
-    let u := v_ord ⟨k₀, Nat.lt_of_succ_lt hk₀⟩
-    let v := v_ord ⟨k₀ + 1, hk₀⟩
-    let I := Finset.univ.filter (fun z => avgRank0 P z ≤ avgRank0 P u)
-    ∃ (Q : FinPoset V) (B : Finset V),
-      (∀ x y : V, P.lt x y → Q.lt x y) ∧
-      (∀ σ : V ≃ Fin (Fintype.card V),
-        σ ∈ linearExtensions Q ↔
-          σ ∈ linearExtensions P ∧
-          (∀ z : V, (avgRank0 P z : ℝ) ≤ (avgRank0 P u : ℝ) - ℓ → σ z < σ u) ∧
-          (∀ z : V, (avgRank0 P v : ℝ) + ℓ ≤ (avgRank0 P z : ℝ) → σ v < σ z)) ∧
-      1 - (extCount Q : ℝ) / (extCount P : ℝ) ≤ canopyConcentrationAt G τ j₀ ∧
-      0 < extCount Q ∧
-      (∀ s ∈ I, ∀ t ∈ Finset.univ \ I,
-        (1 - η) * G ≤ (avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) ∧
-      (∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) ∧
-      (1 - η) * G ≤ 2 * (B.card : ℝ) - 1 ∧
-      (∀ x ∈ B, ∀ y ∈ B, (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) ≤ ℓ) := by sorry
-/-- Corollary 6 & Theorem 7(2): Pure-kernel adjacent-pair transfer from canopy antichain back to an incomparable pair of `P`. -/
-theorem acpp_canopy_antichain_pair_transfer {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hOP : ACPPOrderPolytopeHyp P dev win) (B : Finset V) (hB_anti : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → P.incomp x y) (hB_card : 2 ≤ B.card) {G τ c_ell η : ℝ} (hτ : 0 < τ) (hη_lt : η < 1) (hG : 1 < G) (hden_pos : 0 < (1 - η) ^ 2 * G ^ 2 - 1) (hB_ge : (1 - η) * G ≤ 2 * (B.card : ℝ) - 1) (hB_span : ∀ x ∈ B, ∀ y ∈ B,
-      (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) ≤ c_ell * G * (Real.log G) ^ 2 / τ ^ 2) :
-    ∃ x ∈ B, ∃ y ∈ B,
-      P.incomp x y ∧
-      Real.exp (-1) - canopyDeficit G τ c_ell η ≤ (pairBalance P x y : ℝ) ∧
-      Real.exp (-1) - canopyDeficit G τ c_ell η ≤ (posetBalance P : ℝ) := by sorry
-/-- Corollary 6 & Theorem 7(2): Unified pure-kernel large-width canopy dichotomy from `ACPPOrderPolytopeHyp`. -/
-theorem acpp_large_width_canopy_lower_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hOP : ACPPOrderPolytopeHyp P dev win) (K : ℕ) (hK : 1 ≤ K) {G₀ τ c_ell η : ℝ} (hτ_pos : 0 < τ) (hτ_lt : τ < Real.exp (-1)) (hη_pos : 0 < η) (hη_lt : η < 1) (hc_pos : 0 < c_ell) (hG₀ : 1 < G₀) (hK_ge : 2 * Real.sqrt 3 * G₀ / τ ≤ (K : ℝ)) (hcert : ∀ G : ℝ, G₀ ≤ G →
-      (∃ j₀ : ℕ, (j₀ : ℝ) * G ≤ c_ell * G * (Real.log G) ^ 2 / τ ^ 2 ∧
-        canopyConcentrationAt G τ j₀ < η ^ 2 * τ ^ 2 / (1 + η ^ 2 * τ ^ 2)) ∧
-      canopyDeficit G τ c_ell η < τ ∧
-      1 < (1 - η) * G) :
-    posetWidthLe P K ∨ Real.exp (-1) - τ < (posetBalance P : ℝ) := by sorry
-/-- Corollary 6: Base uniform `∀ G ≥ G₀` canopy certificates & floor-`j₀` justification for base 1/3 and BFT regimes. -/
-theorem base_canopy_uniform : (∀ G : ℝ, (19 / 7 : ℝ) ^ 25 ≤ G →
-      (∃ j₀ : ℕ,
-        (25 : ℝ) * (Real.log G) ^ 2 / (17 / 500 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧
-        (j₀ : ℝ) ≤ (25 : ℝ) * (Real.log G) ^ 2 / (17 / 500 : ℝ) ^ 2 ∧
-        canopyConcentrationAt G (17 / 500) j₀ ≤ canopyConcentration G (17 / 500) 25) ∧
-      canopyConcentration G (17 / 500) 25 <
-        (1 / 2 : ℝ) ^ 2 * (17 / 500 : ℝ) ^ 2 / (1 + (1 / 2 : ℝ) ^ 2 * (17 / 500 : ℝ) ^ 2) ∧
-      canopyDeficit G (17 / 500) 25 (1 / 2) < 17 / 500 ∧
-      (1 / 3 : ℝ) < Real.exp (-1) - 17 / 500) ∧ (∀ G : ℝ, (19 / 7 : ℝ) ^ 22 ≤ G →
-      (∃ j₀ : ℕ,
-        (25 : ℝ) * (Real.log G) ^ 2 / (9 / 100 : ℝ) ^ 2 - 1 < (j₀ : ℝ) ∧
-        (j₀ : ℝ) ≤ (25 : ℝ) * (Real.log G) ^ 2 / (9 / 100 : ℝ) ^ 2 ∧
-        canopyConcentrationAt G (9 / 100) j₀ ≤ canopyConcentration G (9 / 100) 25) ∧
-      canopyConcentration G (9 / 100) 25 <
-        (1 / 2 : ℝ) ^ 2 * (9 / 100 : ℝ) ^ 2 / (1 + (1 / 2 : ℝ) ^ 2 * (9 / 100 : ℝ) ^ 2) ∧
-      canopyDeficit G (9 / 100) 25 (1 / 2) < 9 / 100 ∧
-      cBFT + 1 / 700 < Real.exp (-1) - 9 / 100) := by sorry
-/-- Theorem 7(2): Conditional global BFT tower three-way case split assembly in pure-kernel Lean 4. -/
-theorem global_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hnc : ∃ x y : V, P.incomp x y) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P) (hOP : ACPPOrderPolytopeHyp P dev win) (hAK : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))) :
-    cBFT + (etaDagger L_BFT_dagger : ℝ) < (posetBalance P : ℝ) ∧
-    cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 66)) < (posetBalance P : ℝ) := by sorry
-/-- Corollary 6: Base-parameter conditional global BFT tower three-way case split assembly in pure-kernel Lean 4. -/
-theorem global_base_bft_tower_conditional_assembly {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (dev : V → V → ℝ) (win : V → ℝ) (hnc : ∃ x y : V, P.incomp x y) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleHyp P) (hOP : ACPPOrderPolytopeHyp P dev win) (hAK : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT) :
+theorem cor6_large_width_one_third {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) :
+    posetWidthLe P K_one_third ∨
+      (Real.exp (-1) - 17 / 500 < (posetBalance P : ℝ) ∧ (1 : ℝ) / 3 < (posetBalance P : ℝ)) := by sorry
+theorem cor6_large_width_bft {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) :
+    posetWidthLe P K_BFT ∨
+      (Real.exp (-1) - 9 / 100 < (posetBalance P : ℝ) ∧ cBFT + 1 / 700 < (posetBalance P : ℝ)) := by sorry
+theorem cor6_large_range_one_third {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (hAK : AK25bQuantitativeHyp P K_one_third (1 / 6) E_one_third) :
+    (∀ v : V, incompDeg P v ≤ L_one_third) ∨ (1 : ℝ) / 3 < (posetBalance P : ℝ) := by sorry
+theorem cor6_large_range_bft {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (hAK : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT) :
+    (∀ v : V, incompDeg P v ≤ L_BFT) ∨ (5 : ℚ) / 18 < posetBalance P := by sorry
+theorem thm7_antichain_pair_balance_bound {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (B : Finset V) (hB_anti : ∀ u ∈ B, ∀ v ∈ B, u ≠ v → P.incomp u v) (hB_card : 2 ≤ B.card) (x : Fin B.card → V) (hx_inj : Function.Injective x) (hx_mem : ∀ i : Fin B.card, x i ∈ B) (hx_mono : ∀ i j : Fin B.card, i ≤ j → avgRank0 P (x i) ≤ avgRank0 P (x j)) :
+    ∃ j : Fin (B.card - 1),
+      Real.exp (-1) -
+        2 * Real.sqrt 3 *
+          ((avgRank0 P (x ⟨B.card - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hB_card) Nat.zero_lt_one⟩) : ℝ) -
+           (avgRank0 P (x ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hB_card⟩) : ℝ)) /
+          ((B.card : ℝ) * ((B.card : ℝ) - 1)) ≤
+      (pairBalance P
+        (x ⟨j.val, Nat.lt_of_lt_of_le j.isLt (Nat.sub_le B.card 1)⟩)
+        (x ⟨j.val + 1, Nat.lt_of_lt_of_le (Nat.add_lt_add_right j.isLt 1)
+          (Nat.le_of_eq (Nat.sub_add_cancel (Nat.le_of_succ_le hB_card)))⟩) : ℝ) := by sorry
+theorem thm7_tightened_large_width_one_third {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) :
+    posetWidthLe P K_one_third_dagger ∨ (1 : ℝ) / 3 < (posetBalance P : ℝ) := by sorry
+theorem thm7_tightened_large_width_bft {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) :
+    posetWidthLe P K_BFT_dagger ∨ cBFT + 1 / 700 < (posetBalance P : ℝ) := by sorry
+theorem thm7_tightened_large_width_1e5 {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) :
+    posetWidthLe P K_BFT_dagger_1e5 ∨ cBFT + 1 / 100000 < (posetBalance P : ℝ) := by sorry
+theorem thm7_tightened_large_range_bft {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (hAK : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))) :
+    (∀ v : V, incompDeg P v ≤ L_BFT_dagger) ∨ (5 : ℚ) / 18 < posetBalance P := by sorry
+theorem thm7_tightened_large_range_1e5 {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (hAK : AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2))) :
+    (∀ v : V, incompDeg P v ≤ L_BFT_dagger_1e5) ∨ cBFT + 1 / 100000 < (posetBalance P : ℝ) := by sorry
+theorem global_base_bft_tower_any_nonchain {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hnc : ∃ x y : V, P.incomp x y) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (hAK : AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT) :
     cBFT + (etaStar L_BFT : ℝ) < (posetBalance P : ℝ) ∧
     cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 79)) < (posetBalance P : ℝ) := by sorry
+theorem global_bft_tower_any_nonchain {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hnc : ∃ x y : V, P.incomp x y) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (hAK : AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))) :
+    cBFT + (etaDagger L_BFT_dagger : ℝ) < (posetBalance P : ℝ) ∧
+    cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 66)) < (posetBalance P : ℝ) := by sorry
+theorem global_bft_tower_1e5_any_nonchain {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) (hnc : ∃ x y : V, P.incomp x y) (hACPP : (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)) (hOP : ACPPOrderPolytopeHyp P) (hHaqi : HaqiIdealHyp V) (hAK : AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2))) :
+    cBFT + (etaDagger L_BFT_dagger_1e5 : ℝ) < (posetBalance P : ℝ) ∧
+    cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 65)) < (posetBalance P : ℝ) := by sorry
 end TightenedTowerDefs
 /-! ## Series-Parallel Posets, $W_7$ Witness, Beta-Mode Bound, Gap Theorem, and Accumulation Point -/
 section SeriesParallelDefs
@@ -776,7 +819,6 @@ def tCompositions (n : ℕ) : List (List Bool) :=
 def KahnSaksRangeBound : Prop :=
   ∀ ε : ℚ, 0 < ε → ∃ L : ℕ, ∀ (n : ℕ) (P : FinPoset (Fin n)),
     posetBalance P ≤ (1 : ℚ) / 2 - ε → ∀ v : Fin n, incompDeg P v ≤ L
-/-- Proposition 8: Sharp $8/21$ witness $W_7$ (`posetSP7` and `spWitness7`) and sum formulas. -/
 theorem extCount_posetSP7 : extCount posetSP7 = 63 := by sorry
 theorem posetBalance_posetSP7 : posetBalance posetSP7 = (8 : ℚ) / 21 := by sorry
 theorem extCount_spWitness7 : extCount spWitness7.toFinPoset = 63 := by sorry
@@ -789,25 +831,18 @@ theorem extCount_parallelSum (P : FinPoset V₁) (Q : FinPoset V₂) :
     extCount (P.parallelSum Q) =
       (Fintype.card V₁ + Fintype.card V₂).choose (Fintype.card V₁) *
       extCount P * extCount Q := by sorry
-/-- Proposition 8: pair balances inside the lower summand `P` are invariant under `P ⊕ Q`. -/
 theorem pairBalance_ordinalSum_inl (P : FinPoset V₁) (Q : FinPoset V₂) (x y : V₁) :
     pairBalance (P.ordinalSum Q) (Sum.inl x) (Sum.inl y) = pairBalance P x y := by sorry
-/-- Proposition 8: pair balances inside the summand `P` are invariant under `P + Q`. -/
 theorem pairBalance_parallelSum_inl (P : FinPoset V₁) (Q : FinPoset V₂) (x y : V₁) :
     pairBalance (P.parallelSum Q) (Sum.inl x) (Sum.inl y) = pairBalance P x y := by sorry
 end SumFormulaStatements
-/-- Lemma 9: Uniform Beta-mode bound for $a \ge 4$, $b \ge \max(a, 31)$. -/
 theorem all_a_ge_4_beta_mode_bound {a b i : ℕ} (ha : 4 ≤ a) (hb : max a 31 ≤ b) (hi_lo : max 2 ((a + 1) / 2 - 2) ≤ i) (hi_hi : i ≤ min (a - 1) ((a + 1) / 2 + 2)) :
     7 * (a : ℚ) * betaMode (a - 1) (i - 1) ≤ (b + 1 : ℚ) := by sorry
-/-- Theorem 10: Complete series-parallel $\delta = 1/3$ locus $\mathcal{T}$ and sharp $8/21$ gap. -/
 theorem series_parallel_gap_theorem (P : SPPoset) (hnc : ¬ P.IsChain) : (1 : ℚ) / 3 ≤ posetBalance P.toFinPoset ∧ (posetBalance P.toFinPoset = (1 : ℚ) / 3 ↔ P.IsInTFamily) ∧ (¬ P.IsInTFamily → (8 : ℚ) / 21 ≤ posetBalance P.toFinPoset) := by sorry
-/-- Theorem 10: Narayana cow enumeration $a(n) - 1$ of non-chain $\{1, T\}$-compositions. -/
 theorem tFamilyCompositions_count_eq_narayanaA_sub_one (n : ℕ) : ((tCompositions n).filter (fun bs => bs.any id)).length = narayanaA n - 1 := by sorry
-/-- Proposition 11 (unconditional half): $1/2$ is an accumulation point of $\delta(\mathcal{SP})$ from below. -/
 theorem sp_half_is_accumulation_point :
     ∀ ε : ℚ, 0 < ε → ∃ P : SPPoset,
       (1 : ℚ) / 2 - ε < posetBalance P.toFinPoset ∧ posetBalance P.toFinPoset < 1 / 2 := by sorry
-/-- Proposition 11 (conditional on `KahnSaksRangeBound`): $1/2$ is the unique accumulation point of $\delta(\mathcal{SP})$. -/
 theorem series_parallel_unique_accumulation_point (hKS : KahnSaksRangeBound) : (∀ ε : ℚ, 0 < ε → ∃ P : SPPoset,
       (1 : ℚ) / 2 - ε < posetBalance P.toFinPoset ∧ posetBalance P.toFinPoset < 1 / 2) ∧ (∀ ε : ℚ, 0 < ε →
       Set.Finite {q : ℚ | ∃ P : SPPoset,
@@ -840,17 +875,14 @@ def tFamilyIsoSetoid (n : ℕ) : Setoid {P : SPPoset // P.size = n ∧ P.IsInTFa
     ⟨fun P => ⟨FinPoset.Iso.refl P.val.toFinPoset⟩,
      fun ⟨e⟩ => ⟨e.symm⟩,
      fun ⟨e₁⟩ ⟨e₂⟩ => ⟨e₁.trans e₂⟩⟩
-/-- Theorem 10: Two canonical `{1, T}` ordinal sums are order-isomorphic iff their `List Bool` codes coincide. -/
 theorem spOfNonemptyBlocks_iso_iff (b₁ b₂ : Bool) (tl₁ tl₂ : List Bool) :
     Nonempty (FinPoset.Iso (spOfNonemptyBlocks b₁ tl₁).toFinPoset
       (spOfNonemptyBlocks b₂ tl₂).toFinPoset) ↔
     b₁ :: tl₁ = b₂ :: tl₂ := by sorry
-/-- Theorem 10: Every poset in $\mathcal{T}$ is order-isomorphic to a unique canonical `{1, T}` word. -/
 theorem tFamily_existsUnique_canonical_iso (P : SPPoset) (hF : P.IsInTFamily) :
     ∃! p : Bool × List Bool,
       (p.1 :: p.2) ∈ (tCompositions P.size).filter (fun bs => bs.any id) ∧
       Nonempty (FinPoset.Iso P.toFinPoset (spOfNonemptyBlocks p.1 p.2).toFinPoset) := by sorry
-/-- Theorem 10: Unlabeled order-isomorphism classes of $n$-element posets in $\mathcal{T}$ biject with `Fin (narayanaA n - 1)`. -/
 theorem tFamily_unlabeled_iso_classes_equiv_fin (n : ℕ) :
     Nonempty (Quotient (tFamilyIsoSetoid n) ≃ Fin (narayanaA n - 1)) := by sorry
 end SeriesParallelDefs
@@ -867,7 +899,6 @@ def contestedMin (P : FinPoset V) : Finset V :=
     (minElems P).biUnion (upperSet P) ≠ ∅ ∧
     decide (∃ x ∈ minElems P, P.lt x z) &&
     decide (∃ y ∈ minElems P, ¬ P.lt y z))
-/-- Theorem 12: Contested-upset packing theorem on arbitrary finite posets. -/
 theorem contested_upset_packing_theorem (P : FinPoset V) (hpack : 2 ^ ((contestedMin P).card + 1) < ((contestedMin P).card + 2) * (minElems P).card) :
     ∃ x ∈ minElems P, ∃ y ∈ minElems P,
       P.incomp x y ∧ (slaveSet P x y).card ≤ 1 ∧ (slaveSet P y x).card ≤ 1 ∧
@@ -884,14 +915,11 @@ def IsChordlessCycle {W : Type*} (R : W → W → Prop) (k : ℕ) (v : Fin k →
   ∃ hk : 3 ≤ k, Function.Injective v ∧
     (∀ i : Fin k, R (v i) (v (cycNext hk i))) ∧
     (∀ i j : Fin k, i ≠ j → j ≠ cycNext hk i → ¬ R (v i) (v j))
-/-- Theorem 13: Chordless majority-cycle equivalence between $\mathrm{D}_{\mathrm{inc}}(P)$ and $\mathrm{D}(P)$. -/
 theorem chordlessCycle_majInc_iff_majFull (P : FinPoset V) (k : ℕ) (v : Fin k → V) :
     IsChordlessCycle (majInc P) k v ↔ IsChordlessCycle (majFull P) k v := by sorry
-/-- Theorem 13: Directed-cycle existence / acyclicity equivalence between $\mathrm{D}_{\mathrm{inc}}(P)$ and $\mathrm{D}(P)$. -/
 theorem exists_directedCycle_majInc_iff_majFull (P : FinPoset V) : (∃ (k : ℕ) (v : Fin k → V), IsDirectedCycle (majInc P) k v) ↔ (∃ (k : ℕ) (v : Fin k → V), IsDirectedCycle (majFull P) k v) := by sorry
 def IsChainColoring (P : FinPoset V) (m : ℕ) (c : V → Fin m) : Prop :=
   ∀ x y : V, x ≠ y → c x = c y → (P.lt x y ∨ P.lt y x)
-/-- Theorem 14: $3$-chain-cover $4$-cycle obstruction in $\mathrm{D}_{\mathrm{inc}}(P)$. -/
 theorem no_four_cycle_majInc_of_three_chain_cover (P : FinPoset V) (hcol : ∃ c : V → Fin 3, IsChainColoring P 3 c) :
     ¬ ∃ v : Fin 4 → V, IsDirectedCycle (majInc P) 4 v := by sorry
 end PackingCyclesFibonacciDefs
@@ -906,13 +934,10 @@ def fibPoset (n : ℕ) : FinPoset (Fin n) :=
     (fun _ _ => inferInstance)
     (fun i h => Nat.not_succ_le_self i.val (Nat.le_of_succ_le h))
     (fun {i j k} h1 h2 => Nat.le_trans h1 (Nat.le_trans (Nat.le_add_right j.val 2) h2))
-/-- Theorem 15: Exact linear-extension count $e(F_n) = F_{n + 1}$. -/
 theorem extCount_fibPoset (n : ℕ) : extCount (fibPoset n) = Nat.fib (n + 1) := by sorry
-/-- Theorem 15: Exact Vajda–Lucas identity for all $n$ and $2 i + 2 \le n$. -/
 theorem vajda_lucas_identity (n i : ℕ) (h : 2 * i + 2 ≤ n) :
     5 * (Nat.fib (i + 1) : ℤ) * (Nat.fib (n - 1 - i) : ℤ) =
       (lucas n : ℤ) - (-1 : ℤ) ^ (i + 1) * (lucas (n - 2 - 2 * i) : ℤ) := by sorry
-/-- Theorem 15: All-$n \ge 3$ Fibonacci poset boundary extremality $\delta(F_n) = F_{n - 1}/F_{n + 1}$. -/
 theorem posetBalance_fibPoset {n : ℕ} (hn : 3 ≤ n) :
     posetBalance (fibPoset n) = (Nat.fib (n - 1) : ℚ) / (Nat.fib (n + 1) : ℚ) ∧ (1 : ℚ) / 3 ≤ posetBalance (fibPoset n) ∧ (4 ≤ n → (3 : ℚ) / 8 ≤ posetBalance (fibPoset n)) := by sorry
 def lucasInt (k : ℤ) : ℤ :=
@@ -925,13 +950,10 @@ instance instDecidableIsOrderIdeal {V : Type u} [Fintype V] [DecidableEq V]
   inferInstanceAs (Decidable (∀ x y : V, y ∈ I → P.lt x y → x ∈ I))
 def orderIdeals {V : Type u} [Fintype V] [DecidableEq V] (P : FinPoset V) : Finset (Finset V) :=
   (Finset.univ : Finset V).powerset.filter (IsOrderIdeal P)
-/-- Theorem 15: All-admissible-`i` (`i + 1 < n`) signed Vajda–Lucas identity. -/
 theorem vajda_lucas_identity_signed (n i : ℕ) (hi : i + 1 < n) :
     5 * (Nat.fib (i + 1) : ℤ) * (Nat.fib (n - 1 - i) : ℤ) =
       (lucas n : ℤ) - (-1 : ℤ) ^ (i + 1) * lucasInt ((n : ℤ) - 2 - 2 * (i : ℤ)) := by sorry
-/-- Theorem 15: Exact order-ideal cardinality $|\mathcal{J}(F_n)| = 2n$ for all $n \ge 1$. -/
 theorem card_orderIdeals_fibPoset {n : ℕ} (hn : 1 ≤ n) : (orderIdeals (fibPoset n)).card = 2 * n := by sorry
-/-- Theorem 15: Exact boundary slave sets $S_{F_n}(0, 1) = \{2\}$ and $S_{F_n}(1, 0) = \varnothing$. -/
 theorem fibPoset_boundary_slaveSets {n : ℕ} (hn : 3 ≤ n) :
     slaveSet (fibPoset n)
         ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hn⟩
@@ -944,7 +966,6 @@ theorem fibPoset_boundary_slaveSets {n : ℕ} (hn : 3 ≤ n) :
         ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hn⟩ = ∅ ∧ (slaveSet (fibPoset n)
         ⟨1, Nat.lt_of_lt_of_le (Nat.succ_lt_succ (Nat.zero_lt_succ 1)) hn⟩
         ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hn⟩).card = 0 := by sorry
-/-- Theorem 15: All-admissible-`i` signed pair-balance formula & unique boundary attainment at `i ∈ {0, n - 2}`. -/
 theorem fibPoset_pairBalance_signed_and_unique_boundary {n : ℕ} (hn : 3 ≤ n) (i : ℕ) (hi : i + 1 < n) :
     pairBalance (fibPoset n)
         ⟨i, Nat.lt_trans (Nat.lt_succ_self i) hi⟩ ⟨i + 1, hi⟩ =
