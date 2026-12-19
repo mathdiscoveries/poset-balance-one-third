@@ -3253,8 +3253,10 @@ section AK25bSpecializations
 
 /-- **Corollary 6(3) & Theorem 7(2) Specializations of the Quantitative AK25b Range Bridge**:
 Instantiates `ak25b_quantitative_range_bridge` across all four explicit width thresholds
-(`K_one_third`, `K_BFT`, `K_BFT_dagger`, `K_BFT_dagger_1e5`), linking `posetWidthLe P K` and
-`posetBalance P` directly to `incompDeg P v ≤ L` and the certified exponential/tower bounds. -/
+(`K_one_third`, `K_BFT`, `K_BFT_dagger`, `K_BFT_dagger_1e5`), linking `posetWidthLe P K`,
+the corresponding `posetBalance P` bound, and the corresponding parameter-specific
+`AK25bQuantitativeHyp` premise directly to `incompDeg P v ≤ L` and the certified
+exponential/tower bounds. -/
 theorem ak25b_range_bridge_specializations {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) :
     (posetWidthLe P K_one_third → posetBalance P ≤ (1 : ℚ) / 3 →

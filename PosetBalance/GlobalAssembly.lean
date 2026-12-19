@@ -424,10 +424,12 @@ private theorem toACPPExtremalTripleHyp_of_min2 {V : Type u} [Fintype V] [Decida
     exact .caseD_rigid v k₀ k₁ k₂ hk₁ hk₂ hmono hxz hxy hyz hcov htrip hspan hext hmin2
 
 /-- **Small-Range Poset Bridge for Any Finite Non-Chain Poset (Eliminating `hmin2`)**:
-For every finite non-chain poset `P` with range `≤ D` (`D ≥ 7`), strips `strictLowerChain P`
-to `min2Core P` (where `2 ≤ |min(min2Core P)|` is proved in Lean) and derives
-`cBFT + etaDagger D < posetBalance P` and `cBFT + etaStar D < posetBalance P` using only
-`ACPPExtremalTripleCoreHyp (min2Core P)` (with no `hmin2` premise). -/
+For every finite non-chain poset `P` and `D ≥ 7` with maximum incomparability degree at most
+`D` (`∀ v : V, incompDeg P v ≤ D`), assuming the extremal-case disjunction
+`(1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)`, strips
+`strictLowerChain P` via `min2Core_reduction` to discharge the two-minima condition
+`2 ≤ (minElems (min2Core P)).card` on the core and derives
+`cBFT + etaDagger D < posetBalance P` and `cBFT + etaStar D < posetBalance P`. -/
 theorem acpp_small_range_poset_bridge_any_nonchain {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (D : ℕ) (hD : 7 ≤ D)
     (hnc : ∃ x y : V, P.incomp x y)
@@ -908,8 +910,14 @@ private theorem seven_le_akRangeL_E_BFT_at' (K2 : ℕ) :
   omega
 
 /-- **Corollary 6 Base Global Assembly for Any Finite Non-Chain Poset (No `hmin2`)**:
-Applies `min2Core_reduction` so `ACPPExtremalTripleCoreHyp (min2Core P)` has no `hmin2`
-premise and covers every finite non-chain poset `P` (including unique-minimum posets `1 ⊕ P₀`). -/
+For any finite non-chain poset `P` (including unique-minimum posets `1 ⊕ P₀`), assuming the
+extremal-case disjunction `(1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)`,
+`ACPPOrderPolytopeHyp P`, `HaqiIdealHyp V`, and
+`AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT`, proves
+`cBFT + etaStar L_BFT < posetBalance P` and `cBFT + 1 / 2^(2^(2^79)) < posetBalance P`.
+Unique-minimum stripping (`min2Core_reduction`) discharges the two-minima condition
+`2 ≤ (minElems (min2Core P)).card` on the core so `ACPPExtremalTripleCoreHyp` requires no
+`hmin2` premise. -/
 theorem global_base_bft_tower_any_nonchain {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V)
     (hnc : ∃ x y : V, P.incomp x y)
@@ -944,9 +952,14 @@ theorem global_base_bft_tower_any_nonchain {V : Type u} [Fintype V] [DecidableEq
   · linarith
 
 /-- **Theorem 7(2) Tightened BFT Global Assembly for Any Finite Non-Chain Poset (No `hmin2`)**:
-Applies `min2Core_reduction` so `ACPPExtremalTripleCoreHyp (min2Core P)` has no `hmin2`
-premise and yields `cBFT + etaDagger L_BFT_dagger < posetBalance P` and
-`cBFT + 1 / 2^(2^(2^66)) < posetBalance P` for every finite non-chain poset `P`. -/
+For any finite non-chain poset `P` (including unique-minimum posets `1 ⊕ P₀`), assuming the
+extremal-case disjunction `(1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)`,
+`ACPPOrderPolytopeHyp P`, `HaqiIdealHyp V`, and
+`AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2))`, proves
+`cBFT + etaDagger L_BFT_dagger < posetBalance P` and
+`cBFT + 1 / 2^(2^(2^66)) < posetBalance P`. Unique-minimum stripping (`min2Core_reduction`)
+discharges the two-minima condition `2 ≤ (minElems (min2Core P)).card` on the core so
+`ACPPExtremalTripleCoreHyp` requires no `hmin2` premise. -/
 theorem global_bft_tower_any_nonchain {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V)
     (hnc : ∃ x y : V, P.incomp x y)
@@ -980,9 +993,14 @@ theorem global_bft_tower_any_nonchain {V : Type u} [Fintype V] [DecidableEq V]
   · linarith
 
 /-- **Theorem 7(2) Tightened `+10⁻⁵` Global Assembly for Any Finite Non-Chain Poset (No `hmin2`)**:
-Applies `min2Core_reduction` so `ACPPExtremalTripleCoreHyp (min2Core P)` has no `hmin2`
-premise and yields `cBFT + etaDagger L_BFT_dagger_1e5 < posetBalance P` and
-`cBFT + 1 / 2^(2^(2^65)) < posetBalance P` for every finite non-chain poset `P`. -/
+For any finite non-chain poset `P` (including unique-minimum posets `1 ⊕ P₀`), assuming the
+extremal-case disjunction `(1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P)`,
+`ACPPOrderPolytopeHyp P`, `HaqiIdealHyp V`, and
+`AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2))`, proves
+`cBFT + etaDagger L_BFT_dagger_1e5 < posetBalance P` and
+`cBFT + 1 / 2^(2^(2^65)) < posetBalance P`. Unique-minimum stripping (`min2Core_reduction`)
+discharges the two-minima condition `2 ≤ (minElems (min2Core P)).card` on the core so
+`ACPPExtremalTripleCoreHyp` requires no `hmin2` premise. -/
 theorem global_bft_tower_1e5_any_nonchain {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V)
     (hnc : ∃ x y : V, P.incomp x y)

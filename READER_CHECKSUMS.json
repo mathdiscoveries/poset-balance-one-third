@@ -609,6 +609,133 @@
       ]
     },
     {
+      "path": "PosetBalance/GlobalAssembly.lean",
+      "source_sha256": "5e67303840a3dbef35775592efa7fea60fbf64d2d197b749fd1944afd7da7984",
+      "source_lines": 1038,
+      "reader_sha256": "5e67303840a3dbef35775592efa7fea60fbf64d2d197b749fd1944afd7da7984",
+      "reader_lines": 1038,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cb1ab3add67b532b42dff4281aaca23d606328f2ca3691d35a20f8e527902919",
+      "dossier_code_sha256": "4f8a9ae530e10d6d14382114b951b954a0d8e8e3716ebdcc9c29c6bc1dfa0630",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "mod_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "mod_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          503,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          691,
+          false,
+          "decl_doc"
+        ],
+        [
+          696,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          720,
+          false,
+          "decl_doc"
+        ],
+        [
+          763,
+          false,
+          "decl_doc"
+        ],
+        [
+          795,
+          false,
+          "decl_doc"
+        ],
+        [
+          826,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "PosetBalance/PackingFibonacci.lean",
       "source_sha256": "4e760a4448c1c53d9d4620f322323a6564d6b331fa0cae7b45510f6e54bd8ca7",
       "source_lines": 2122,
@@ -1242,6 +1369,198 @@
       ]
     },
     {
+      "path": "PosetBalance/TightenedTower.lean",
+      "source_sha256": "d8cae704bd2f8b5fa7f49ac6db9b6e1a5e7eaeb2674fc3deb30fe8d5b7b75b58",
+      "source_lines": 4811,
+      "reader_sha256": "d8cae704bd2f8b5fa7f49ac6db9b6e1a5e7eaeb2674fc3deb30fe8d5b7b75b58",
+      "reader_lines": 4811,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8548757899e1e7a772170b108901b92949ea70211beeed88b01b8d05de4ae01c",
+      "dossier_code_sha256": "07eb33e1a03907d37fc460f6cf9e6b3a7ccbdb560fb317566b05fdb30c27a2c0",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          621,
+          false,
+          "decl_doc"
+        ],
+        [
+          698,
+          false,
+          "decl_doc"
+        ],
+        [
+          713,
+          false,
+          "decl_doc"
+        ],
+        [
+          727,
+          false,
+          "mod_doc"
+        ],
+        [
+          728,
+          false,
+          "decl_doc"
+        ],
+        [
+          1049,
+          false,
+          "decl_doc"
+        ],
+        [
+          1082,
+          false,
+          "decl_doc"
+        ],
+        [
+          1153,
+          false,
+          "mod_doc"
+        ],
+        [
+          1154,
+          false,
+          "decl_doc"
+        ],
+        [
+          1156,
+          false,
+          "decl_doc"
+        ],
+        [
+          1181,
+          false,
+          "decl_doc"
+        ],
+        [
+          1253,
+          false,
+          "decl_doc"
+        ],
+        [
+          1490,
+          false,
+          "decl_doc"
+        ],
+        [
+          2782,
+          false,
+          "decl_doc"
+        ],
+        [
+          2959,
+          false,
+          "decl_doc"
+        ],
+        [
+          2985,
+          false,
+          "decl_doc"
+        ],
+        [
+          3057,
+          false,
+          "mod_doc"
+        ],
+        [
+          3058,
+          false,
+          "decl_doc"
+        ],
+        [
+          3806,
+          false,
+          "decl_doc"
+        ],
+        [
+          4185,
+          false,
+          "decl_doc"
+        ],
+        [
+          4304,
+          false,
+          "decl_doc"
+        ],
+        [
+          4457,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "PosetBalance/TightenedTowerBounds.lean",
       "source_sha256": "defad310d5241bc66bca6aa35b6bc8a8494f3afc4416681ebbfb46835acdc5fb",
       "source_lines": 578,
@@ -1296,15 +1615,15 @@
       "path": "PosetBalance/fidelity.json",
       "source_sha256": "1cb86adfbb616ce26166269e572ef4f7ede48cff335f7e7d7f059cb3b7e9b947",
       "source_lines": 2100,
-      "reader_sha256": "99b888546112379623866447dfa581fd38f98f4e64fcaea1306f65a1b624e884",
+      "reader_sha256": "c012aed88e87d5e9f74166b3a0fb78cf55cffeaf42c6230f154dfdf262b059ae",
       "reader_lines": 1917,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "PosetBalance/receipt.json",
-      "source_sha256": "7c6cfe063308604abd6a863c0ab86b5f25a70693a9f458f5c96d8177fe5f8b57",
-      "source_lines": 13806,
-      "reader_sha256": "d37d7045efea8be36456da378d3d1552c0874c75d0adfe471fce39dec78484a8",
+      "source_sha256": "fc91b78ca626e0f03b1e2eab30fa79a9f303cddac4a69984d1b3adaba438ae68",
+      "source_lines": 13808,
+      "reader_sha256": "205dab5873103c0b808060cf8aacf27922486c1f1e4b3e754b287b618f7735ce",
       "reader_lines": 13143,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -1318,10 +1637,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "584f9ac8fd11ef15ad87bcd87185a9ea26699e4548258d2731d5664ad9d25aac",
-      "source_lines": 687,
-      "reader_sha256": "459eeaf1cdf5dda944680a72ce5edc8a79868356b82f51029095fd495fa4a95b",
-      "reader_lines": 685,
+      "source_sha256": "c1cb1fddc10cbef6da52d0c4e3ff7bd23164f50f76b305e9c6a6c6f23f6da237",
+      "source_lines": 688,
+      "reader_sha256": "40d2864e91d03df9d2fc76220756418dc969724ea4041183007815b4f2d17723",
+      "reader_lines": 686,
       "summary": "standalone reader metadata export"
     },
     {
