@@ -331,7 +331,8 @@
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "342176836fa733f0197a51c304ae6e4dfd8c592f47897e6b186bb85c5fdde4ff",
-      "nonvacuous_witness": "PosetBalance.Sanity.E_BFT_at_exact_ceil_nonvacuous"
+      "nonvacuous_witness": null,
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C34",
@@ -401,7 +402,8 @@
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "b58e07478f785c1be468d71040540c0c1fb6307e873888ff0475719897bd2b92",
-      "nonvacuous_witness": "PosetBalance.Sanity.E_BFT_at_exact_ceil_nonvacuous"
+      "nonvacuous_witness": null,
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C41",
@@ -471,7 +473,8 @@
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "591431e3a3c6bae79581dc7c7d2eebef60919eea4ad6df8eafdc364b11b3ee67",
-      "nonvacuous_witness": "PosetBalance.Sanity.E_BFT_at_exact_ceil_nonvacuous"
+      "nonvacuous_witness": null,
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C48",
@@ -551,7 +554,8 @@
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "082523ed11898c2d1179e522d63b63b042ec956be4441c3fe67c689ce6d2efc0",
-      "nonvacuous_witness": "PosetBalance.Sanity.spOfNonemptyBlocks_iso_iff_nonvacuous"
+      "nonvacuous_witness": null,
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C57",
@@ -571,7 +575,8 @@
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "60f0d3c50a15912729ae6cc56f1256e4dea9f7501876ef8c7e2ed4d8eabe6a77",
-      "nonvacuous_witness": "PosetBalance.Sanity.tFamily_unlabeled_iso_classes_equiv_fin_nonvacuous"
+      "nonvacuous_witness": null,
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C59",
