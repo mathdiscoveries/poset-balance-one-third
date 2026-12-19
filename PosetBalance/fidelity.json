@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "PosetBalance",
   "spec_module": "Challenge",
-  "sources_sha256": "94b86f97992b9644aee8b1ae097702238c01a32ad1fe38da5088343b9dd56eb5",
+  "sources_sha256": "845610fe562d7cec88c80cf39fce75f3d6ef2a6f03dae3dc37619ec2fcce7c0b",
   "scope": "Statement fidelity of 89 compared declarations and 6 helpers against the canonical ledger, including 125 definitions, explicit assumptions, witness types, calibrations, 152 arithmetic and naming flags, and classification of B03.",
   "out_of_scope_note": "No proof replay, independent library comparison, external literature verification, or rerun of Proposition 16. Counts include exact conditional statements with all stated premises. Conjecture 1 remains open.",
   "external_hypotheses": [
@@ -1907,5 +1907,6 @@
       "justification": "The bound b ≥ 2 gives an exact natural predecessor, both before casting and in the adjacent-index domain.",
       "blocking": false
     }
-  ]
+  ],
+  "shipped_source_files": 19
 }

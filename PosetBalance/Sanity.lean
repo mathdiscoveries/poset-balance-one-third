@@ -26,7 +26,10 @@ Every test in this file is a named `theorem` with zero `sorry` and zero `native_
    hypothesis-satisfiability witnesses; `ak25b_quantitative_range_bridge_cited_nonvacuous` is an
    auxiliary test that omits `AK25bQuantitativeHyp`, distinct from the registered witness in
    `fidelity.json`).
-2. Affirmative and negative calibration theorems for all `Challenge.lean` definitions — including
+2. Affirmative and negative calibration theorems for all `Challenge.lean` definitions except the
+   cited external closed proposition `KahnSaksRangeBound` (which is stripped from the witness
+   requirement and not calibrated affirmatively or negatively in this file; see also
+   `PosetBalance/README.md` and `formalization.yaml`) — including
    exact concrete evaluations of `rankDiffVar`, `orderPolytopeVar`, `orderPolytopeDev`, and
    `acppWindow` on `FinPoset.chain 2` and `posetT`, genuine concrete proofs of
    `ACPPOrderPolytopeHyp (FinPoset.chain 2)` and `ACPPOrderPolytopeHyp posetT` with ZERO free

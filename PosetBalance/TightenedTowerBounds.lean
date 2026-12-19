@@ -13,7 +13,8 @@ import Mathlib.Tactic
 # Tightened Slot Bound: Exact $S^\dagger(D)$ Evaluations, Monotonicity, and Five-Branch Envelope
 
 Proves `sDagger_strict_lt_totalSlotBound`, `sDagger_strictMono`, `etaDagger_strictAnti`,
-exact evaluations `sDagger_three` through `sDagger_ten`, `etaDagger_seven_ratios`,
+exact evaluations at $D = 3, 7, 8, 9, 10$ (`sDagger_three`, `sDagger_seven`,
+`sDagger_eight`, `sDagger_nine`, `sDagger_ten`), `etaDagger_seven_ratios`,
 and the five-branch $D \ge 7$ envelope `acpp_sharpened_eta_dagger_bound`.
 Generated and checked by AI systems.
 -/
