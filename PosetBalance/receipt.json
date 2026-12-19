@@ -2215,10 +2215,10 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "PosetBalance/Sanity.lean",
   "source_files": 19,
-  "sources_sha256": "845610fe562d7cec88c80cf39fce75f3d6ef2a6f03dae3dc37619ec2fcce7c0b",
+  "sources_sha256": "f0faf4c3235b6374565a78b813b513e5b2a0dbb4dbd3385292b0f4c182cbaa03",
   "per_file_sha256": {
     "PosetBalance.lean": "acae984e644e636c8a52317b905e08872cc097223cf71378d0c7d9acf5812bd2",
-    "PosetBalance/BarrierConstants.lean": "b0202c6d9f9af4f0da7cbec403b630425345d49eb8d2ca06e25e9c86e056ad5c",
+    "PosetBalance/BarrierConstants.lean": "372015978e16ceaeae827a0692c72355001e1fadfe709be667c8d56915f18570",
     "PosetBalance/Basic.lean": "5976571da189f10507737b304072d1cb0cdd52dedea2ebc5a7fdf43240e98530",
     "PosetBalance/GlobalAssembly.lean": "cb1ab3add67b532b42dff4281aaca23d606328f2ca3691d35a20f8e527902919",
     "PosetBalance/OneNeighborhood.lean": "24f6ee9505eb8321569cb288d1bd72d7b51c5373937320a6fa474ea5fc1ea299",
@@ -2240,7 +2240,7 @@
   "inputs_sha256": {
     "PosetBalance/Verify.lean": "70445be96aafea8ee8aded1cb4b6581fe745e43258eb4951c51590e9c216f377",
     "PosetBalance.lean": "acae984e644e636c8a52317b905e08872cc097223cf71378d0c7d9acf5812bd2",
-    "PosetBalance/BarrierConstants.lean": "b0202c6d9f9af4f0da7cbec403b630425345d49eb8d2ca06e25e9c86e056ad5c",
+    "PosetBalance/BarrierConstants.lean": "372015978e16ceaeae827a0692c72355001e1fadfe709be667c8d56915f18570",
     "PosetBalance/Basic.lean": "5976571da189f10507737b304072d1cb0cdd52dedea2ebc5a7fdf43240e98530",
     "PosetBalance/GlobalAssembly.lean": "cb1ab3add67b532b42dff4281aaca23d606328f2ca3691d35a20f8e527902919",
     "PosetBalance/OneNeighborhood.lean": "24f6ee9505eb8321569cb288d1bd72d7b51c5373937320a6fa474ea5fc1ea299",

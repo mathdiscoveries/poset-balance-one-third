@@ -494,7 +494,8 @@ theorem large_width_canopy_certificates :
   norm_num
 
 /-- **Per-Element Log-Concave Variance Bound (`Theorem 1.2` / `AK25b` quantitative variance)**:
-For any $0 < \varepsilon_1 \le q \le 1$ and $r_0 = \lceil 2 / q \rceil$ (satisfying $r_0 \le \frac{2}{q} + 1$),
+For any $0 < \varepsilon_1 \le q \le 1$ and any rational $r_0 \ge 0$ satisfying
+$r_0 \le \frac{2}{q} + 1$ (in particular, $r_0 = \lceil 2 / q \rceil$),
 $r_0^2 + 22 q r_0^3 \le 67 r_0^2 \le \frac{603}{q^2} \le \frac{603}{\varepsilon_1^2}$. -/
 theorem log_concave_variance_bound {q ε₁ r₀ : ℚ}
     (hε : 0 < ε₁) (hq_lo : ε₁ ≤ q) (hq_hi : q ≤ 1)
@@ -1507,9 +1508,15 @@ private theorem exists_nat_ceil_rat {q : ℚ} (hq : 0 < q) :
 
 /-- **Theorem 1.2 / AK25b Quantitative Rank-Tail Variance Bound (Coefficient `22`)**:
 For any finite poset `P`, vertex `x`, and mode `m` of a log-concave rank distribution
-`IsLogConcaveSeq (rankProb P x)` with `0 < ε₁ ≤ rankProb P x m`, there exists
-$r_0 = \lceil 2 / q \rceil \ge 1$ ($q = \texttt{rankProb } P\, x\, m$) satisfying
-$\operatorname{Var}_P(\sigma(x)) \le r_0^2 + 22 q r_0^3 \le 67 r_0^2 \le \frac{603}{\varepsilon_1^2}$. -/
+`IsLogConcaveSeq (rankProb P x)` with `0 < ε₁ ≤ q := rankProb P x m`, the exported
+theorem guarantees the existence of a natural number `r₀ ≥ 1` satisfying `2 ≤ q * r₀`,
+`r₀ ≤ 2 / q + 1`, and
+$\operatorname{Var}_P(\sigma(x)) \le r_0^2 + 22 q r_0^3$,
+$\operatorname{Var}_P(\sigma(x)) \le 67 r_0^2$, and
+$\operatorname{Var}_P(\sigma(x)) \le \frac{603}{\varepsilon_1^2}$.
+The compared statement is existential with the non-strict upper bound `r₀ ≤ 2 / q + 1`;
+the implementation below instantiates the existential witness with the ceiling choice
+`r₀ = ⌈2 / q⌉` via `exists_nat_ceil_rat`. -/
 theorem rankVar_le_of_logConcave_mode {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (x : V) (m : Fin (Fintype.card V)) {ε₁ : ℚ}
     (hε : 0 < ε₁) (hm : ε₁ ≤ rankProb P x m)
@@ -1778,7 +1785,7 @@ theorem rankVar_gt_of_max_rankProb_le {V : Type u} [Fintype V] [DecidableEq V]
 /-- **Factor-of-Two `4 * V_max + 4` Conditioning Averaging Contradiction (Fixes AK25b's Dropped `P(R) ≥ 1/2` Factor)**:
 For $0 < \varepsilon_1 \le 1$ and $E \ge 1680 / \varepsilon_1$,
 $2(4 \cdot \frac{603}{\varepsilon_1^2} + 4) < \frac{1}{288 (\varepsilon_1 / 1680)^2}$,
-so on any finite poset `Q` with nonempty `A'`, $|A_0| \le 2|A'|$, and conditioned variance budget
+so on any finite poset `Q` with nonempty `A'`, $|A_0| \le 2|A'|$, and variance-sum bound
 $\frac{1}{2}\sum_{x \in A'} \operatorname{Var}_Q(\sigma(x)) \le |A_0| \cdot \frac{603}{\varepsilon_1^2}$,
 strictly more than $|A'| / 2$ vertices of `A'` admit a rank of probability $> 1 / E$. -/
 theorem variance_averaging_exists_heavy_mode {V : Type u} [Fintype V] [DecidableEq V]
@@ -2164,35 +2171,42 @@ theorem ak25b_slope_growth_cap (E : ℕ) (hE : 1 ≤ E) (t : ℕ) (r : ℕ → �
       linarith
   exact ⟨hpow_lt, (ak_constants_quantitative_bounds E hE).2.2.2.2.1 t hpow_lt⟩
 
-/-- Hypothesized quantitative instantiation of Aires–Kahn (`arXiv:2510.26134v1`, `AK25b`, §§2–4)
-for a finite poset `P` of width `≤ K` and balance `≤ 1 / 2 - ε₀` at quantitative scale `E`
-(note that `arXiv:2510.26134v1` §§3–4 proves asymptotic $O(\cdot)/\Omega(\cdot)$ and
-sufficiently-large-constant bounds rather than these explicit numerical constants verbatim).
-Structured into two fields so every conditional deduction (integer guards
-`|A₀| ≤ 2 |A'|` and `|B₀| ≤ 2 |B'|`, quarter-pair span bounds `|I_A| ≤ 4 |A'|` and
-`|B₀| ≤ 2 |I_B|`, subset variance restriction, heavy-mode averaging, and slope-growth cap)
-is proved in pure-kernel Lean 4 (`ak25b_quarter_pair_range_bound`, `ak25b_slope_growth_cap`),
-while binding the §4 heavy-mode dichotomy strictly to the conditioned quintuple
-`(Q, A', B', I_A, I_B)` produced by Theorem 3.1 (avoiding spurious universal requantification
-over unrelated posets `Q` on `V`):
-1. (`stanley_and_modal_mass`, Stanley 1981 + AK25b Thm. 2.6) every `x : V` has log-concave rank
-   distribution with modal mass `≥ (2 * ε₀) ^ (K ^ 2)`;
-2. (`unidirectional_conditioning_and_section4`, AK25b Thms. 3.1–3.2 / §4 eqs. (15), (18)–(21))
-   every product-maximizing cross-incomparable pair `(A₀, B₀)` with `A₀.Nonempty` and
-   `|A₀| ≤ |B₀|` admits a reduced poset `Q`, genuine subsets `A' ⊆ A₀`, `B' ⊆ B₀` obeying
-   `|A₀| ≤ 2 |A'|` and `|B₀| ≤ 2 |B'|`, `Q`-incomparable spans `A' ⊆ I_A`, `B' ⊆ I_B` obeying
-   `|I_A| * |I_B| ≤ 4 * |A'| * |B'|`, subset variance conditioning
-   `(1/2) ∑_{x ∈ A'} Var_Q(x) ≤ ∑_{x ∈ A'} Var_P(x)`, and whenever `2 * akKML E < |B'|`, either
-   `80 * E * |I_A| ≤ |I_B|` forces every `x ∈ A'` to have all `Q`-rank probabilities `≤ 1 / E`,
-   or `|I_B| < 80 * E * |I_A|` supplies only two scalar consequences: a natural number `t`
-   with `#{x ∈ A' | some Q-rank probability of x exceeds 1 / E} ≤ 2 * akC E * t`, and a
-   rational sequence `r` with `r 0 ≥ 1 / 6000`,
+/-- Hypothesized explicit-constant quantitative range-cap premise motivated by Aires–Kahn
+(`arXiv:2510.26134v1`, `AK25b`, §§2–4) for a finite poset `P` of width `≤ K` and balance
+`≤ 1 / 2 - ε₀` at quantitative scale `E`. Note the scope boundary (consistent with
+`BARRIERS.md`): `arXiv:2510.26134v1` §§3–4 proves asymptotic $O(\cdot)/\Omega(\cdot)$ and
+sufficiently-large-constant conditioning results rather than these explicit numerical
+constants verbatim, and this structure records only the assumed quantitative consequences
+rather than formalizing AK25b's conditioning construction. In particular, field 2
+(`unidirectional_conditioning_and_section4`) asks only for an existential finite poset `Q`
+on `V` and finsets `(A', B', I_A, I_B)` obeying the listed subset, cardinality,
+`Q`-incomparability, variance-sum, and §4 scalar dichotomy properties; it imposes neither
+an extension relation from `P` nor an explicit conditioning event `R` (as disclosed in
+`BARRIERS.md`, in the active regime `E ≥ 1680 / ε₁` this makes field 2 logically equivalent
+to the conjectural maximum-pair cap `|B₀| ≤ 4 * akKML E`). Structuring the hypothesis into
+two fields isolates the pure-kernel conditional deductions (`ak25b_quarter_pair_range_bound`,
+`ak25b_slope_growth_cap`) while scoping the §4 dichotomy to the existentially chosen
+quintuple `(Q, A', B', I_A, I_B)` rather than universally quantifying over all posets on `V`:
+1. (`stanley_and_modal_mass`, motivated by Stanley 1981 + AK25b Thm. 2.6) every `x : V` has
+   log-concave rank distribution with modal mass `≥ (2 * ε₀) ^ (K ^ 2)`;
+2. (`unidirectional_conditioning_and_section4`, motivated by AK25b Thms. 3.1–3.2 / §4
+   eqs. (15), (18)–(21)) every product-maximizing cross-incomparable pair `(A₀, B₀)` with
+   `A₀.Nonempty` and `|A₀| ≤ |B₀|` admits an existential finite poset `Q` on `V` (not
+   constrained to extend `P` or arise from a conditioning event), subsets `A' ⊆ A₀`,
+   `B' ⊆ B₀` obeying `|A₀| ≤ 2 |A'|` and `|B₀| ≤ 2 |B'|`, `Q`-incomparable spans `A' ⊆ I_A`,
+   `B' ⊆ I_B` obeying `|I_A| * |I_B| ≤ 4 * |A'| * |B'|`, the variance-sum inequality
+   `(1/2) ∑_{x ∈ A'} Var_Q(x) ≤ ∑_{x ∈ A'} Var_P(x)`, and whenever `2 * akKML E < |B'|`,
+   either `80 * E * |I_A| ≤ |I_B|` forces every `x ∈ A'` to have all `Q`-rank probabilities
+   `≤ 1 / E`, or `|I_B| < 80 * E * |I_A|` supplies only two scalar consequences: a natural
+   number `t` with `#{x ∈ A' | some Q-rank probability of x exceeds 1 / E} ≤ 2 * akC E * t`,
+   and a rational sequence `r` with `r 0 ≥ 1 / 6000`,
    `r (k + 1) ≥ (1 + 1 / (4 * akKBL2 E + 5)) * r k` for `k + 2 < t`, and `r k < 3 * E` for
    `k + 1 < t`.
-In AK25b §4 these consequences come from a maximal separated covering of heavy modes with
-stepwise slope growth; that covering, its maximality and its separation are neither defined
-nor verified in Lean 4. The hypothesis assumes only the cardinality inequality and the
-sequence bounds displayed above. -/
+In AK25b §4 the cited argument derives such consequences from a conditioning event and a
+maximal separated covering of heavy modes with stepwise slope growth; neither that
+conditioning event nor that covering is defined or verified in Lean 4. The hypothesis
+assumes only the existential witness and the cardinality, variance-sum, and sequence bounds
+displayed above. -/
 structure AK25bQuantitativeHyp {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (K : ℕ) (ε₀ : ℚ) (E : ℕ) : Prop where
   stanley_and_modal_mass :
@@ -2235,7 +2249,7 @@ calibrated variance parameters `0 < ε₁ ≤ 1` (`ε₁ : ℚ`) and `E : ℕ` w
 nonemptiness `A₀.Nonempty`, cardinality order `|A₀| ≤ |B₀|`, subset and exact integer half-size
 guards `A' ⊆ A₀`, `|A₀| ≤ 2 |A'|`, `|B₀| ≤ 2 |B'|`, span enclosure `B' ⊆ I_B`, `(1/4)`-pair bound
 `|I_A| * |I_B| ≤ 4 * |A'| * |B'|`, per-element variance bound `∀ x ∈ A₀, Var_P(x) ≤ 603 / ε₁²`,
-conditioning variance bound `(1/2) ∑_{x ∈ A'} Var_Q(x) ≤ ∑_{x ∈ A'} Var_P(x)`, and the §4
+variance-sum bound `(1/2) ∑_{x ∈ A'} Var_Q(x) ≤ ∑_{x ∈ A'} Var_P(x)`, and the §4
 heavy-mode dichotomy triggered when `2 * akKML E < |B'|`, proves in pure-kernel Lean 4:
 `A'.Nonempty`, `B'.Nonempty`, `|I_A| ≤ 4 |A'|`, `|B₀| ≤ 2 |I_B|`, and `|B₀| ≤ 4 * akKML E`.
 (In `ak25b_quantitative_range_bridge`, the enclosing `AK25bQuantitativeHyp` witness additionally
