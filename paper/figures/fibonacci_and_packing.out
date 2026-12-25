@@ -1,0 +1,5 @@
+figure: fibonacci_and_packing.png
+dpi: 300
+f14_boundary: 233/610
+f14_center: 169/610
+packing_sufficient_k1_to_7: [2, 3, 4, 6, 10, 17, 29]

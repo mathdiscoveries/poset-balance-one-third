@@ -1,0 +1,7 @@
+figure: fiber_and_tower_bounds.png
+dpi: 300
+d7_log10_acpp: -22.753341
+d7_log10_star: -7.222772
+d7_log10_dagger: -6.939652
+ratio_range_d7_to_d10: 1.91920x to 2.63139x (outward-rounded enclosure [1.9, 2.7]x)
+tower_exponents_p: acpp_v1_eq15=64.46, prop5=79, thm7_1_700=66, thm7_1e-5_cert=65
