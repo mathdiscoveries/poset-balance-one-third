@@ -6,9 +6,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact zero-float computation suite for poset-balance-one-third D4. | Sections 1, 3, 6 | 5 s |
 | `paper/figures/make_fiber_and_tower_bounds.py` | Generate Figure 1: Intermediate fiber bounds and global tower cuts. | not named in the text | 1 s |
-| `paper/figures/make_fibonacci_and_packing.py` | Generate Figure 3: Fibonacci posets and contested-upset packing. | not named in the text | 1 s |
-| `paper/figures/make_hero_poset_balance_one_third.py` | Generate Page-1 panoramic hero graphic at 1:1 print scale (6.51 x 1.72 in). | not named in the text | 1 s |
-| `paper/figures/make_series_parallel_gap.py` | Generate Figure 2: Series-parallel gap and Beta-mode step envelope. | not named in the text | 1 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
