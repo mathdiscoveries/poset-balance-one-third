@@ -5,7 +5,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact zero-float computation suite for poset-balance-one-third D4. | Sections 1, 3, 6 | 5 s |
-| `paper/figures/make_fiber_and_tower_bounds.py` | Generate Figure 1: Intermediate fiber bounds and global tower cuts. | not named in the text | 1 s |
+| `paper/figures/make_fiber_and_tower_bounds.py` | Generate Figure 1: Intermediate fiber bounds and global tower cuts. | not named in the text | 2 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -20,7 +20,7 @@ Go to the folder of a program and start it there with `python3`. The programs wi
 These records are from earlier runs that were not repeated for this page: `compute.out`.
 They need Python 3 and matplotlib.
 
-These files belong to the edition 2026-12-18-v5 of the paper.
+These files belong to the edition 2026-12-26-v6 of the paper.
 
 ## Checksums
 
