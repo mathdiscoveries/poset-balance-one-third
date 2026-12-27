@@ -47,7 +47,7 @@ sources:
     location: "arXiv:2509.11549 (2025)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Large-width window estimates cited in ACPP (Sec. 5)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Large-width window estimates cited via ACPP Secs. 5.1–5.2 in (H2a) (Secs. 2, 5)."
   - title: "Variance vs. range for linear extensions, and balancing extensions in posets of bounded width"
     authors:
       - "M. Aires"
@@ -57,7 +57,7 @@ sources:
     location: "arXiv:2510.26134v1 (2025)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bounded-width concentration Theorem 1.6, Kahn-Saks-to-range Theorem 1.7, Theorem 2.6, Theorem 3.1, and Secs. 2-4 (Sec. 1, Cor. 6, Prop. 11, Secs. 3, 6)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bounded-width concentration Theorem 1.6, Kahn-Saks-to-range Theorem 1.7, Theorem 2.6, Theorem 3.1, and Secs. 2-4 (Sec. 1, Cor. 6, Prop. 11, Secs. 2, 3, 5)."
   - title: "Breaking the infinite barrier in the 1/3–2/3 conjecture"
     authors:
       - "M. Aires"
@@ -78,7 +78,7 @@ sources:
     location: "arXiv:2609.30895 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Qualitative Kahn–Saks limit delta(P) -> 1/2 as w(P) -> inf used in Proposition 11 (Sec. 1, Secs. 3, 5)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Qualitative Kahn–Saks limit delta(P) -> 1/2 as w(P) -> inf used in Proposition 11 (Secs. 1, 2, 3, 5)."
   - title: "Balance constants, majority cycles, and the gold partition conjecture through fourteen elements"
     authors:
       - "A. Gupta"
@@ -134,7 +134,7 @@ sources:
     location: "Order 25 (2008), 91–103"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Small-range D <= 6 theorem cited in Sec. 1 (Remark after Corollary 6) and Sec. 5."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Small-range D <= 6 theorem cited in Sec. 5."
   - title: "The worst balanced partially ordered sets—ladders with broken rungs"
     authors:
       - "M. Peczarski"
@@ -164,7 +164,7 @@ sources:
     location: "arXiv:2608.12678v2 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4.1 unweighted ideal inequality (resolving Kahn's ideal conjecture) packaged as standalone atomic HaqiIdealHyp, from which ACPP Lemma 5.5 (haqi_ideal_gap_bound) is derived by order duality in pure-kernel Lean 4 (Sec. 5)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4.1 unweighted ideal inequality (resolving Kahn's ideal conjecture) packaged as standalone atomic HaqiIdealHyp, from which ACPP Lemma 5.5 (haqi_ideal_gap_bound) is derived by order duality in pure-kernel Lean 4 (Secs. 2, 3, 5)."
   - title: "A sharp 8/21 balance gap for series-parallel posets, generating functions of Cov(2,2) series-parallel orders, and plane Hasse drawings of bounded degree"
     authors:
       - "N. Ma"
@@ -221,7 +221,7 @@ sources:
     location: "SIAM J. Discrete Math. 5 (1992), 467–474; Zbl 0777.06001"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Small-range D <= 5 baseline cited in Sec. 1 (Cor. 6) and Sec. 5."
+    note: "Background source (abstract/review checked). Small-range D <= 5 baseline cited in Sec. 5."
   - title: "Counting linear extension majority cycles in partially ordered sets on up to 13 elements"
     authors:
       - "K. De Loof"
@@ -252,7 +252,7 @@ sources:
     location: "Ars Combin. 36 (1993), 283–288"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Linear-extension majority cycles in interval orders (Sec. 6)."
+    note: "Background source (abstract/review checked). Linear-extension majority cycles in interval orders (Sec. 5)."
   - title: "A family of partially ordered sets with small balance constant"
     authors:
       - "E. Chen"
@@ -261,7 +261,7 @@ sources:
     location: "Electron. J. Combin. 25(4) (2018), #P4.43; arXiv:1709.05753"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Small-balance poset family context alongside Peczarski 2019 and Fibonacci posets (Sec. 6)."
+    note: "Background source (abstract/review checked). Small-balance poset family context alongside Peczarski 2019 and Fibonacci posets (Sec. 5)."
   - title: "Cycle-free cuts of mutual rank probability relations"
     authors:
       - "K. De Loof"
@@ -272,7 +272,7 @@ sources:
     location: "Kybernetika 50(5) (2014), 814–837"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Mutual-rank probability cut acyclicity context adjacent to Thm. 13 (Sec. 6)."
+    note: "Background source (abstract/review checked). Mutual-rank probability cut acyclicity context adjacent to Thm. 13 (Sec. 5)."
   - title: "Linear extension majority cycles in height-1 orders"
     authors:
       - "K. Ewacha"
@@ -283,7 +283,7 @@ sources:
     location: "Order 6(4) (1990), 313–318; Zbl 0708.06002"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Classical linear-extension majority-cycle results in height-1 orders (Sec. 6)."
+    note: "Background source (abstract/review checked). Classical linear-extension majority-cycle results in height-1 orders (Sec. 5)."
   - title: "Balance constants for Coxeter groups"
     authors:
       - "C. Gaetz"
@@ -293,7 +293,7 @@ sources:
     location: "Trans. Amer. Math. Soc. 376 (2023), 8973–9000; arXiv:2005.09719"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Coxeter-group generalization of balance constants (Sec. 6)."
+    note: "Background source (abstract/review checked). Coxeter-group generalization of balance constants (Sec. 5)."
   - title: "Linear extension majority cycles on partial orders"
     authors:
       - "W. V. Gehrlein"
@@ -303,7 +303,7 @@ sources:
     location: "Ann. Oper. Res. 23(1) (1990), 311–322; Zbl 0715.90008"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Classical linear-extension majority-cycle theory on finite partial orders (Sec. 6)."
+    note: "Background source (abstract/review checked). Classical linear-extension majority-cycle theory on finite partial orders (Sec. 5)."
   - title: "The geometry of logconcave functions and sampling algorithms"
     authors:
       - "L. Lovász"
@@ -323,7 +323,7 @@ sources:
     location: "Order 35(3) (2018), 581–596; arXiv:1706.04985"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Structured poset families satisfying 1/3-2/3 (Sec. 6)."
+    note: "Background source (abstract/review checked). Structured poset families satisfying 1/3-2/3 (Sec. 5)."
   - title: "The FKG inequality and some monotonicity properties of partial orders"
     authors:
       - "L. A. Shepp"
@@ -350,7 +350,7 @@ sources:
     location: "Discrete Appl. Math. 289 (2021), 539–544"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Greedy balanced pairs in finite N-free posets adjacent to Thm. 10 (Sec. 6)."
+    note: "Background source (abstract/review checked). Greedy balanced pairs in finite N-free posets adjacent to Thm. 10 (Sec. 5)."
   - title: "The recognition of series parallel digraphs"
     authors:
       - "J. Valdes"
@@ -361,7 +361,7 @@ sources:
     location: "SIAM J. Comput. 11(2) (1982), 298–313"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Induced N-free characterization of finite series-parallel posets (outside Lean 4, which quantifies over inductive ordinal/parallel-sum trees; Thm. 10, Sec. 2, Sec. 6)."
+    note: "Background source (abstract/review checked). Induced N-free characterization of finite series-parallel posets (outside Lean 4, which quantifies over inductive ordinal/parallel-sum trees; Thm. 10)."
   - title: "Sharp balance spectral gaps above 1/3: an unconditional sqrt(2/17) lower bound for width-2 posets and the exact third gap 2/5 for series-parallel posets"
     authors:
       - "N. Ma"
@@ -370,7 +370,7 @@ sources:
     location: "Zenodo (2026-11-30)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked; unrefereed and not verified here). Separate companion preprint claiming exclusion of series-parallel balances in (8/21, 2/5) (Sec. 6 Open Question 3)."
+    note: "Background source (abstract/review checked; unrefereed and not verified here). Separate companion preprint claiming exclusion of series-parallel balances in (8/21, 2/5) (Sec. 5 Open Question 3)."
   - title: "Complete classification of the delta=2/5 equality locus and exact fourth balance spectral gap delta_4=11/27 for finite series-parallel posets"
     authors:
       - "N. Ma"
@@ -379,7 +379,7 @@ sources:
     location: "Zenodo (2026-11-30)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked; unrefereed and not verified here). Separate companion preprint claiming the fourth series-parallel balance minimum is 11/27 attained by Q_1 (Sec. 6 Open Question 3)."
+    note: "Background source (abstract/review checked; unrefereed and not verified here). Separate companion preprint claiming the fourth series-parallel balance minimum is 11/27 attained by Q_1 (Sec. 5 Open Question 3)."
   - title: "Two combinatorial applications of the Aleksandrov-Fenchel inequalities"
     authors:
       - "R. P. Stanley"
@@ -465,7 +465,7 @@ sources:
     location: "Zenodo (2026-11-29)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked; unrefereed and not verified here). Companion preprint classifying the delta = 8/21 equality locus for finite series-parallel posets, overlapping the 8/21 gap context (Sec. 6)."
+    note: "Background source (abstract/review checked; unrefereed and not verified here). Companion preprint classifying the delta = 8/21 equality locus for finite series-parallel posets, overlapping the 8/21 gap context (Sec. 5)."
 
 related_formalizations:
   - id: "https://hexagonmath.org/abs/2612.03278v1"
@@ -486,16 +486,16 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud build VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel via lake build (covering the PosetBalance library, its Solution.lean re-export, and Challenge.lean) and the PosetBalance/Verify.lean implementation audit recorded in PosetBalance/receipt.json (which imports PosetBalance; Solution.lean is outside the receipt's input manifest, and Challenge.lean intentionally holds 89 Palomar Comparator proof placeholders; independent Palomar Comparator verification and automated editorial review are pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "Four external boundaries remain outside the Lean 4 kernel due to external literature not in Mathlib, explicit conditional hypotheses (ACPPExtremalTripleCoreHyp and AK25bQuantitativeHyp), or an external computational certificate (documented in BARRIERS.md): (1) Corollary 6's conditional external inputs (global_base_bft_tower_any_nonchain, cor6_large_width_{one_third,bft}, cor6_large_range_{one_third,bft}, and acpp_small_range_poset_bridge_any_nonchain wire every Corollary 6 clause inside pure-kernel Lean 4 for every finite non-chain poset P — including unique-minimum posets 1 oplus P_0 via the unconditionally proved unique-minimum stripping reduction min2Core_reduction, unconditional order-polytope deviation/window and Cauchy-Schwarz proofs in PosetBalance/OrderPolytope.lean, and pure-kernel order-duality derivation haqi_ideal_gap_bound — conditional on four cleanly separated external premises: the explicit_conditional_hypothesis hmin2-free BFT/ACPP classification ACPPExtremalTripleCoreHyp applied on min2Core P, the external_literature_not_in_mathlib hardened 4-field concrete order-polytope inequalities ACPPOrderPolytopeHyp P of ACPP Secs. 5.1-5.2, the external_literature_not_in_mathlib standalone HaqiIdealHyp V of Haqi 2026 arXiv:2608.12678v2 Thm. 4.1 unweighted form, and the explicit_conditional_hypothesis AK25bQuantitativeHyp noting its explicit numerical constants do not appear verbatim in arXiv:2510.26134v1 and Q is not constrained to extend P or an explicit event R), (2) Theorem 7's conditional external inputs (global_bft_tower_any_nonchain, global_bft_tower_1e5_any_nonchain, thm7_antichain_pair_balance_bound, thm7_tightened_large_width_{one_third,bft,1e5}, and thm7_tightened_large_range_{bft,1e5} wire every Theorem 7 clause inside pure-kernel Lean 4 for every finite non-chain poset P under the same cleanly separated premises ACPPOrderPolytopeHyp P, HaqiIdealHyp V, ACPPExtremalTripleCoreHyp (min2Core P), and AK25bQuantitativeHyp), (3) Proposition 11's external_literature_not_in_mathlib hypothesis KahnSaksRangeBound (Aires 2026 arXiv:2609.30895 and Aires-Kahn 2025 arXiv:2510.26134v1 Theorem 1.7), and (4) Proposition 16's empirical zero-float stdlib/AST-checked exact int/fractions.Fraction verification appendix outside the main-results denominator (0 floats, 0 complex, 0 ast.Div; not attempted in Lean 4; archived at https://mathdiscoveries.org/results/poset-balance-one-third)."
+  divergences: "Four external boundaries remain outside the Lean 4 kernel due to external literature not in Mathlib, explicit conditional hypotheses (ACPPExtremalTripleCoreHyp and AK25bQuantitativeHyp), or an external computational certificate (documented in BARRIERS.md): (1) Corollary 6's conditional external inputs (global_base_bft_tower_any_nonchain, cor6_large_width_{one_third,bft}, cor6_large_range_{one_third,bft}, and acpp_small_range_poset_bridge_any_nonchain wire every Corollary 6 clause inside pure-kernel Lean 4 for every finite non-chain poset P — including unique-minimum posets 1 oplus P_0 via the unconditionally proved unique-minimum stripping reduction min2Core_reduction, unconditional order-polytope deviation/window and Cauchy-Schwarz proofs in PosetBalance/OrderPolytope.lean, and pure-kernel order-duality derivation haqi_ideal_gap_bound — conditional on four cleanly separated external premises: the explicit_conditional_hypothesis hmin2-free BFT/ACPP classification ACPPExtremalTripleCoreHyp applied on min2Core P, the external_literature_not_in_mathlib hardened 4-field concrete order-polytope inequalities ACPPOrderPolytopeHyp P of ACPP Secs. 5.1-5.2, the external_literature_not_in_mathlib standalone HaqiIdealHyp V of Haqi 2026 arXiv:2608.12678v2 Thm. 4.1 unweighted form, and the explicit_conditional_hypothesis AK25bQuantitativeHyp noting its explicit numerical constants do not appear verbatim in arXiv:2510.26134v1 and Q is not constrained to extend P or an explicit event R), (2) Theorem 7's conditional external inputs (global_bft_tower_any_nonchain, global_bft_tower_1e5_any_nonchain, thm7_antichain_pair_balance_bound, thm7_tightened_large_width_{one_third,bft,1e5}, and thm7_tightened_large_range_{bft,1e5} wire every Theorem 7 clause inside pure-kernel Lean 4 for every finite non-chain poset P under the same cleanly separated premises ACPPOrderPolytopeHyp P, HaqiIdealHyp V, ACPPExtremalTripleCoreHyp (min2Core P), and AK25bQuantitativeHyp), (3) Proposition 11's external_literature_not_in_mathlib hypothesis KahnSaksRangeBound (Aires 2026 arXiv:2609.30895 and Aires-Kahn 2025 arXiv:2510.26134v1 Theorem 1.7), and (4) Proposition 16's empirical zero-float stdlib/AST-checked exact int/fractions.Fraction verification appendix outside the main-results denominator (0 floats, 0 complex, 0 ast.Div; not attempted in Lean 4; the program is reached through the result page https://mathdiscoveries.org/results/poset-balance-one-third)."
 
 review:
   status: agent-reviewed
@@ -515,11 +515,11 @@ alignment:
     - name: "acpp_sharpened_eta_bound"
       informal: "Theorem 4. Five-branch D >= 7 fiber envelope (real-valued, over Theorem11Case), proved unconditionally: delta > C_BFT + eta_D^* (its consequence for actual posets is Corollary 6, via acpp_small_range_poset_bridge_any_nonchain and conditional on ACPPExtremalTripleCoreHyp (min2Core P))."
     - name: "L_one_third_lt_pow"
-      informal: "Theorem 5 large-range 1/3 bound. L_{1/3} < 3^(13 K_{1/3}^2) and 13 K_{1/3}^2 < 6.51 * 10^26."
+      informal: "Proposition 5 large-range 1/3 bound. L_{1/3} < 3^(13 K_{1/3}^2) and 13 K_{1/3}^2 < 6.51 * 10^26."
     - name: "L_BFT_tower_bounds"
-      informal: "Theorem 5 range bracket. 2^(2^77) < 2^(14 K_BFT^2) < L_BFT < 2^(16 K_BFT^2) < 2^(2^78)."
+      informal: "Proposition 5 range bracket. 2^(2^77) < 2^(14 K_BFT^2) < L_BFT < 2^(16 K_BFT^2) < 2^(2^78)."
     - name: "eps_star_three_level_tower_and_refute_two_level"
-      informal: "Theorem 5 sandwich. 2^(-2^(2^80)) < 2^(-2^(2^79)) < eta_{L_BFT}^* < 2^(-2^80) < 2^(-80)."
+      informal: "Proposition 5 sandwich. 2^(-2^(2^80)) < 2^(-2^(2^79)) < eta_{L_BFT}^* < 2^(-2^80) < 2^(-80)."
     - name: "turan_karamata_chain_slot_bound"
       informal: "Theorem 7(1). For D >= 3, pi(P) <= D, x || y, and #(y < w < x) > 0, e(P) <= S^dagger(D) #(y < w < x) and r_D^dagger <= #(y < w < x)/e(P)."
     - name: "sDagger_strict_lt_totalSlotBound"
