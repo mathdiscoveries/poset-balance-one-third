@@ -1065,7 +1065,7 @@ def run_all(emit_json: bool = True) -> list[str]:
             )
             e.emit(
                 'eta7_gain_star_ceil', gain_star + 1,
-                note='Ceiling eta_7^*/eta_7^ACPP + 1',
+                note='Ceiling of eta_7^*/eta_7^ACPP (its floor + 1)',
             )
             e.check('mut_eta7_num_rejected', eta_star.numerator != 104)
             e.emit(
@@ -1092,7 +1092,7 @@ def run_all(emit_json: bool = True) -> list[str]:
             f'gain*={gain_star}, gainDag={gain_dag}'
         )
 
-    # 2. Tower thresholds (Theorem 5, Corollary 6, Theorem 7(2), Table 2)
+    # 2. Tower thresholds (Proposition 5, Corollary 6, Theorem 7(2), Table 2)
     g0_13_pow = (g0_base_num ** canopy_b_13, 7 ** canopy_b_13)
     g0_bft_pow = (g0_base_num ** canopy_b_bft, 7 ** canopy_b_bft)
     k_13 = ceil_2sqrt3_g0_over_tau(g0_13_pow[0], g0_13_pow[1], tau_13)
@@ -1158,7 +1158,7 @@ def run_all(emit_json: bool = True) -> list[str]:
         e.check(f'dag_conc_{lbl_d}', conc_hi < allow_conc)
 
     e.emit('k_13', k_13, note='Corollary 6 large-width 1/3 threshold')
-    e.emit('k_bft', k_bft, note='Theorem 5 / Corollary 6 large-width BFT threshold')
+    e.emit('k_bft', k_bft, note='Proposition 5 / Corollary 6 large-width BFT threshold')
     e.emit('k_13_dag', k_13_dag, note='Theorem 7(2) tightened 1/3 threshold')
     e.emit('k_bft_dag', k_bft_dag, note='Theorem 7(2) tightened BFT+1/700 threshold')
     e.emit('k_bft_1e5', k_bft_1e5, note='Theorem 7(2) tightened BFT+1e-5 threshold')
@@ -1189,7 +1189,7 @@ def run_all(emit_json: bool = True) -> list[str]:
     e.emit(
         'l13_exp_sci', l13_exp, tex=format_sci_tex(l13_exp),
         auxiliary=True,
-        note='Upper bound on 13 K_{1/3}^2 in scientific notation',
+        note='13 K_{1/3}^2 in scientific notation, rounded to the nearest',
     )
     # Tight upper 3-sig-fig bound for 13 K_{1/3}^2 (< 6.51e26)
     exp_l13 = len(str(l13_exp)) - 1
@@ -1460,7 +1460,7 @@ def run_all(emit_json: bool = True) -> list[str]:
     )
     e.emit_ratio(
         'sp_fourth_min', sp_bals[3].numerator, sp_bals[3].denominator, sep='/',
-        note='Exact fourth smallest SP balance 11/27 from n<=9 census',
+        note='Fourth smallest distinct positive SP balance, 11/27, in the n<=9 census',
     )
     ham_floors: list[int] = []
     for k_h in range(1, 8):

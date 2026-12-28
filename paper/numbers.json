@@ -5134,7 +5134,7 @@
     "eta7_gain_star_ceil": {
       "auxiliary": false,
       "key": "eta7_gain_star_ceil",
-      "note": "Ceiling eta_7^*/eta_7^ACPP + 1",
+      "note": "Ceiling of eta_7^*/eta_7^ACPP (its floor + 1)",
       "ratio": null,
       "raw": "3392883284985864",
       "tex": "3{,}392{,}883{,}284{,}985{,}864",
@@ -6007,7 +6007,7 @@
     "k_bft": {
       "auxiliary": false,
       "key": "k_bft",
-      "note": "Theorem 5 / Corollary 6 large-width BFT threshold",
+      "note": "Proposition 5 / Corollary 6 large-width BFT threshold",
       "ratio": null,
       "raw": "133588924745",
       "tex": "133{,}588{,}924{,}745",
@@ -6043,7 +6043,7 @@
     "l13_exp_sci": {
       "auxiliary": true,
       "key": "l13_exp_sci",
-      "note": "Upper bound on 13 K_{1/3}^2 in scientific notation",
+      "note": "13 K_{1/3}^2 in scientific notation, rounded to the nearest",
       "ratio": null,
       "raw": "650047079119144751568145492",
       "tex": "6.50 \\times 10^{26}",
@@ -6322,7 +6322,7 @@
     "sp_fourth_min": {
       "auxiliary": false,
       "key": "sp_fourth_min",
-      "note": "Exact fourth smallest SP balance 11/27 from n<=9 census",
+      "note": "Fourth smallest distinct positive SP balance, 11/27, in the n<=9 census",
       "ratio": "11/27",
       "raw": "11/27",
       "tex": "11/27",
