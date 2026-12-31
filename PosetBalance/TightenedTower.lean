@@ -3165,7 +3165,7 @@ inductive ACPPExtremalTripleHyp {V : Type u} [Fintype V] [DecidableEq V]
               |avgRank0 P (v k₂) - (k₂.val : ℚ)|)
       (hmin2 : 2 ≤ (minElems P).card)
 
-/-- **Theorem 1.1 & Theorem 7(1) End-to-End Finite-Poset Small-Range Bridge**:
+/-- **Corollary 6(1) & Theorem 7(1) End-to-End Finite-Poset Small-Range Bridge**:
 For any finite poset `P` of range $\pi(P) \le D$ ($D \ge 7$), if either $\delta(P) \ge \frac{1}{3}$
 or the explicit conditional ACPP extremal-configuration hypothesis `ACPPExtremalTripleHyp P` holds, then
 $\delta(P) > C_{\mathrm{BFT}} + \eta_D^\dagger$ and $\delta(P) > C_{\mathrm{BFT}} + \eta_D^\star$.

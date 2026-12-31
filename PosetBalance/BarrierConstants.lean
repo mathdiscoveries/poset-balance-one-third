@@ -17,7 +17,7 @@ import Mathlib.Tactic
 Pure-kernel formalization of the quantitative finite-barrier constants and inequalities.
 Generated and checked by AI systems.
 
-1. **Theorem 1.1 (`etaStar`, `caseD_quadratic_envelope`, `acpp_sharpened_eta_bound`)**:
+1. **Theorem 4 (`etaStar`, `caseD_quadratic_envelope`, `acpp_sharpened_eta_bound`)**:
    - Defines $\eta_D^\star = \frac{309}{2500 \, D(D + 2)(D + 1)^{D - 2}}$ and ACPP's baseline
      $\eta_D^{\mathrm{ACPP}} = \frac{1}{12 (D + 1)^{3(D + 1)}}$.
    - Evaluates $\eta_7^\star = \frac{103}{1{,}720{,}320{,}000}$ and certifies the exact improvement
@@ -27,7 +27,8 @@ Generated and checked by AI systems.
      and Case D bridge-rigid $M \ge \frac{1}{D + 1}$) in both exact `ℚ` arithmetic and `ℝ`
      ($C_{\mathrm{BFT}} = \frac{5 - \sqrt{5}}{10}$) that the guaranteed balance strictly exceeds
      $C_{\mathrm{BFT}} + \eta_D^\star$.
-2. **Theorem 1.2 (`K_one_third`, `K_BFT`, `log_concave_variance_bound`, `L_one_third`, `L_BFT`)**:
+2. **Proposition 5 and the constants of Corollary 6 (`K_one_third`, `K_BFT`,
+   `log_concave_variance_bound`, `L_one_third`, `L_BFT`)**:
    - Certifies the exact large-width canopy thresholds $K_{1/3} = 7{,}071{,}323{,}883{,}878$ and
      $K_{\mathrm{BFT}} = 133{,}588{,}924{,}745$ (including exact `ℝ` ceiling characterizations and
      all rational canopy inequalities).
@@ -39,6 +40,12 @@ Generated and checked by AI systems.
      three-level tower bracket $2^{2^{77}} < 2^{14 K_{\mathrm{BFT}}^2} < L_{\mathrm{BFT}} <
      2^{16 K_{\mathrm{BFT}}^2} < 2^{2^{78}}$, whence
      $2^{-2^{2^{80}}} < 2^{-2^{2^{79}}} < \eta_{L_{\mathrm{BFT}}}^\star < 2^{-2^{80}} < 2^{-80}$.
+
+Theorem numbers are those of the companion paper. Some Lean names keep the numbers of an earlier
+draft: `Theorem11Case` and the sections `Theorem11Constants` and `Theorem11Envelope` (earlier
+Theorem 1.1) belong to Theorem 4, `Theorem11CaseDagger` in `TightenedTowerKaramata.lean` belongs to
+Theorem 7(1), and the section `Theorem12Barriers` (earlier Theorem 1.2) belongs to Proposition 5 and
+Corollary 6.
 -/
 
 @[expose] public section
@@ -51,7 +58,7 @@ section Theorem11Constants
 def rOneNbhd (D : ℕ) : ℚ :=
   1 / (totalSlotBound D : ℚ)
 
-/-- Sharpened Theorem 1.1 balance excess $\eta_D^\star = \frac{309}{2500 \, D(D + 2)(D + 1)^{D - 2}} \in \mathbb{Q}$. -/
+/-- Sharpened balance excess of Theorem 4, $\eta_D^\star = \frac{309}{2500 \, D(D + 2)(D + 1)^{D - 2}} \in \mathbb{Q}$. -/
 def etaStar (D : ℕ) : ℚ :=
   309 / (2500 * (totalSlotBound D : ℚ))
 
@@ -157,7 +164,7 @@ end Theorem11Constants
 
 section Theorem11Envelope
 
-/-- Exact Case-D quadratic polynomial $Q(R, S) = 5S^2 - 2(5 - R)S + (4 - R^2)$ from Lemma 1.1c. -/
+/-- Exact Case-D quadratic polynomial $Q(R, S) = 5S^2 - 2(5 - R)S + (4 - R^2)$ of branch (D1) of Theorem 4. -/
 def caseDQuad (R S : ℚ) : ℚ :=
   5 * S ^ 2 - 2 * (5 - R) * S + (4 - R ^ 2)
 
@@ -190,7 +197,7 @@ theorem exceedsCBFTPlusRat_imp_real {δ η : ℚ} (h : ExceedsCBFTPlusRat δ η)
     push_cast at hlt_sqrt
     linarith
 
-/-- **Exact Case-D Quadratic Envelope (`caseD_quadratic_envelope_rat` — Lemma 1.1c)**:
+/-- **Exact Case-D Quadratic Envelope (`caseD_quadratic_envelope_rat` — Theorem 4, branch (D1))**:
 For all $D \ge 7$ and all $R, S \in \mathbb{Q}$ with $r_D \le R \le 1$, $S < \frac{4}{5}$, and
 $5S^2 - 2(5 - R)S + (4 - R^2) \le 0$, $S / 2$ strictly exceeds $C_{\mathrm{BFT}} + \eta_D^\star$. -/
 theorem caseD_quadratic_envelope_rat (D : ℕ) (hD : 7 ≤ D) {R S : ℚ}
@@ -314,8 +321,8 @@ theorem caseD_quadratic_envelope_rat (D : ℕ) (hD : 7 ≤ D) {R S : ℚ}
       pow_lt_pow_left₀ hw_lt (le_of_lt hw_pos) (by decide)
     exact ⟨hw_pos, lt_trans hpow_lt hsq_lo⟩
 
-/-- Real corollary of Lemma 1.1c: $C_{\mathrm{BFT}} + \eta_D^\star < S / 2$ for all $D \ge 7$ and
-$R \in [r_D, 1]$. -/
+/-- Real corollary of `caseD_quadratic_envelope_rat` (Theorem 4, branch (D1)): under the same
+hypotheses on $D$, $R$ and $S$, $C_{\mathrm{BFT}} + \eta_D^\star < S / 2$. -/
 theorem caseD_quadratic_envelope (D : ℕ) (hD : 7 ≤ D) {R S : ℚ}
     (hR_lo : rOneNbhd D ≤ R) (hR_hi : R ≤ 1)
     (hS_hi : S < 4 / 5) (hquad : caseDQuad R S ≤ 0) :
@@ -413,11 +420,13 @@ end Theorem11Envelope
 
 section Theorem12Barriers
 
-/-- Explicit large-width threshold $K_{1/3} = 7{,}071{,}323{,}883{,}878$ (`Theorem 1.2(1)`):
+/-- Explicit large-width threshold $K_{1/3} = 7{,}071{,}323{,}883{,}878$ (Corollary 6(2)):
+under `ACPPOrderPolytopeHyp P` and `HaqiIdealHyp V`, `cor6_large_width_one_third` proves
 $w(P) > K_{1/3} \implies \delta(P) > \frac{1}{3}$. -/
 def K_one_third : ℕ := 7071323883878
 
-/-- Explicit large-width BFT threshold $K_{\mathrm{BFT}} = 133{,}588{,}924{,}745$ (`Theorem 1.2(1)`):
+/-- Explicit large-width BFT threshold $K_{\mathrm{BFT}} = 133{,}588{,}924{,}745$ (Corollary 6(2)):
+under `ACPPOrderPolytopeHyp P` and `HaqiIdealHyp V`, `cor6_large_width_bft` proves
 $w(P) > K_{\mathrm{BFT}} \implies \delta(P) > C_{\mathrm{BFT}} + \frac{1}{700}$. -/
 def K_BFT : ℕ := 133588924745
 
@@ -493,7 +502,7 @@ theorem large_width_canopy_certificates :
   unfold invELo cBFTHi sqrt5Lo sqrt3Hi
   norm_num
 
-/-- **Per-Element Log-Concave Variance Bound (`Theorem 1.2` / `AK25b` quantitative variance)**:
+/-- **Per-Element Log-Concave Variance Bound (Corollary 6(3) / `AK25b` quantitative variance)**:
 For any $0 < \varepsilon_1 \le q \le 1$ and any rational $r_0 \ge 0$ satisfying
 $r_0 \le \frac{2}{q} + 1$ (in particular, $r_0 = \lceil 2 / q \rceil$),
 $r_0^2 + 22 q r_0^3 \le 67 r_0^2 \le \frac{603}{q^2} \le \frac{603}{\varepsilon_1^2}$. -/
@@ -692,7 +701,7 @@ private theorem L_one_third_lt_pow_aux (K2 : ℕ)
         Nat.mul_lt_mul_of_pos_right hpref (pow_pos (by decide) _)
     _ = 3 ^ (13 * K2) := by rw [← pow_add]; congr 1; ring
 
-/-- **Theorem 1.2(2) Large-Range $\frac{1}{3}$ Barrier Bound**:
+/-- **Proposition 5 / Corollary 6(3) Large-Range $\frac{1}{3}$ Barrier Bound**:
 $L_{1/3} < 3^{13 K_{1/3}^2}$ and $13 K_{1/3}^2 < 6.51 \times 10^{26}$. -/
 theorem L_one_third_lt_pow :
     L_one_third < 3 ^ (13 * K_one_third ^ 2) ∧
@@ -808,7 +817,7 @@ private theorem L_BFT_tower_bounds_aux (K2 e77 e78 : ℕ)
       _ < 2 ^ (16 * K2) := Nat.pow_lt_pow_right (by decide) (by omega)
   exact ⟨hpow77, lt_trans hE12_gt hL_gt_E12, hL_lt, hpow78⟩
 
-/-- **Theorem 1.2(3) Certified Three-Level Tower Bounds on $L_{\mathrm{BFT}}$**:
+/-- **Proposition 5 Certified Three-Level Tower Bounds on $L_{\mathrm{BFT}}$**:
 $2^{2^{77}} < 2^{14 K_{\mathrm{BFT}}^2} < L_{\mathrm{BFT}} < 2^{16 K_{\mathrm{BFT}}^2} < 2^{2^{78}}$. -/
 theorem L_BFT_tower_bounds :
     2 ^ (2 ^ 77) < 2 ^ (14 * K_BFT ^ 2) ∧
@@ -902,7 +911,7 @@ private theorem eps_star_tower_aux (L e77 e78 e79 e80 : ℕ)
     linarith
   · exact one_div_lt_one_div_of_lt hp_plain80 (pow_lt_pow_right₀ (by norm_num) h80_lt_e80)
 
-/-- **Theorem 1.2(3) Certified Three-Level Unconditional Constant $\varepsilon_\star := \eta_{L_{\mathrm{BFT}}}^\star$
+/-- **Proposition 5 Certified Three-Level Unconditional Constant $\varepsilon_\star := \eta_{L_{\mathrm{BFT}}}^\star$
 (Proving $2^{-2^{2^{79}}} < \eta_{L_{\mathrm{BFT}}}^\star$ while Refuting Two-Level $2^{-2^{80}}$ & $2^{-80}$)**:
 1. $(1 : \mathbb{Q}) / 2^{2^{2^{80}}} < (1 : \mathbb{Q}) / 2^{2^{2^{79}}} < \eta_{L_{\mathrm{BFT}}}^\star$;
 2. $\eta_{L_{\mathrm{BFT}}}^\star < (1 : \mathbb{Q}) / 2^{2^{80}} < (1 : \mathbb{Q}) / 2^{80}$. -/
@@ -919,7 +928,7 @@ theorem eps_star_three_level_tower_and_refute_two_level :
 
 end Theorem12Barriers
 
-/-! ## Explicit Quantitative AK25b Range Bridge (Theorem 1.2 / Corollary 6(3)) -/
+/-! ## Explicit Quantitative AK25b Range Bridge (Corollary 6(3)) -/
 
 section QuantitativeAK25bBridge
 
@@ -1506,7 +1515,7 @@ private theorem exists_nat_ceil_rat {q : ℚ} (hq : 0 < q) :
   rw [hsub] at hr_lt
   exact ⟨r, hr_pos, hr_ge, by linarith⟩
 
-/-- **Theorem 1.2 / AK25b Quantitative Rank-Tail Variance Bound (Coefficient `22`)**:
+/-- **Corollary 6(3) / AK25b Quantitative Rank-Tail Variance Bound (Coefficient `22`)**:
 For any finite poset `P`, vertex `x`, and mode `m` of a log-concave rank distribution
 `IsLogConcaveSeq (rankProb P x)` with `0 < ε₁ ≤ q := rankProb P x m`, the exported
 theorem guarantees the existence of a natural number `r₀ ≥ 1` satisfying `2 ≤ q * r₀`,
@@ -1643,7 +1652,7 @@ theorem rankVar_le_of_logConcave_mode {V : Type u} [Fintype V] [DecidableEq V]
   exact ⟨r₀, hr₀_pos, h2_le, hr₀_le, hvar_22, le_trans hvar_22 h67,
     le_trans (le_trans hvar_22 h67) (le_trans h603q h603e)⟩
 
-/-- **Theorem 1.2 / AK25b Quantitative Chebyshev Anti-Concentration Lower Bound**:
+/-- **Corollary 6(3) / AK25b Quantitative Chebyshev Anti-Concentration Lower Bound**:
 For any finite poset `P`, vertex `x`, and $0 < \varepsilon_2 \le \frac{1}{12}$, if
 $\mathbb{P}_P[\sigma(x) = k] \le \varepsilon_2$ for all ranks $k$, then
 $\operatorname{Var}_P(\sigma(x)) > \frac{1}{288 \, \varepsilon_2^2}$. -/
@@ -1930,7 +1939,7 @@ private theorem rat_pow_le_one {a : ℚ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
     calc a ^ k * a ≤ 1 * 1 := mul_le_mul (rat_pow_le_one ha0 ha1 k) ha1 ha0 zero_le_one
       _ = 1 := one_mul 1
 
-/-- **Theorem 1.2 / AK25b §4 Quantitative Constants, Doubling-Epoch Cap `t < akTUpper E`, and Monotonicity**:
+/-- **Corollary 6(3) / AK25b §4 Quantitative Constants, Doubling-Epoch Cap `t < akTUpper E`, and Monotonicity**:
 For every integer $E \ge 1$ (with $B = 8E$):
 1. $\frac{4B(4B - 1)}{(4B + 1)^2} > 1 - \frac{1}{B}$ and $(1 - 1/B)^B \ge \frac{1}{4}$;
 2. $\frac{4}{B} \le \frac{1}{2E}$ and $\frac{4 s_0}{2^{k_0}} \le \frac{1}{4E}$;
@@ -2370,7 +2379,7 @@ theorem ak25b_quarter_pair_range_bound {V : Type u} [Fintype V] [DecidableEq V]
     have ht_gt : 2 * akTUpper E < t := Nat.lt_of_mul_lt_mul_left ht_gt_mul
     omega
 
-/-- **Theorem 1.2 / Corollary 6(3) Explicit Quantitative AK25b Range Bridge**:
+/-- **Corollary 6(3) Explicit Quantitative AK25b Range Bridge**:
 Under the hypothesized quantitative instantiation `AK25bQuantitativeHyp P K ε₀ E` of AK25b
 (`arXiv:2510.26134v1`, §§2–4), every finite poset `P` with width `w(P) ≤ K` and balance
 `δ(P) ≤ 1 / 2 - ε₀` (`0 < ε₀ ≤ 1 / 2`) satisfies `incompDeg P v ≤ akRangeL E` for every

@@ -558,7 +558,7 @@ theorem extCount_parallelSum (P : FinPoset V₁) (Q : FinPoset V₂) :
           · exact Subtype.ext hR
       right_inv := fun σ => Subtype.ext (parallelShuffle_extract σ.val) }
 
-/-- **Proposition 2.1 on Parallel Sums (`pairBefore_parallelSum_inl`)**:
+/-- **Proposition 8 on Parallel Sums (`pairBefore_parallelSum_inl`)**:
 In $P + Q$, internal ordering on $P$ is independent of the shuffle slots and of $Q$:
 `pairBefore (P.parallelSum Q) (inl x) (inl y) = choose (|P| + |Q|) |P| * pairBefore P x y * extCount Q`. -/
 theorem pairBefore_parallelSum_inl (P : FinPoset V₁) (Q : FinPoset V₂) (x y : V₁) :
@@ -632,7 +632,7 @@ theorem pairBefore_parallelSum_inl (P : FinPoset V₁) (Q : FinPoset V₂) (x y 
           parallelExtractRight_orderIso, parallelExtractRight_orderIso]
         exact hσ_le (Sum.inr a) (Sum.inr b) hab)
 
-/-- **Proposition 2.1 (`pairBalance_parallelSum_inl`)**:
+/-- **Proposition 8 (`pairBalance_parallelSum_inl`)**:
 Internal pair balances of $P$ are preserved identically inside $P + Q$. -/
 theorem pairBalance_parallelSum_inl (P : FinPoset V₁) (Q : FinPoset V₂) (x y : V₁) :
     pairBalance (P.parallelSum Q) (Sum.inl x) (Sum.inl y) = pairBalance P x y := by
@@ -823,7 +823,7 @@ theorem choose_succ_succ_mul (n k : ℕ) :
         _ = (n + 1) * (n + 1).choose (k + 1) + (n + 1).choose (k + 1) := by rw [← hc2]
         _ = (n + 1 + 1) * (n + 1).choose (k + 1) := by ring
 
-/-- **Central Binomial Induction (`Theorem 2.2` Step (i))**:
+/-- **Central Binomial Induction (central binomial step of Lemma 9)**:
 For **all** $m \ge 0$, $\binom{2m}{m}^2 (3m + 1) \le 16^m$. -/
 theorem central_binom_sq_bound (m : ℕ) :
     (2 * m).choose m ^ 2 * (3 * m + 1) ≤ 16 ^ m := by
@@ -913,7 +913,7 @@ theorem betaMode_even_sq_bound (m : ℕ) (hm : 1 ≤ m) :
   rw [hlhs, div_le_one h16_pos]
   simpa using hcb
 
-/-- **Theorem 2.2 Step (ii) (Odd-Order Mode Reduction)**:
+/-- **Odd-Order Mode Reduction (parity step of Lemma 9)**:
 For all $m \ge 1$, $g_{2m + 1}(m) \le g_{2m}(m)$ because
 $g_{2m + 1}(m) / g_{2m}(m) = \bigl(\frac{4m(m + 1)}{(2m + 1)^2}\bigr)^m < 1$. -/
 theorem betaMode_odd_le_even (m : ℕ) (hm : 1 ≤ m) :
@@ -1114,7 +1114,7 @@ theorem one_add_inv_pow_lt_succ {k j : ℕ} (hk : 1 ≤ k) (hj : 1 ≤ j) :
     simpa [hjM] using hanti_iter (M - j)
   exact lt_of_le_of_lt h1 (lt_of_lt_of_le h2 h3)
 
-/-- **Off-Center Beta-Mode Ratio (`Theorem 2.2` Step (iii))**:
+/-- **Off-Center Beta-Mode Ratio (window step of Lemma 9)**:
 For $2 \le r$ and $2 r \le n$, $(r - 1) \, g_n(r - 1) \le r \, g_n(r)$. -/
 theorem betaMode_step_ratio {n r : ℕ} (hr2 : 2 ≤ r) (hrn : 2 * r ≤ n) :
     ((r - 1 : ℕ) : ℚ) * betaMode n (r - 1) ≤ (r : ℚ) * betaMode n r := by
@@ -1212,7 +1212,7 @@ theorem betaMode_telescope_le_mid {n r : ℕ} (hr1 : 1 ≤ r) (hrm : r ≤ n / 2
   have hr_eq : n / 2 - (n / 2 - r) = r := by omega
   rwa [hr_eq] at h
 
-/-- **3-Step Off-Center Window Bound (`Theorem 2.2` Step (iii))**:
+/-- **3-Step Off-Center Window Bound (window step of Lemma 9)**:
 For all $n \ge 8$ and all $r$ with $\lfloor n / 2 \rfloor - 3 \le r$ and
 $n - r \ge \lfloor n / 2 \rfloor - 3$,
 $(\lfloor n / 2 \rfloor - 3) \, g_n(r) \le \lfloor n / 2 \rfloor \, g_n(\lfloor n / 2 \rfloor)$. -/
@@ -1229,11 +1229,11 @@ theorem betaMode_window_le {n r : ℕ} (hn : 8 ≤ n)
       mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hr_hi) (betaMode_nonneg n (n - r))
     exact le_trans h1 (betaMode_telescope_le_mid (by omega) hnr_le)
 
-/-- Exact constant check $70^2 = 4900 < 7371 = 81 \times 91$ closing `Theorem 2.2` Step (iv) for $a \ge 61$. -/
+/-- Exact constant check $70^2 = 4900 < 7371 = 81 \times 91$ closing the case $a \ge 61$ of Lemma 9. -/
 theorem beta_analytic_constant_4900_lt_7371 : 70 ^ 2 < 81 * 91 ∧ 70 ^ 2 = 4900 ∧ 81 * 91 = 7371 := by
   norm_num
 
-/-- **Analytic $a \ge 61$ Beta-Mode Bound (`Theorem 2.2` Step (iv))**:
+/-- **Analytic $a \ge 61$ Beta-Mode Bound (case $a \ge 61$ of Lemma 9)**:
 For all $a \ge 61$, $b \ge a$, and $r$ in the mid-rank window of $n = a - 1$,
 $7 a \, g_{a - 1}(r) < b + 1$. -/
 theorem analytic_beta_mode_bound_ge_61 {a b r : ℕ}
@@ -1440,7 +1440,7 @@ theorem stage1_beta_mode_bound_4_to_60 {a b i : ℕ}
   rw [hrhs_q] at hq
   exact le_of_mul_le_mul_right hq hpos_den
 
-/-- **Unified All-$a \ge 4$, All-$b \ge \max(a, 31)$ Beta-Mode Bound (`Theorem 2.2`)**:
+/-- **Unified All-$a \ge 4$, All-$b \ge \max(a, 31)$ Beta-Mode Bound (Lemma 9)**:
 Combines exact integer verification on $4 \le a \le 60$ with the analytic central-binomial +
 Euler-Bernoulli bound on $a \ge 61$. -/
 theorem all_a_ge_4_beta_mode_bound {a b i : ℕ}
@@ -1463,7 +1463,7 @@ theorem all_a_ge_4_beta_mode_bound {a b i : ℕ}
       omega
     exact le_of_lt (analytic_beta_mode_bound_ge_61 ha61 hab hlo1 hhi1 hle1)
 
-/-- **Base Case $a = 1$ (`Theorem 2.2` Singleton + $\mathcal{T}$ Height Gap)**:
+/-- **Base Case $a = 1$ (Theorem 10 Singleton + $\mathcal{T}$ Height Gap)**:
 When $|h - \frac{b + 1}{2}| \le \frac{5}{6}$:
 1. For all $b \ge 7$, $\min(\frac{h}{b + 1}, 1 - \frac{h}{b + 1}) \ge \frac{19}{48} > \frac{8}{21}$;
 2. At $b = 6$, $\min(\frac{h}{7}, 1 - \frac{h}{7}) \ge \frac{8}{21}$, with equality at $h = \frac{8}{3}$
@@ -1490,7 +1490,7 @@ theorem case_a1_singleton_gap_bound :
     rw [le_min_iff]
     constructor <;> linarith
 
-/-- **Base Cases $a = 2, 3$ (`Theorem 2.2` Shuffle Step Bounds)**:
+/-- **Base Cases $a = 2, 3$ (Theorem 10 Shuffle Step Bounds)**:
 - At $a = 2$, $\frac{2(b + 1 - j)}{(b + 1)(b + 2)} < \frac{1}{7}$ for all $b \ge 13$ and $0 \le j \le b$;
 - At $a = 3$, $\frac{6(j + 1)(b + 1 - j)}{(b + 1)(b + 2)(b + 3)} < \frac{1}{7}$ for all $b \ge 10$ and $0 \le j \le b$. -/
 theorem case_a2_a3_chain_step_bounds :

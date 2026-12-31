@@ -19,7 +19,7 @@ Pure-kernel formalization of contested-upset packing, chordless majority-cycle e
 $3$-chain-cover $4$-cycle obstruction, and exact Fibonacci poset balance.
 Generated and checked by AI systems.
 
-1. **Theorem 2.3 (Hamming $1$-Ball & Contested-Upset Packing + Peczarski $1$-Slave Bound)**:
+1. **Theorem 12 (Hamming $1$-Ball & Contested-Upset Packing + Peczarski $1$-Slave Bound)**:
    - `hammingBall1` and `hamming_one_ball_packing_bound`: for any subset
      $M \subseteq (\mathrm{Fin}(k + 1) \to \mathrm{Bool})$ with pairwise disjoint Hamming $1$-balls,
      $(k + 2) \, |M| \le 2^{k + 1}$.
@@ -30,7 +30,9 @@ Generated and checked by AI systems.
    - `pairBefore_le_two_mul_of_slaveSet_card_le_one` and `one_slave_pair_balance_ge_one_third`:
      genuine linear-extension involution/3-cycle proof of Peczarski's $1$-slave lemma on any finite
      poset $P$, combined with `contestedMin` to prove `contested_upset_packing_theorem`.
-2. **Theorem 3.1 (Gupta Open Question 4: Chordless Dominance Cycles & Width-$3$ $4$-Cycle Obstruction)**:
+2. **Theorems 13 and 14 (Chordless Dominance Cycles & Width-$3$ $4$-Cycle Obstruction)**, partial
+   results towards Question 14 of Gupta (`arXiv:2607.23926v2`), which asks whether $\mathrm{D}(P)$ and
+   $\mathrm{D}_{\mathrm{inc}}(P)$ have the same cycle spectrum for every finite poset $P$:
    - `majFull` ($\mathrm{D}(P)$) and `majInc` ($\mathrm{D}_{\mathrm{inc}}(P)$), comparable-edge chord
      shortcuts `majFull_trans_lt` and `lt_trans_majFull`.
    - `chordlessCycle_majInc_iff_majFull`: exact equivalence of chordless directed cycles between
@@ -39,7 +41,7 @@ Generated and checked by AI systems.
      `exists_directedCycle_majInc_iff_majFull`.
    - `no_four_cycle_majInc_of_three_chain_cover`: any poset covered by at most $3$ chains forbids
      directed $4$-cycles in $\mathrm{D}_{\mathrm{inc}}(P)$.
-3. **Theorem 3.2 (All-$n$ Fibonacci Poset $F_n$ & Vajda–Lucas Identity)**:
+3. **Theorem 15 (All-$n$ Fibonacci Poset $F_n$ & Vajda–Lucas Identity)**:
    - Inductive proof for **all $n$ and $i$** (`2 * i + 2 ≤ n`) of the exact Vajda–Lucas identity
      $5 F_{i + 1} F_{n - 1 - i} = L_n - (-1)^{i + 1} L_{n - 2 - 2i}$ (`vajda_lucas_identity`) and
      strict interior inequality $F_{i + 1} F_{n - 1 - i} < F_{n - 1}$ for $1 \le i \le n - 3$.
@@ -92,7 +94,7 @@ theorem card_hammingBall1 (k : ℕ) (x : Fin (k + 1) → Bool) :
   rw [Finset.card_insert_of_notMem hx_not,
     Finset.card_image_of_injective _ (flipBit_injective x), Finset.card_univ, Fintype.card_fin]
 
-/-- **Hamming $1$-Ball Disjointness Bound (`Theorem 2.3` Cube Form)**:
+/-- **Hamming $1$-Ball Disjointness Bound (`Theorem 12` Cube Form)**:
 Every subset $M \subseteq (\mathrm{Fin}(k + 1) \to \mathrm{Bool})$ whose closed Hamming $1$-balls are
 pairwise disjoint satisfies $(k + 2) \, |M| \le 2^{k + 1}$. -/
 theorem hamming_one_ball_packing_bound (k : ℕ) (M : Finset (Fin (k + 1) → Bool))
@@ -155,7 +157,7 @@ theorem card_upBall1 {α : Type*} [DecidableEq α] {C A : Finset α} (hsub : A �
   rw [Finset.card_insert_of_notMem hnot, Finset.card_image_of_injOn hinj,
     Finset.card_sdiff, Finset.inter_eq_left.mpr hsub]
 
-/-- **Directed Two-Ball Contested-Upset Packing Bound (`Theorem 2.3` Core)**:
+/-- **Directed Two-Ball Contested-Upset Packing Bound (`Theorem 12` Core)**:
 In $2^C$, any family $\mathcal{F} \subseteq 2^C$ such that every pair of distinct $A, B \in \mathcal{F}$
 satisfies $\max(|A \setminus B|, |B \setminus A|) \ge 2$ satisfies
 $(|C| + 2) \, |\mathcal{F}| \le 2^{|C| + 1}$. -/
@@ -689,7 +691,7 @@ theorem mem_contestedMin_iff (P : FinPoset V) (z : V) :
     rw [hempty] at hz
     exact Finset.notMem_empty z hz
 
-/-- **Theorem 2.3 (Contested-Upset Packing Theorem on Finite Posets)**:
+/-- **Theorem 12 (Contested-Upset Packing Theorem on Finite Posets)**:
 Let $k = |C_{\min}(P)|$. If $(k + 2) \, |\min(P)| > 2^{k + 1}$ (equivalently
 $|\min(P)| > \lfloor 2^{k + 1} / (k + 2) \rfloor$), then $P$ contains two incomparable minimal
 elements $x, y \in \min(P)$ with $|S_P(x, y)| \le 1$, $|S_P(y, x)| \le 1$, and
@@ -916,7 +918,7 @@ def IsChordlessCycle {W : Type*} (R : W → W → Prop) (k : ℕ) (v : Fin k →
     (∀ i : Fin k, R (v i) (v (cycNext hk i))) ∧
     (∀ i j : Fin k, i ≠ j → j ≠ cycNext hk i → ¬ R (v i) (v j))
 
-/-- **Theorem 3.1 Part 1 (`chordlessCycle_majInc_iff_majFull`)**:
+/-- **Theorem 13 (`chordlessCycle_majInc_iff_majFull`)**:
 For every finite poset $P$ and every $k \ge 3$, $\mathrm{D}_{\mathrm{inc}}(P)$ and $\mathrm{D}(P)$
 have **identical** chordless directed cycles. -/
 theorem chordlessCycle_majInc_iff_majFull (P : FinPoset V) (k : ℕ) (v : Fin k → V) :
@@ -1047,7 +1049,7 @@ theorem chordlessCycle_majInc_iff_majFull (P : FinPoset V) (k : ℕ) (v : Fin k 
       exact hno_full p j hpj hj_ne hchord
     · exact hinc
 
-/-- **Theorem 3.1 Acyclicity Equivalence (`exists_directedCycle_majInc_iff_majFull`)**:
+/-- **Theorem 13 Acyclicity Equivalence (`exists_directedCycle_majInc_iff_majFull`)**:
 $\mathrm{D}_{\mathrm{inc}}(P)$ contains a directed cycle if and only if $\mathrm{D}(P)$ contains a
 directed cycle. -/
 theorem exists_directedCycle_majInc_iff_majFull (P : FinPoset V) :
@@ -1163,7 +1165,7 @@ theorem exists_directedCycle_majInc_iff_majFull (P : FinPoset V) :
 def IsChainColoring (P : FinPoset V) (m : ℕ) (c : V → Fin m) : Prop :=
   ∀ x y : V, x ≠ y → c x = c y → (P.lt x y ∨ P.lt y x)
 
-/-- **Theorem 3.1 Part 2 (`no_four_cycle_majInc_of_three_chain_cover`)**:
+/-- **Theorem 14 (`no_four_cycle_majInc_of_three_chain_cover`)**:
 Every finite poset $P$ covered by at most $3$ chains ($w(P) \le 3$) has **no** directed $4$-cycle
 in $\mathrm{D}_{\mathrm{inc}}(P)$ ($4 \notin \mathrm{Spec}(\mathrm{D}_{\mathrm{inc}}(P))$). -/
 theorem no_four_cycle_majInc_of_three_chain_cover (P : FinPoset V)
@@ -1348,7 +1350,7 @@ theorem vajda_lucas_shifted (d i : ℕ) :
               rw [hc, hl_top, hl_bot, hp1, show j + 2 + 1 = j + 3 by omega, hp2]
               ring
 
-/-- **Theorem 3.2 (All-$n$ Vajda–Lucas Identity)**:
+/-- **Theorem 15 (All-$n$ Vajda–Lucas Identity)**:
 For **all** $n, i \in \mathbb{N}$ with $2i + 2 \le n$,
 $5 F_{i + 1} F_{n - 1 - i} = L_n - (-1)^{i + 1} L_{n - 2 - 2i}$. -/
 theorem vajda_lucas_identity (n i : ℕ) (h : 2 * i + 2 ≤ n) :
@@ -1655,7 +1657,7 @@ theorem pairBefore_fibPoset_penult_last (k : ℕ) :
   have hs1 : extCount FinPoset.singleton = 1 := SPPoset.extCount_atom
   rw [extCount_ordinalSum, hs1, mul_one]
 
-/-- **Theorem 3.2 Part 1 (`extCount_fibPoset`)**:
+/-- **Theorem 15 (`extCount_fibPoset`)**:
 For **every** $n \ge 0$, $e(F_n) = F_{n + 1}$. -/
 theorem extCount_fibPoset (n : ℕ) : extCount (fibPoset n) = Nat.fib (n + 1) := by
   induction n using Nat.strong_induction_on with
@@ -1680,7 +1682,7 @@ theorem extCount_fibPoset (n : ℕ) : extCount (fibPoset n) = Nat.fib (n + 1) :=
         omega
       rw [← hsum, hp1, hp2, hk1, hk0, hfib]
 
-/-- **Theorem 3.2 Part 2 (`pairBefore_fibPoset_adj` & `pairBalance_fibPoset_adj`)**:
+/-- **Theorem 15 (`pairBefore_fibPoset_adj` & `pairBalance_fibPoset_adj`)**:
 For every $n \ge 3$ and $0 \le i \le n - 2$,
 $\#_{F_n}(i + 1 \prec i) = F_{i + 1} F_{n - 1 - i}$ and
 $\delta(F_n; i, i + 1) = \frac{F_{i + 1} F_{n - 1 - i}}{F_{n + 1}}$. -/
@@ -1724,7 +1726,7 @@ theorem pairBalance_fibPoset_adj {n i : ℕ} (hn : 3 ≤ n) (hi : i + 1 < n) :
     exact min_eq_right (by omega)
   rw [pairBalance_eq_min_div, hmin, he]
 
-/-- **Theorem 3.2 Part 3 (`posetBalance_fibPoset`)**:
+/-- **Theorem 15 (`posetBalance_fibPoset`)**:
 For every $n \ge 3$, the maximum pair balance of $F_n$ is attained at the boundary pairs
 $(0, 1)$ and $(n - 2, n - 1)$ and equals $\delta(F_n) = \frac{F_{n - 1}}{F_{n + 1}} \ge \frac{1}{3}$
 (and $\ge \frac{3}{8}$ for all $n \ge 4$). -/

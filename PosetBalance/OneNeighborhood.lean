@@ -19,16 +19,19 @@ and `one_neighborhood_deletion_bound`). Generated and checked by AI systems.
    Every $\sigma \in \mathcal{E}(P)$ satisfies $|D_P(t)| \le \sigma(t) \le |D_P(t)| + \pi_P(t)$,
    injecting $\mathcal{E}(P) \hookrightarrow \mathcal{E}(P \setminus \{t\}) \times \mathrm{Fin}(\pi_P(t) + 1)$
    and proving $e(P) \le (\pi_P(t) + 1) \, e(P \setminus \{t\})$.
-2. **Lemma 1.1a (`min_incomparability_average`)**:
+2. **Lemma 2 (`min_incomparability_average`)**:
    For every finite poset $P$ with $|\min(P)| \ge 2$ and $\max_{w \in \min(P)} \pi_P(w) \le D$,
    every vertex $v_1 \in V$ (and in particular the minimum-height vertex $v_1 \in \min(P)$)
    satisfies $h(v_1) - 1 \ge \frac{|\min(P)| - 1}{D + 1} \ge \frac{1}{D + 1}$, with
    $|\min(P)| \ge 2$ proved whenever $|V| \ge 2$ and no vertex is comparable to all others.
-3. **Lemma 1.1b (`allowedGapPairs`, `caseA_two_vertex_fiber_bound`, `one_neighborhood_deletion_bound`)**:
+3. **Lemma 3 (`allowedGapPairs`, `caseA_two_vertex_fiber_bound`, `one_neighborhood_deletion_bound`)**:
    For every finite poset $P$ with range $\pi(P) \le D$ ($D \ge 2$), incomparable $x \parallel_P y$,
    and $w \notin \{x, y\}$ with $\text{tripleBefore } P\, y\, w\, x > 0$, the one-neighborhood
    directional/split deletion set $T$ satisfies $|T| \le D$, $e(P[V \setminus T]) \le \#(y < w < x)$,
    and $e(P) \le D(D + 2)(D + 1)^{D - 2} \, e(P[V \setminus T]) \le D(D + 2)(D + 1)^{D - 2} \, \#(y < w < x)$.
+
+Lemma numbers are those of the companion paper. The sections `Lemma11a` and `Lemma11b` keep the
+numbers of an earlier draft (Lemmas 1.1a and 1.1b) and hold Lemma 2 and Lemma 3.
 -/
 
 @[expose] public section
@@ -466,7 +469,7 @@ theorem mem_minElems_of_forall_avgRank0_le (P : FinPoset V) {v₁ : V}
     div_lt_div_of_pos_right hsum_lt hpos_ext
   exact not_lt_of_ge (hmin u) hlt_avg
 
-/-- **Lemma 1.1a (`min_incomparability_average` — Exact Minimal-Element Displacement)**:
+/-- **Lemma 2 (`min_incomparability_average` — Exact Minimal-Element Displacement)**:
 For every finite poset $P$ with $|\min(P)| \ge 2$ and $\max_{w \in \min(P)} \pi_P(w) \le D$,
 every vertex $v_1 \in V$ satisfies
 $h(v_1) - 1 = \text{avgRank0 } P\, v_1 \ge \frac{|\min(P)| - 1}{D + 1} \ge \frac{1}{D + 1}$. -/
@@ -544,7 +547,7 @@ theorem pow_pred_le_totalSlotBound {D k : ℕ} (hD : 2 ≤ D) (hk : k ≤ D - 1)
     _ = (D + 1) * (D + 1) ^ (D - 2) := hsplit
     _ ≤ D * (D + 2) * (D + 1) ^ (D - 2) := Nat.mul_le_mul_right _ hlin
 
-/-- **Genuine Two-Vertex Gap-Slot Fiber Injection (Case A Core of Lemma 1.1b)**:
+/-- **Genuine Two-Vertex Gap-Slot Fiber Injection (Case A Core of Lemma 3)**:
 In any finite poset $R$ with $x \parallel_R y$, $y <_R w$, $w \parallel_R x$,
 $\pi_R(y) \le D$, $\pi_R(w) \le D$, and $\forall u \notin \{y, w\},\, u <_R w \implies u <_R x$,
 peeling $y$ and $w$ maps $\mathcal{E}(R)$ injectively into
@@ -691,7 +694,7 @@ theorem caseB_two_vertex_fiber_bound {W : Type u} [Fintype W] [DecidableEq W]
   rw [extCount_dual, ← hsub_dual, extCount_dual] at hdual
   exact hdual
 
-/-- One-neighborhood directional/split deletion set $T(P; x, y, w)$ of Lemma 1.1b. -/
+/-- One-neighborhood directional/split deletion set $T(P; x, y, w)$ of Lemma 3. -/
 def oneNbhdDeletionSet {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (x y w : V) : Finset V :=
   if P.lt y w then
@@ -703,7 +706,7 @@ def oneNbhdDeletionSet {V : Type u} [Fintype V] [DecidableEq V]
       ((Finset.univ.filter (fun u => P.lt u y ∧ P.incomp u w)) ∪
        (Finset.univ.filter (fun v => P.lt x v ∧ P.incomp v w))))
 
-/-- In all three branches of Lemma 1.1b, $T(P; x, y, w)$ lies inside a **single**
+/-- In all three branches of Lemma 3, $T(P; x, y, w)$ lies inside a **single**
 incomparability neighborhood $\Pi_P(v)$ ($v \in \{x, y, w\}$), so $|T| \le D$. -/
 theorem card_oneNbhdDeletionSet_le {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (D : ℕ) (hdeg : ∀ v : V, incompDeg P v ≤ D)
@@ -948,7 +951,7 @@ theorem extCount_compl_oneNbhdDeletionSet_le_tripleBefore
 
 /-- **One-Neighborhood Deletion Upper Bound (`extCount P ≤ totalSlotBound D * extCount (P[V \ T])`)**:
 Proves $e(P) \le D(D + 2)(D + 1)^{D - 2} \, e(P[V \setminus T])$ across all three branches
-(Cases A, B, C) of Lemma 1.1b. -/
+(Cases A, B, C) of Lemma 3. -/
 theorem extCount_le_totalSlotBound_mul_compl
     {V : Type u} [Fintype V] [DecidableEq V]
     (P : FinPoset V) (D : ℕ) (hD : 2 ≤ D) (hdeg : ∀ v : V, incompDeg P v ≤ D)
@@ -1178,7 +1181,7 @@ theorem extCount_le_totalSlotBound_mul_compl
           _ ≤ totalSlotBound D * extCount (P.subposet (fun z => z ∉ T)) :=
               Nat.mul_le_mul_right _ hfactor_le
 
-/-- **Lemma 1.1b (`one_neighborhood_deletion_bound` — Full Finite-Poset Theorem)**:
+/-- **Lemma 3 (`one_neighborhood_deletion_bound` — Full Finite-Poset Theorem)**:
 For every finite poset $P$ with range $\pi(P) \le D$ ($D \ge 2$), incomparable $x \parallel_P y$,
 and $w \in V$ with $\text{tripleBefore } P\, y\, w\, x > 0$:
 1. $|T(P; x, y, w)| \le D$;
@@ -1220,7 +1223,7 @@ theorem one_neighborhood_deletion_bound
     linarith
   exact ⟨hcardT, hnat, hrat⟩
 
-/-- In all three branches of Lemma 1.1b, the deletion set `T(P; x, y, w)` lies inside a single
+/-- In all three branches of Lemma 3, the deletion set `T(P; x, y, w)` lies inside a single
 incomparability neighborhood `Π_P(v)` for some `v ∈ {x, y, w}`. -/
 theorem one_neighborhood_deletion_subset_incompNbhd
     {V : Type u} [Fintype V] [DecidableEq V]
