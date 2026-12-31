@@ -1,1917 +1,2025 @@
 {
   "schema_version": 2,
-  "target": "PosetBalance",
-  "spec_module": "Challenge",
-  "sources_sha256": "64d2bb51f29d66c6b86701c29a31ca9811fc8e3999fa7188f7d1f0d68c8d3761",
-  "scope": "Statement fidelity of 89 compared declarations and 6 helpers against the canonical ledger, including 125 definitions, explicit assumptions, witness types, calibrations, 152 arithmetic and naming flags, and classification of B03.",
-  "out_of_scope_note": "No proof replay, independent library comparison, external literature verification, or rerun of Proposition 16. Counts include exact conditional statements with all stated premises. Conjecture 1 remains open.",
-  "external_hypotheses": [
-    {
-      "name": "PosetBalance.KahnSaksRangeBound",
-      "class": "external_literature_not_in_mathlib",
-      "citation": "Aires (2026), arXiv:2609.30895, and Aires–Kahn (2025), arXiv:2510.26134v1, Theorem 1.7."
-    },
-    {
-      "name": "PosetBalance.ACPPOrderPolytopeHyp",
-      "class": "external_literature_not_in_mathlib",
-      "citation": "Aires–Chan–Pak–Panova (2026), arXiv:2609.30888v2, §§5.1–5.2, Lemmas 5.1–5.4, equations (5.1) and (5.2), Lemma 5.3 part 3 and height-ordered Lemma 5.4."
-    },
-    {
-      "name": "PosetBalance.HaqiIdealHyp",
-      "class": "external_literature_not_in_mathlib",
-      "citation": "Haqi (2026), arXiv:2608.12678v2, Theorem 4.1, unweighted ideal inequality."
-    },
-    {
-      "name": "PosetBalance.ACPPExtremalTripleCoreHyp",
-      "class": "explicit_conditional_hypothesis",
-      "citation": "Brightwell–Felsner–Trotter (1995) and Aires–Chan–Pak–Panova (2026), arXiv:2609.30888v2, §§2–4. Conditional classification applied on min2Core P."
-    },
-    {
-      "name": "PosetBalance.AK25bQuantitativeHyp",
-      "class": "explicit_conditional_hypothesis",
-      "citation": "Stanley (1981) and Aires–Kahn (2025), arXiv:2510.26134v1, §§2–4, Theorems 2.6 and 3.1–3.2, Lemmas 4.3–4.4, equations (15), (18)–(21). Explicit constants and the guarded dichotomy are assumed."
-    }
-  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "pure-math",
+  "sources_sha256": "24517c569e66dae3e90831fda8ffd7af1022dad57dbc62b1fdb427d8cba30edc",
+  "scope": {
+    "axiom_reports": 642,
+    "compared_theorems": 89,
+    "supporting": 553,
+    "note": "PosetBalance/Verify.lean runs #print axioms on 642 declarations: the 89 library theorems that prove the statements compared in Challenge.lean and 553 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The supporting field counts the remaining queries outside the comparator."
+  },
   "claims": [
     {
       "id": "C01",
+      "claim_id": "C01",
+      "is_main": true,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality and any natural number D, if 2 ≤ (minElems P).card and incompDeg P w ≤ D for every w ∈ minElems P, then every v₁ : V satisfies (((minElems P).card - 1 : ℕ) : ℚ) / (D + 1 : ℚ) ≤ avgRank0 P v₁ and (1 : ℚ) / (D + 1 : ℚ) ≤ avgRank0 P v₁.",
       "lean_theorem": "PosetBalance.min_incomparability_average",
+      "lean_statement_sha256": "e0c2b4ef7a79dc0a306a5906115f7680b5dab9dca58c284b4bb3d4557c05f297",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "e0c2b4ef7a79dc0a306a5906115f7680b5dab9dca58c284b4bb3d4557c05f297",
+      "justification": "PosetBalance.min_incomparability_average bounds every vertex’s mean zero-based rank by both rational lower bounds. Only minima need the degree cap, and their number is at least two.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.min_incomparability_average_nonvacuous"
     },
     {
       "id": "C02",
+      "claim_id": "C02",
+      "is_main": true,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality, any natural number D ≥ 2 with incompDeg P v ≤ D for every v : V, and any elements x, y, w : V with P.incomp x y and 0 < tripleBefore P y w x, we have (oneNbhdDeletionSet P x y w).card ≤ D, extCount P ≤ totalSlotBound D * tripleBefore P y w x, and (1 : ℚ) / (totalSlotBound D : ℚ) ≤ (tripleBefore P y w x : ℚ) / (extCount P : ℚ).",
       "lean_theorem": "PosetBalance.one_neighborhood_deletion_bound",
+      "lean_statement_sha256": "b818ce5290a5862e8a5f96617289790f47782f0f7b4d515305794887527cc221",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "b818ce5290a5862e8a5f96617289790f47782f0f7b4d515305794887527cc221",
+      "justification": "PosetBalance.one_neighborhood_deletion_bound uses the global cap D ≥ 2 and a positive count in the order y,w,x. It gives the deletion size, the extension-count comparison and the reciprocal probability bound together.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.one_neighborhood_deletion_bound_nonvacuous"
     },
     {
       "id": "C03",
+      "claim_id": "C03",
+      "is_main": false,
       "informal_statement": "On the 5-element Fibonacci poset posetF5, extCount posetF5 = 2 * (2 + 2) * (2 + 1) ^ (2 - 2). (This is the exact value extCount posetF5 = totalSlotBound 2 = 8; the theorem does not assert sharpness of the universal D = 2 slot factor 8.)",
       "lean_theorem": "PosetBalance.extCount_posetF5_eq_slot_formula",
+      "lean_statement_sha256": "19bcc023efc75805b6c36daa067d8a0689f46ade80db4aa2658b7091836b9bd7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "19bcc023efc75805b6c36daa067d8a0689f46ade80db4aa2658b7091836b9bd7",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.extCount_posetF5_eq_slot_formula evaluates the extension count of the specified offset order at five vertices. The exponent is zero, giving eight, with no assertion of optimality.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C04",
+      "claim_id": "C04",
+      "is_main": true,
       "informal_statement": "For every natural number D ≥ 7 and every real number δ satisfying one of the five branches Theorem11Case D δ, we have cBFT + (etaStar D : ℝ) < δ.",
       "lean_theorem": "PosetBalance.acpp_sharpened_eta_bound",
+      "lean_statement_sha256": "be5e55d458d66ab8a57b03c85966f47461d80e5a9d74bf30037e0b9f0eb8a4f6",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "be5e55d458d66ab8a57b03c85966f47461d80e5a9d74bf30037e0b9f0eb8a4f6",
+      "justification": "PosetBalance.acpp_sharpened_eta_bound takes exactly the five alternatives of PosetBalance.Theorem11Case at D ≥ 7. The correction is rational before the cast and the final real inequality is strict.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_sharpened_eta_bound_nonvacuous"
     },
     {
       "id": "C08",
+      "claim_id": "C08",
+      "is_main": false,
       "informal_statement": "L_one_third < 3 ^ (13 * K_one_third ^ 2) and 13 * K_one_third ^ 2 < 651 * 10 ^ 24.",
       "lean_theorem": "PosetBalance.L_one_third_lt_pow",
+      "lean_statement_sha256": "0b339c2e051ac777df301907c8077e16447bfa9a038f2edc9a079c5ae18e9ce6",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "0b339c2e051ac777df301907c8077e16447bfa9a038f2edc9a079c5ae18e9ce6",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.L_one_third_lt_pow gives both strict natural inequalities, with exponent 13K² and upper cutoff 651 times 10²⁴.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C09",
+      "claim_id": "C09",
+      "is_main": false,
       "informal_statement": "2 ^ (2 ^ 77) < 2 ^ (14 * K_BFT ^ 2), 2 ^ (14 * K_BFT ^ 2) < L_BFT, L_BFT < 2 ^ (16 * K_BFT ^ 2), and 2 ^ (16 * K_BFT ^ 2) < 2 ^ (2 ^ 78).",
       "lean_theorem": "PosetBalance.L_BFT_tower_bounds",
+      "lean_statement_sha256": "3d8b01c464886f48801d63220b48d95c8e3e4da432ab81ac7740ff23d3d2c223",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "3d8b01c464886f48801d63220b48d95c8e3e4da432ab81ac7740ff23d3d2c223",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.L_BFT_tower_bounds places the base range strictly between the powers with exponents 14K² and 16K² and includes both outer comparisons at 77 and 78.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C10",
+      "claim_id": "C10",
+      "is_main": false,
       "informal_statement": "In ℚ, 1 / 2 ^ (2 ^ (2 ^ 80)) < 1 / 2 ^ (2 ^ (2 ^ 79)), 1 / 2 ^ (2 ^ (2 ^ 79)) < etaStar L_BFT, etaStar L_BFT < 1 / 2 ^ (2 ^ 80), and 1 / 2 ^ (2 ^ 80) < 1 / 2 ^ 80.",
       "lean_theorem": "PosetBalance.eps_star_three_level_tower_and_refute_two_level",
+      "lean_statement_sha256": "2459f11472945c93176a0d38ce06e26a46af602870f934e0fb88695a4d01c42d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "2459f11472945c93176a0d38ce06e26a46af602870f934e0fb88695a4d01c42d",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.eps_star_three_level_tower_and_refute_two_level gives all four strict rational inequalities. The two lower reciprocals have three exponent levels, while the first upper reciprocal has two.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C11",
+      "claim_id": "C11",
+      "is_main": true,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality, any natural number D ≥ 3 with incompDeg P v ≤ D for every v : V, and any elements x, y, w : V with P.incomp x y and 0 < tripleBefore P y w x, we have extCount P ≤ sDagger D * tripleBefore P y w x and rDagger D ≤ (tripleBefore P y w x : ℚ) / (extCount P : ℚ).",
       "lean_theorem": "PosetBalance.turan_karamata_chain_slot_bound",
+      "lean_statement_sha256": "2beae5682d856cefeb016f009b998d8840d1446a8ff7889822fbe90fd587ee47",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "2beae5682d856cefeb016f009b998d8840d1446a8ff7889822fbe90fd587ee47",
+      "justification": "PosetBalance.turan_karamata_chain_slot_bound needs D ≥ 3, the degree cap on every vertex, incomparability and a positive y,w,x count. Both the tightened count and the normalized lower bound follow.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.turan_karamata_chain_slot_bound_nonvacuous"
     },
     {
       "id": "C12",
+      "claim_id": "C12",
+      "is_main": false,
       "informal_statement": "For every natural number D ≥ 3, sDagger D < totalSlotBound D.",
       "lean_theorem": "PosetBalance.sDagger_strict_lt_totalSlotBound",
+      "lean_statement_sha256": "e775f66c92114ce06dd404106c496f4bdd911ac18e0e0814ab32514819409798",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "e775f66c92114ce06dd404106c496f4bdd911ac18e0e0814ab32514819409798",
+      "justification": "PosetBalance.sDagger_strict_lt_totalSlotBound compares the two natural slot factors strictly for every D starting at three, where their values are 42 and 60.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.sDagger_strict_lt_totalSlotBound_nonvacuous"
     },
     {
       "id": "C13",
+      "claim_id": "C13",
+      "is_main": false,
       "informal_statement": "For all natural numbers D₁, D₂ with 3 ≤ D₁ and D₁ < D₂, etaDagger D₂ < etaDagger D₁ in ℚ.",
       "lean_theorem": "PosetBalance.etaDagger_strictAnti",
+      "lean_statement_sha256": "77db93152c0cc183c1e41295ac18e9ef1689c3705e2d186f6f47cdafb3a26314",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "77db93152c0cc183c1e41295ac18e9ef1689c3705e2d186f6f47cdafb3a26314",
+      "justification": "PosetBalance.etaDagger_strictAnti reverses every strict comparison of arguments starting at three in the rational correction, including nonconsecutive arguments.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.etaDagger_strictAnti_nonvacuous"
     },
     {
       "id": "C14",
+      "claim_id": "C14",
+      "is_main": false,
       "informal_statement": "Theorem 7(1) at D = 3. S^dagger(3) = 42 (holds by definition with 42 hard-coded at D = 3; turan_karamata_chain_slot_bound carries the D = 3 slot-bound content).",
       "lean_theorem": "PosetBalance.sDagger_three",
+      "lean_statement_sha256": "388265ad847c2587e668f5811b6c58fea0340fe47e7e6cbeeeae4e29ced59d33",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "388265ad847c2587e668f5811b6c58fea0340fe47e7e6cbeeeae4e29ced59d33",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.sDagger_three evaluates the special branch at three to 42. PosetBalance.turan_karamata_chain_slot_bound supplies the associated inequality.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C15",
+      "claim_id": "C15",
+      "is_main": false,
       "informal_statement": "Theorem 7(1) at D = 7. S^dagger(7) = 1,075,648.",
       "lean_theorem": "PosetBalance.sDagger_seven",
+      "lean_statement_sha256": "f6eaae2d078217d3823cf5c878699e2d3eaa136a55dbe3c7cdecd6a592fa98bc",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "f6eaae2d078217d3823cf5c878699e2d3eaa136a55dbe3c7cdecd6a592fa98bc",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.sDagger_seven evaluates the full maximum in PosetBalance.sDagger at seven to 1075648.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C16",
+      "claim_id": "C16",
+      "is_main": false,
       "informal_statement": "Theorem 7(1) at D = 8. S^dagger(8) = 18,874,368.",
       "lean_theorem": "PosetBalance.sDagger_eight",
+      "lean_statement_sha256": "f2d3a86d9cf08d02a6f53f8204b74bee4bc7a6511a63a09ced1ceb729a9eb369",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "f2d3a86d9cf08d02a6f53f8204b74bee4bc7a6511a63a09ced1ceb729a9eb369",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.sDagger_eight gives equality to 18874368 at eight for the integer slot factor, including the upper and lower estimates implicit in equality.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C17",
+      "claim_id": "C17",
+      "is_main": false,
       "informal_statement": "Theorem 7(1) at D = 9. S^dagger(9) = 387,420,489.",
       "lean_theorem": "PosetBalance.sDagger_nine",
+      "lean_statement_sha256": "c93b24b8c3922e30755cf38ace5283161609581b4fee10413d45e0679ce0216a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "c93b24b8c3922e30755cf38ace5283161609581b4fee10413d45e0679ce0216a",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.sDagger_nine fixes the natural value at nine to 387420489, with the maximum taken over the full range of internal edge counts.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C18",
+      "claim_id": "C18",
+      "is_main": false,
       "informal_statement": "Theorem 7(1) at D = 10. S^dagger(10) = 9,775,473,598.",
       "lean_theorem": "PosetBalance.sDagger_ten",
+      "lean_statement_sha256": "b6c126c72223395d2f8c48035d40bd1406b5a5b13b6654eb88733d0b895f1591",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "b6c126c72223395d2f8c48035d40bd1406b5a5b13b6654eb88733d0b895f1591",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.sDagger_ten obtains 9775473598 at ten for PosetBalance.sDagger, an exact value even at the upper end of the tabulated range.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C19",
+      "claim_id": "C19",
+      "is_main": false,
       "informal_statement": "In ℚ, (totalSlotBound 7 : ℚ) / (sDagger 7 : ℚ) = 4608 / 2401, etaDagger 7 = 309 / 2689120000, 6511622731034927 < etaDagger 7 / etaACPP 7, and etaDagger 7 / etaACPP 7 < 6511622731034928.",
       "lean_theorem": "PosetBalance.etaDagger_seven_ratios",
+      "lean_statement_sha256": "aae1ea40ed27873176577e3294869dd9f3aba4172fe335d71f4de4cfd01a7673",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "aae1ea40ed27873176577e3294869dd9f3aba4172fe335d71f4de4cfd01a7673",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.etaDagger_seven_ratios casts the slot counts before division. Both rational equalities and the two strict bounds at consecutive integers agree, determining the floor.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C20",
+      "claim_id": "C20",
+      "is_main": true,
       "informal_statement": "For every natural number D ≥ 7 and every real number δ satisfying one of the five tightened branches Theorem11CaseDagger D δ, we have cBFT + (etaDagger D : ℝ) < δ.",
       "lean_theorem": "PosetBalance.acpp_sharpened_eta_dagger_bound",
+      "lean_statement_sha256": "1851ca16fd8f3862e9670343a42775dce88a46b98fde5bef64aa81210daf0e21",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "1851ca16fd8f3862e9670343a42775dce88a46b98fde5bef64aa81210daf0e21",
+      "justification": "PosetBalance.acpp_sharpened_eta_dagger_bound takes the five alternatives of PosetBalance.Theorem11CaseDagger, with the tightened reciprocal in the nonrigid case, and gives the strict real margin for D ≥ 7.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_sharpened_eta_dagger_bound_nonvacuous"
     },
     {
       "id": "C21",
+      "claim_id": "C21",
+      "is_main": false,
       "informal_statement": "For every natural number b ≥ 2 and every function a : Fin b → ℝ, ((b - 1 : ℕ) : ℝ) / (b : ℝ) * ∑ i : Fin b, a i ≤ ∑ i : Fin (b - 1), max (a ⟨i.val, ...⟩) (a ⟨i.val + 1, ...⟩).",
       "lean_theorem": "PosetBalance.weighted_telescoping_antichain_sum",
+      "lean_statement_sha256": "ce8235a6efced5e7c018479a563976f5423d712e5cc8c9a1b9dc0ca968a6cdf0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "ce8235a6efced5e7c018479a563976f5423d712e5cc8c9a1b9dc0ca968a6cdf0",
+      "justification": "PosetBalance.weighted_telescoping_antichain_sum allows any real weights at b ≥ 2. It sums the maxima of successive entries over b−1 indices, with coefficient (b−1)/b on the full sum.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.weighted_telescoping_antichain_sum_nonvacuous"
     },
     {
       "id": "C24",
+      "claim_id": "C24",
+      "is_main": false,
       "informal_statement": "In ℚ, 1 / 2 ^ (2 ^ (2 ^ 66)) < etaDagger L_BFT_dagger, etaDagger L_BFT_dagger < 1 / 2 ^ (2 ^ 66), 1 / 2 ^ (2 ^ (2 ^ 65)) < etaDagger L_BFT_dagger_1e5, and etaDagger L_BFT_dagger_1e5 < 1 / 2 ^ (2 ^ 65).",
       "lean_theorem": "PosetBalance.eps_dagger_three_level_tower",
+      "lean_statement_sha256": "9f6b13af701c1b0f2b499f82eda112b4edc78a565bfde8156ef6a15b36a4f71f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "9f6b13af701c1b0f2b499f82eda112b4edc78a565bfde8156ef6a15b36a4f71f",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.eps_dagger_three_level_tower gives both strict rational sandwiches, using 66 for the first tightened range and 65 for the smaller margin regime.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C25",
+      "claim_id": "C25",
+      "is_main": false,
       "informal_statement": "On the concrete 7-element poset posetSP7, extCount posetSP7 = 63.",
       "lean_theorem": "PosetBalance.extCount_posetSP7",
+      "lean_statement_sha256": "3359b7fea06d930f1cc3afc79bc4080368844b1fdc204e34e787f836b5f93769",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "3359b7fea06d930f1cc3afc79bc4080368844b1fdc204e34e787f836b5f93769",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.extCount_posetSP7 counts 63 extensions on the explicit seven-element order with vertex 6 isolated.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C26",
+      "claim_id": "C26",
+      "is_main": false,
       "informal_statement": "On the concrete 7-element poset posetSP7, posetBalance posetSP7 = (8 : ℚ) / 21.",
       "lean_theorem": "PosetBalance.posetBalance_posetSP7",
+      "lean_statement_sha256": "6cf11f1990d5ae5e5425d1f0820da2afaba763f6da462442b87549ef70efad78",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "6cf11f1990d5ae5e5425d1f0820da2afaba763f6da462442b87549ef70efad78",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.posetBalance_posetSP7 evaluates the maximum pair balance of the concrete seven-element order as 8/21. PosetBalance.pairBalance_posetSP7_6_2 also gives an attaining pair.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C27",
+      "claim_id": "C27",
+      "is_main": false,
       "informal_statement": "For the inductive series-parallel witness spWitness7 = (spT ⊕ spT) + 1, extCount spWitness7.toFinPoset = 63.",
       "lean_theorem": "PosetBalance.extCount_spWitness7",
+      "lean_statement_sha256": "b4e0957dc74cb51551becb4d761cf4d959a58d37a1cf465a1d88c74f84a74d41",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "b4e0957dc74cb51551becb4d761cf4d959a58d37a1cf465a1d88c74f84a74d41",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.extCount_spWitness7 gives the count 63 on the interpreted expression formed from two successive T blocks in parallel with a singleton.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C28",
+      "claim_id": "C28",
+      "is_main": false,
       "informal_statement": "For the inductive series-parallel witness spWitness7 = (spT ⊕ spT) + 1, posetBalance spWitness7.toFinPoset = (8 : ℚ) / 21.",
       "lean_theorem": "PosetBalance.posetBalance_spWitness7",
+      "lean_statement_sha256": "3bf5049dc29be4c260a2a78b9479c70454fd0670d2705693fd7f26d7222705be",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "3bf5049dc29be4c260a2a78b9479c70454fd0670d2705693fd7f26d7222705be",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.posetBalance_spWitness7 gives the rational balance 8/21 on that interpreted sum itself, so the witness belongs to the generated class.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C29",
+      "claim_id": "C29",
+      "is_main": false,
       "informal_statement": "For any finite posets P on V₁ and Q on V₂ (finite types with decidable equality), extCount (P.ordinalSum Q) = extCount P * extCount Q.",
       "lean_theorem": "PosetBalance.extCount_ordinalSum",
+      "lean_statement_sha256": "56b47b21525516f1ee616df56169d7ee4e631967579b5f2faf10a78f3263f124",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "56b47b21525516f1ee616df56169d7ee4e631967579b5f2faf10a78f3263f124",
+      "justification": "PosetBalance.extCount_ordinalSum multiplies the counts for the ordinal sum on arbitrary finite carriers, including empty summands.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.extCount_ordinalSum_nonvacuous"
     },
     {
       "id": "C30",
+      "claim_id": "C30",
+      "is_main": false,
       "informal_statement": "For any finite posets P on V₁ and Q on V₂ (finite types with decidable equality), extCount (P.parallelSum Q) = (Fintype.card V₁ + Fintype.card V₂).choose (Fintype.card V₁) * extCount P * extCount Q.",
       "lean_theorem": "PosetBalance.extCount_parallelSum",
+      "lean_statement_sha256": "2076fb03ee0b1470f75b1e11ecc94126d53a45cf19acb34e5667f59f189b90d3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "2076fb03ee0b1470f75b1e11ecc94126d53a45cf19acb34e5667f59f189b90d3",
+      "justification": "PosetBalance.extCount_parallelSum includes exactly the binomial shuffle factor choosing the positions of the left carrier, times both extension counts.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.extCount_parallelSum_nonvacuous"
     },
     {
       "id": "C73",
+      "claim_id": "C73",
+      "is_main": false,
       "informal_statement": "For any finite posets P on V₁ and Q on V₂ (finite types with decidable equality) and any elements x, y : V₁, pairBalance (P.ordinalSum Q) (Sum.inl x) (Sum.inl y) = pairBalance P x y.",
       "lean_theorem": "PosetBalance.pairBalance_ordinalSum_inl",
+      "lean_statement_sha256": "583b69eb11a48793b4c2b12ca0fb1d9dfa153384c743479447008edeabc496b8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "583b69eb11a48793b4c2b12ca0fb1d9dfa153384c743479447008edeabc496b8",
+      "justification": "PosetBalance.pairBalance_ordinalSum_inl preserves the balance of all pairs from the first summand under ordinal sum, with no distinctness or incomparability guard.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.pairBalance_ordinalSum_inl_nonvacuous"
     },
     {
       "id": "C74",
+      "claim_id": "C74",
+      "is_main": false,
       "informal_statement": "For any finite posets P on V₁ and Q on V₂ (finite types with decidable equality) and any elements x, y : V₁, pairBalance (P.parallelSum Q) (Sum.inl x) (Sum.inl y) = pairBalance P x y.",
       "lean_theorem": "PosetBalance.pairBalance_parallelSum_inl",
+      "lean_statement_sha256": "1e0919ad4edfefb4abdfab9d14affa486fd94a85970bf0ffd2112cfb1b058b23",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "1e0919ad4edfefb4abdfab9d14affa486fd94a85970bf0ffd2112cfb1b058b23",
+      "justification": "PosetBalance.pairBalance_parallelSum_inl preserves the balance of the two left injections under the parallel shuffle for any second finite order.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.pairBalance_parallelSum_inl_nonvacuous"
     },
     {
       "id": "C31",
+      "claim_id": "C31",
+      "is_main": false,
       "informal_statement": "For all natural numbers a, b, i satisfying 4 ≤ a, max a 31 ≤ b, max 2 ((a + 1) / 2 - 2) ≤ i, and i ≤ min (a - 1) ((a + 1) / 2 + 2), we have 7 * (a : ℚ) * betaMode (a - 1) (i - 1) ≤ (b + 1 : ℚ) in ℚ.",
       "lean_theorem": "PosetBalance.all_a_ge_4_beta_mode_bound",
+      "lean_statement_sha256": "7582f1d1b2bb17084edb38dec85e33cc31158f33a4e339d23e462fcb1c0c26dc",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "7582f1d1b2bb17084edb38dec85e33cc31158f33a4e339d23e462fcb1c0c26dc",
+      "justification": "PosetBalance.all_a_ge_4_beta_mode_bound uses the inclusive clipped window around ⌊(a+1)/2⌋ and both lower cutoffs on b. The mode at (a−1,i−1) is multiplied by 7a in ℚ.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.all_a_ge_4_beta_mode_bound_nonvacuous"
     },
     {
       "id": "C32",
+      "claim_id": "C32",
+      "is_main": true,
       "informal_statement": "For every series-parallel poset P : SPPoset that is not a chain (¬ P.IsChain), we have (1 : ℚ) / 3 ≤ posetBalance P.toFinPoset, posetBalance P.toFinPoset = (1 : ℚ) / 3 ↔ P.IsInTFamily, and ¬ P.IsInTFamily → (8 : ℚ) / 21 ≤ posetBalance P.toFinPoset.",
       "lean_theorem": "PosetBalance.series_parallel_gap_theorem",
+      "lean_statement_sha256": "777869bf18b439b977f46af8f291663140eef0fe7864aaf14e5db3980cc6ed13",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "777869bf18b439b977f46af8f291663140eef0fe7864aaf14e5db3980cc6ed13",
+      "justification": "PosetBalance.series_parallel_gap_theorem gives the lower bound, the equality equivalence and the gap off the family for every generated nonchain. PosetBalance.SPPoset.isChain_iff_no_incomp identifies the structural guard with comparability.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.series_parallel_gap_theorem_nonvacuous"
     },
     {
       "id": "C33",
+      "claim_id": "C33",
+      "is_main": false,
       "informal_statement": "For every natural number n, ((tCompositions n).filter (fun bs => bs.any id)).length = narayanaA n - 1.",
       "lean_theorem": "PosetBalance.tFamilyCompositions_count_eq_narayanaA_sub_one",
+      "lean_statement_sha256": "342176836fa733f0197a51c304ae6e4dfd8c592f47897e6b186bb85c5fdde4ff",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "342176836fa733f0197a51c304ae6e4dfd8c592f47897e6b186bb85c5fdde4ff",
-      "nonvacuous_witness": null,
+      "justification": "PosetBalance.tFamilyCompositions_count_eq_narayanaA_sub_one counts list entries containing a true block, removing the all-singleton word. At sizes zero through two the result is zero.",
       "witness_coverage": "inapplicable"
     },
     {
       "id": "C34",
+      "claim_id": "C34",
+      "is_main": false,
       "informal_statement": "For every rational ε > 0, there exists P : SPPoset such that (1 : ℚ) / 2 - ε < posetBalance P.toFinPoset and posetBalance P.toFinPoset < 1 / 2.",
       "lean_theorem": "PosetBalance.sp_half_is_accumulation_point",
+      "lean_statement_sha256": "cefe06ee8828c208edfbcff59eecb8db0a6dc66641a6232e1ac4a1c4bc9af89e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "cefe06ee8828c208edfbcff59eecb8db0a6dc66641a6232e1ac4a1c4bc9af89e",
+      "justification": "PosetBalance.sp_half_is_accumulation_point gives a witness strictly between the two rational endpoints for every positive tolerance without a range premise.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.sp_half_is_accumulation_point_nonvacuous"
     },
     {
       "id": "C35",
+      "claim_id": "C35",
+      "is_main": true,
       "informal_statement": "Assuming the cited external literature hypothesis KahnSaksRangeBound (combining Aires 2026 arXiv:2609.30895 and Aires–Kahn 2025 arXiv:2510.26134v1 Theorem 1.7), (1) for every rational ε > 0 there exists P : SPPoset with (1 : ℚ) / 2 - ε < posetBalance P.toFinPoset < 1 / 2, and (2) for every rational ε > 0 the set {q : ℚ | ∃ P : SPPoset, 0 < posetBalance P.toFinPoset ∧ posetBalance P.toFinPoset ≤ (1 : ℚ) / 2 - ε ∧ posetBalance P.toFinPoset = q} is finite (Set.Finite).",
       "lean_theorem": "PosetBalance.series_parallel_unique_accumulation_point",
+      "lean_statement_sha256": "9cbf33cdb530394fe6018247633c3d8744c4e0c086df9e836338f375ba6efeb0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "9cbf33cdb530394fe6018247633c3d8744c4e0c086df9e836338f375ba6efeb0",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.series_parallel_unique_accumulation_point combines strict approximation with finiteness of distinct positive rational values through the inclusive upper endpoint. PosetBalance.sp_half_is_accumulation_point also proves approximation independently. Lean proves this claim only under PosetBalance.KahnSaksRangeBound (the Kahn–Saks range consequence of Aires and Aires–Kahn, Theorem 1.7 of the latter).",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C36",
+      "claim_id": "C36",
+      "is_main": true,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality satisfying 2 ^ ((contestedMin P).card + 1) < ((contestedMin P).card + 2) * (minElems P).card, there exist x ∈ minElems P and y ∈ minElems P such that P.incomp x y, (slaveSet P x y).card ≤ 1, (slaveSet P y x).card ≤ 1, (1 : ℚ) / 3 ≤ pairBalance P x y, and (1 : ℚ) / 3 ≤ posetBalance P.",
       "lean_theorem": "PosetBalance.contested_upset_packing_theorem",
+      "lean_statement_sha256": "b33afe41f22a0a171cc85f7dc5ab3322da587ce69876925b7d119ea34f53fb91",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "b33afe41f22a0a171cc85f7dc5ab3322da587ce69876925b7d119ea34f53fb91",
+      "justification": "PosetBalance.contested_upset_packing_theorem requires the strict packing inequality. The same two incomparable minima satisfy both directed slave bounds and the pair and global one-third conclusions.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.contested_upset_packing_theorem_nonvacuous"
     },
     {
       "id": "C37",
+      "claim_id": "C37",
+      "is_main": true,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality, every natural number k, and every map v : Fin k → V, IsChordlessCycle (majInc P) k v ↔ IsChordlessCycle (majFull P) k v.",
       "lean_theorem": "PosetBalance.chordlessCycle_majInc_iff_majFull",
+      "lean_statement_sha256": "2f3ffd1a936c0d3e2a251fdeb9a6e988e27accdbb7785ffefb1961ce493e1f6b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "2f3ffd1a936c0d3e2a251fdeb9a6e988e27accdbb7785ffefb1961ce493e1f6b",
+      "justification": "PosetBalance.chordlessCycle_majInc_iff_majFull uses the same length and map on both sides. PosetBalance.IsChordlessCycle imposes injectivity, length at least three, successive arcs and exclusion of every other distinct ordered arc.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.chordlessCycle_majInc_iff_majFull_nonvacuous"
     },
     {
       "id": "C38",
+      "claim_id": "C38",
+      "is_main": false,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality, (∃ (k : ℕ) (v : Fin k → V), IsDirectedCycle (majInc P) k v) ↔ (∃ (k : ℕ) (v : Fin k → V), IsDirectedCycle (majFull P) k v).",
       "lean_theorem": "PosetBalance.exists_directedCycle_majInc_iff_majFull",
+      "lean_statement_sha256": "5056f095d1780f8ab83e395eb8017bbe02c40c3783b02d6bbc87d1d0ee6dcfef",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "5056f095d1780f8ab83e395eb8017bbe02c40c3783b02d6bbc87d1d0ee6dcfef",
+      "justification": "PosetBalance.exists_directedCycle_majInc_iff_majFull quantifies the length and injective cycle separately on the two sides. Chords are allowed and the witnesses can differ.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.exists_directedCycle_majInc_iff_majFull_nonvacuous"
     },
     {
       "id": "C39",
+      "claim_id": "C39",
+      "is_main": true,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality admitting a 3-chain coloring (∃ c : V → Fin 3, IsChainColoring P 3 c), there is no directed 4-cycle in majInc P (¬ ∃ v : Fin 4 → V, IsDirectedCycle (majInc P) 4 v).",
       "lean_theorem": "PosetBalance.no_four_cycle_majInc_of_three_chain_cover",
+      "lean_statement_sha256": "62e6bfc31cba033afa0dedaa507d7617183bfed3470371508105d6287d23f49f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "62e6bfc31cba033afa0dedaa507d7617183bfed3470371508105d6287d23f49f",
+      "justification": "PosetBalance.no_four_cycle_majInc_of_three_chain_cover assumes a coloring by three colors with comparable same-color pairs and excludes every directed four-cycle on incomparable majority arcs, including cycles with chords.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.no_four_cycle_majInc_of_three_chain_cover_nonvacuous"
     },
     {
       "id": "C40",
+      "claim_id": "C40",
+      "is_main": false,
       "informal_statement": "For every natural number n, extCount (fibPoset n) = Nat.fib (n + 1).",
       "lean_theorem": "PosetBalance.extCount_fibPoset",
+      "lean_statement_sha256": "b58e07478f785c1be468d71040540c0c1fb6307e873888ff0475719897bd2b92",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "b58e07478f785c1be468d71040540c0c1fb6307e873888ff0475719897bd2b92",
-      "nonvacuous_witness": null,
+      "justification": "PosetBalance.extCount_fibPoset counts extensions by the Fibonacci number at n+1 for all natural n, giving one on the empty carrier.",
       "witness_coverage": "inapplicable"
     },
     {
       "id": "C41",
+      "claim_id": "C41",
+      "is_main": false,
       "informal_statement": "For all natural numbers n and i satisfying 2 * i + 2 ≤ n, 5 * (Nat.fib (i + 1) : ℤ) * (Nat.fib (n - 1 - i) : ℤ) = (lucas n : ℤ) - (-1 : ℤ) ^ (i + 1) * (lucas (n - 2 - 2 * i) : ℤ) in ℤ.",
       "lean_theorem": "PosetBalance.vajda_lucas_identity",
+      "lean_statement_sha256": "43e380076fcebb05185bf7239432a81029e22484db0b7e8cd25a3a94821a6bcc",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "43e380076fcebb05185bf7239432a81029e22484db0b7e8cd25a3a94821a6bcc",
+      "justification": "PosetBalance.vajda_lucas_identity restricts the natural Lucas index by 2i+2 ≤ n, allowing zero. The sign, shifted indices and factor five are evaluated in the stated identity over ℤ.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.vajda_lucas_identity_nonvacuous"
     },
     {
       "id": "C42",
+      "claim_id": "C42",
+      "is_main": true,
       "informal_statement": "For every natural number n ≥ 3, posetBalance (fibPoset n) = (Nat.fib (n - 1) : ℚ) / (Nat.fib (n + 1) : ℚ), (1 : ℚ) / 3 ≤ posetBalance (fibPoset n), and 4 ≤ n → (3 : ℚ) / 8 ≤ posetBalance (fibPoset n).",
       "lean_theorem": "PosetBalance.posetBalance_fibPoset",
+      "lean_statement_sha256": "31d6594c4be2183366c916dc490c8cb8f036a0bf8255315b3d6618590a097718",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "31d6594c4be2183366c916dc490c8cb8f036a0bf8255315b3d6618590a097718",
+      "justification": "PosetBalance.posetBalance_fibPoset gives the exact quotient and one-third lower bound at n ≥ 3, and strengthens the lower bound to three eighths starting at four.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.posetBalance_fibPoset_nonvacuous"
     },
     {
       "id": "C43",
+      "claim_id": "C43",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V, vertex x, mode m of a log-concave rank sequence IsLogConcaveSeq (rankProb P x) with 0 < ε₁ ≤ rankProb P x m and ∀ k, rankProb P x k ≤ rankProb P x m, there exists r₀ ≥ 1 with 2 ≤ rankProb P x m * r₀, r₀ ≤ 2 / rankProb P x m + 1, rankVar P x ≤ r₀² + 22 * rankProb P x m * r₀³, rankVar P x ≤ 67 * r₀², and rankVar P x ≤ 603 / ε₁².",
       "lean_theorem": "PosetBalance.rankVar_le_of_logConcave_mode",
+      "lean_statement_sha256": "b4987686ad0b80f9d7d603a11dad8c105c41cc223c46a64c7b9f3679a9ec2f2c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "b4987686ad0b80f9d7d603a11dad8c105c41cc223c46a64c7b9f3679a9ec2f2c",
+      "justification": "PosetBalance.rankVar_le_of_logConcave_mode uses an actual maximizing atom and interval-supported log concavity. A single natural radius meets all three size constraints and the simultaneous variance estimates with coefficients 22, 67 and 603.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.rankVar_le_of_logConcave_mode_nonvacuous"
     },
     {
       "id": "C44",
+      "claim_id": "C44",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V, vertex x, and rational 0 < ε₂ ≤ 1/12, if rankProb P x k ≤ ε₂ for all k : Fin (Fintype.card V), then 1 / (288 * ε₂²) < rankVar P x.",
       "lean_theorem": "PosetBalance.rankVar_gt_of_max_rankProb_le",
+      "lean_statement_sha256": "d3328d0d15b74dc93aed8e17d9df6e72aa3afae4ba5f466f7db081083101dce9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "d3328d0d15b74dc93aed8e17d9df6e72aa3afae4ba5f466f7db081083101dce9",
+      "justification": "PosetBalance.rankVar_gt_of_max_rankProb_le requires the atom cap at every rank and permits the endpoint 1/12. The lower variance estimate with denominator 288ε₂² is strict.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.rankVar_gt_of_max_rankProb_le_nonvacuous"
     },
     {
       "id": "C45",
+      "claim_id": "C45",
+      "is_main": false,
       "informal_statement": "For any finite poset Q on V, finsets A₀, A' with A'.Nonempty, A₀.card ≤ 2 * A'.card, 0 < ε₁ ≤ 1, 1680 / ε₁ ≤ E, and (1/2) * ∑ x ∈ A', rankVar Q x ≤ A₀.card * (603 / ε₁²), we have 2 * (4 * (603 / ε₁²) + 4) < 1 / (288 * (ε₁ / 1680)²) and 2 * (A'.filter (fun x => ∀ k, rankProb Q x k ≤ 1 / E)).card < A'.card.",
       "lean_theorem": "PosetBalance.variance_averaging_exists_heavy_mode",
+      "lean_statement_sha256": "d23b0be95d579fdd78915a914564ab4da3cbad7e1ca769365a7f0462d02140fe",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "d23b0be95d579fdd78915a914564ab4da3cbad7e1ca769365a7f0462d02140fe",
+      "justification": "PosetBalance.variance_averaging_exists_heavy_mode retains the half-sum premise and both size guards. It proves the strict scalar comparison and that fewer than half the selected vertices have all atoms at most 1/E.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.variance_averaging_exists_heavy_mode_nonvacuous"
     },
     {
       "id": "C46",
+      "claim_id": "C46",
+      "is_main": false,
       "informal_statement": "For every E ≥ 1 (with B = 8E): 1 - 1/B < 4B(4B - 1)/(4B + 1)², 1/4 ≤ (1 - 1/B)^B, 4/B ≤ (1/E)/2, 4 * akS0 E / 2^(akK0 E) ≤ (1/E)/4, ∀ t, (1 + 1/(4 * akKBL2 E + 5))^(t - 2) < 18000 * E → t < akTUpper E, 16 * akC E * akTUpper E ≤ akKML E, and akRangeL is monotone for E ≤ E'.",
       "lean_theorem": "PosetBalance.ak_constants_quantitative_bounds",
+      "lean_statement_sha256": "ca4e65620fee6d8a8140514b4d4744b82e258d028c0cd14989b90ebedf05bf75",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "ca4e65620fee6d8a8140514b4d4744b82e258d028c0cd14989b90ebedf05bf75",
+      "justification": "PosetBalance.ak_constants_quantitative_bounds gives the four rational estimates at B = 8E, the growth implication for every natural t, the product bound and monotonicity for every larger E.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.ak_constants_quantitative_bounds_nonvacuous"
     },
     {
       "id": "C47",
+      "claim_id": "C47",
+      "is_main": false,
       "informal_statement": "For every K2 : ℕ, (E_one_third_at K2 : ℚ) = 1680 / (2 * (1/6)) ^ K2 and ((E_BFT_at K2 - 1 : ℕ) : ℚ) < 1680 / (2 * (2/9)) ^ K2 ≤ (E_BFT_at K2 : ℚ).",
       "lean_theorem": "PosetBalance.E_BFT_at_exact_ceil",
+      "lean_statement_sha256": "591431e3a3c6bae79581dc7c7d2eebef60919eea4ad6df8eafdc364b11b3ee67",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "591431e3a3c6bae79581dc7c7d2eebef60919eea4ad6df8eafdc364b11b3ee67",
-      "nonvacuous_witness": null,
+      "justification": "PosetBalance.E_BFT_at_exact_ceil allows any natural exponent, including zero. The exact first value and the strict lower and inclusive upper comparisons characterize the second ceiling.",
       "witness_coverage": "inapplicable"
     },
     {
       "id": "C48",
+      "claim_id": "C48",
+      "is_main": false,
       "informal_statement": "Under the hypothesized quantitative instantiation AK25bQuantitativeHyp P K ε₀ E of AK25b Theorem 3.2, any finite poset P on V with posetWidthLe P K, posetBalance P ≤ 1/2 - ε₀ (0 < ε₀ ≤ 1/2), and 1680 / (2 * ε₀)^(K²) ≤ E satisfies incompDeg P v ≤ akRangeL E for every v : V.",
       "lean_theorem": "PosetBalance.ak25b_quantitative_range_bridge",
+      "lean_statement_sha256": "90809a9d0cb555401fed188c52fea2823e1e36954d6d201315a17412c84c2c60",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "90809a9d0cb555401fed188c52fea2823e1e36954d6d201315a17412c84c2c60",
+      "justification": "PosetBalance.ak25b_quantitative_range_bridge assumes PosetBalance.AK25bQuantitativeHyp with the width, balance and calibration guards. It bounds each degree by the stated range after choosing a maximum atom and applying the quarter-pair estimate.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.ak25b_quantitative_range_bridge_nonvacuous"
     },
     {
       "id": "C49",
+      "claim_id": "C49",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V, under the corresponding hypothesized quantitative instantiation AK25bQuantitativeHyp of AK25b Theorem 3.2, instantiates ak25b_quantitative_range_bridge at K_one_third (posetWidthLe P K_one_third ∧ posetBalance P ≤ 1/3 → ∀ v, incompDeg P v ≤ L_one_third ∧ incompDeg P v < 3^(13 K_one_third²)), K_BFT (posetWidthLe P K_BFT ∧ posetBalance P ≤ 5/18 → ∀ v, incompDeg P v ≤ L_BFT ∧ incompDeg P v < 2^(2^78)), K_BFT_dagger (posetWidthLe P K_BFT_dagger ∧ posetBalance P ≤ 5/18 → ∀ v, incompDeg P v ≤ L_BFT_dagger ∧ incompDeg P v < 2^(2^66)), and K_BFT_dagger_1e5 (posetWidthLe P K_BFT_dagger_1e5 ∧ posetBalance P ≤ 5/18 → ∀ v, incompDeg P v ≤ L_BFT_dagger_1e5 ∧ incompDeg P v < 2^(2^65)).",
       "lean_theorem": "PosetBalance.ak25b_range_bridge_specializations",
+      "lean_statement_sha256": "19f8c995d7aaa384458cb91af0c44b8ca21548e7ceb692bcab62e395efba999d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "19f8c995d7aaa384458cb91af0c44b8ca21548e7ceb692bcab62e395efba999d",
+      "justification": "PosetBalance.ak25b_range_bridge_specializations has four separate implications, each with its own PosetBalance.AK25bQuantitativeHyp instance. The weak range caps and strict outer bounds use the stated power of three and the cutoffs 78, 66 and 65.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.ak25b_range_bridge_specializations_nonvacuous"
     },
     {
       "id": "C50",
+      "claim_id": "C50",
+      "is_main": false,
       "informal_statement": "Upgrades tightened_canopy_certificates uniformly to every G ≥ G₀ across all three regimes (G₀ = 982000000, 40800000, 38900000), proving for each G ≥ G₀ the existence of integer floor j₀ ∈ (c_ell (log G)² / τ² - 1, c_ell (log G)² / τ²] with canopyConcentrationAt G τ j₀ ≤ canopyConcentration G τ c_ell < (η τ)² / (1 + (η τ)²), canopyDeficit G τ c_ell η < τ, and the e⁻¹ - τ margin inequality.",
       "lean_theorem": "PosetBalance.tightened_canopy_uniform",
+      "lean_statement_sha256": "b6373740ea9ecb1a71464b27ff962583f4399957802c782c592a17ae18cf417a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "b6373740ea9ecb1a71464b27ff962583f4399957802c782c592a17ae18cf417a",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.tightened_canopy_uniform supplies a floor in the left-open unit interval and both concentration comparisons for every G from each inclusive threshold. The deficit and target margins are strict in all three regimes.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C51",
+      "claim_id": "C51",
+      "is_main": false,
       "informal_statement": "Connects weighted_telescoping_antichain_sum to canopyDeficit G τ c_ell η: for b ≥ 2, h, a : Fin b → ℝ, and real parameters G, τ, c_ell, η, δ with 0 < τ, η < 1, 1 < G, 0 < (1 - η)² G² - 1, 0 < a i for all i, b²/2 ≤ ∑ a i, (1 - η) G ≤ 2b - 1, h 0 ≤ h (b - 1), h (b - 1) - h 0 ≤ c_ell G (log G)² / τ², and adjacent balance lower bounds e⁻¹ - √3 (h (j + 1) - h j) / max(a j, a (j + 1)) ≤ δ for all j : Fin (b - 1), concludes e⁻¹ - canopyDeficit G τ c_ell η ≤ δ.",
       "lean_theorem": "PosetBalance.canopy_deficit_from_antichain_telescoping",
+      "lean_statement_sha256": "852a15eac76ba75239342d9d94736584899896a3185096717b6e4bf1c8c64eda",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "852a15eac76ba75239342d9d94736584899896a3185096717b6e4bf1c8c64eda",
+      "justification": "PosetBalance.canopy_deficit_from_antichain_telescoping assumes positive weights, the sum and endpoint conditions, and all adjacent inequalities. It needs η < 1 and a positive deficit denominator, with no separate lower bound on η.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.canopy_deficit_from_antichain_telescoping_nonvacuous"
     },
     {
       "id": "C52",
+      "claim_id": "C52",
+      "is_main": false,
       "informal_statement": "For rational R, S with 0 < S < 4/5, 0 ≤ R ≤ S, and 7 ≤ S (9 + acppClaim25F (1 - R/S)), proves acppClaim25F (1 - R/S) = (7/2)√((1 - R/S)² + 1/4) - 1/4, caseDQuad R S ≤ 0, and 1 / (5 + 3√5) < 309 / 2500.",
       "lean_theorem": "PosetBalance.acpp_claim25_imp_caseDQuad",
+      "lean_statement_sha256": "cf30658ccf59f62fc2cadcec2eb70a770c373d2bfe17002ff2e4ca5f237cb79e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "cf30658ccf59f62fc2cadcec2eb70a770c373d2bfe17002ff2e4ca5f237cb79e",
+      "justification": "PosetBalance.acpp_claim25_imp_caseDQuad forces the square-root branch at 1−R/S, gives the rational quadratic inequality and proves the strict real comparison with 309/2500 under the full Claim 2.5 premise.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_claim25_imp_caseDQuad_nonvacuous"
     },
     {
       "id": "C53",
+      "claim_id": "C53",
+      "is_main": false,
       "informal_statement": "On any finite poset P with P.lt x z, P.incomp x y, P.incomp y z, cover ∀ w, ¬ (P.lt x w ∧ P.lt w z), and ∀ w, tripleBefore P y w x = 0 ∧ tripleBefore P z w y = 0, proves U_P(y) ⊆ U_P(x), D_P(x) ⊆ D_P(y), U_P(z) ⊆ U_P(y), D_P(y) ⊆ D_P(z), incompNbhd P y = {x, z}, and avgRank0 P y = |D_P(y)| + 1 - pairProb P y x + pairProb P z y.",
       "lean_theorem": "PosetBalance.adjacent_inversions_imp_rigid_structure",
+      "lean_statement_sha256": "24e59f3cc9b5209060384a8ce2ada28df4b559adc0210b471eba15b09e6d6c21",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "24e59f3cc9b5209060384a8ce2ada28df4b559adc0210b471eba15b09e6d6c21",
+      "justification": "PosetBalance.adjacent_inversions_imp_rigid_structure uses the cover and both vanishing counts for every intermediate vertex. It yields all four inclusions, the exact middle neighborhood and the signed rank identity.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.adjacent_inversions_imp_rigid_structure_nonvacuous"
     },
     {
       "id": "C54",
+      "claim_id": "C54",
+      "is_main": false,
       "informal_statement": "For all rational a < 1/3 and M > 0 with M ≤ a - (1 - a)(1 - 3a)/(1 - 2a), proves cBFT + (M : ℝ) / 6 < (a : ℝ).",
       "lean_theorem": "PosetBalance.acpp_rigid_displacement_imp_M_div_six",
+      "lean_statement_sha256": "6f110bd91e8ca3ebcaef887094ab3c7ab0ff3cde9344fc68906e6a6857c7c6aa",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "6f110bd91e8ca3ebcaef887094ab3c7ab0ff3cde9344fc68906e6a6857c7c6aa",
+      "justification": "PosetBalance.acpp_rigid_displacement_imp_M_div_six uses a strict upper bound of one third on a and a positive displacement M. The rational hypothesis implies the strict real margin M/6.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_rigid_displacement_imp_M_div_six_nonvacuous"
     },
     {
       "id": "C56",
+      "claim_id": "C56",
+      "is_main": false,
       "informal_statement": "For all b₁, b₂ : Bool and tl₁, tl₂ : List Bool, Nonempty (FinPoset.Iso (spOfNonemptyBlocks b₁ tl₁).toFinPoset (spOfNonemptyBlocks b₂ tl₂).toFinPoset) ↔ b₁ :: tl₁ = b₂ :: tl₂.",
       "lean_theorem": "PosetBalance.spOfNonemptyBlocks_iso_iff",
+      "lean_statement_sha256": "082523ed11898c2d1179e522d63b63b042ec956be4441c3fe67c689ce6d2efc0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "082523ed11898c2d1179e522d63b63b042ec956be4441c3fe67c689ce6d2efc0",
-      "nonvacuous_witness": null,
+      "justification": "PosetBalance.spOfNonemptyBlocks_iso_iff equates existence of an order isomorphism with equality of the full nonempty Boolean words, including words with no T block.",
       "witness_coverage": "inapplicable"
     },
     {
       "id": "C57",
+      "claim_id": "C57",
+      "is_main": false,
       "informal_statement": "For every P : SPPoset with P.IsInTFamily, there exists a unique pair p : Bool × List Bool such that p.1 :: p.2 ∈ (tCompositions P.size).filter (fun bs => bs.any id) and Nonempty (FinPoset.Iso P.toFinPoset (spOfNonemptyBlocks p.1 p.2).toFinPoset).",
       "lean_theorem": "PosetBalance.tFamily_existsUnique_canonical_iso",
+      "lean_statement_sha256": "f2656256844efbd07c37579a94d48104e7457fa1e5e6c79ca7222fa1a356bbcc",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "f2656256844efbd07c37579a94d48104e7457fa1e5e6c79ca7222fa1a356bbcc",
+      "justification": "PosetBalance.tFamily_existsUnique_canonical_iso makes the head and tail unique subject to both filtered membership and existence of an isomorphism. The isomorphism itself may vary.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.tFamily_existsUnique_canonical_iso_nonvacuous"
     },
     {
       "id": "C58",
+      "claim_id": "C58",
+      "is_main": false,
       "informal_statement": "For every natural number n, Nonempty (Quotient (tFamilyIsoSetoid n) ≃ Fin (narayanaA n - 1)).",
       "lean_theorem": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin",
+      "lean_statement_sha256": "60f0d3c50a15912729ae6cc56f1256e4dea9f7501876ef8c7e2ed4d8eabe6a77",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "60f0d3c50a15912729ae6cc56f1256e4dea9f7501876ef8c7e2ed4d8eabe6a77",
-      "nonvacuous_witness": null,
+      "justification": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin supplies an equivalence from the size-indexed quotient by actual order isomorphism to the indicated finite type for each n, including the empty cases.",
       "witness_coverage": "inapplicable"
     },
     {
       "id": "C59",
+      "claim_id": "C59",
+      "is_main": false,
       "informal_statement": "For all natural numbers n, i with i + 1 < n (including 2i + 2 > n), 5 * (Nat.fib (i + 1) : ℤ) * (Nat.fib (n - 1 - i) : ℤ) = (lucas n : ℤ) - (-1 : ℤ) ^ (i + 1) * lucasInt ((n : ℤ) - 2 - 2 * (i : ℤ)).",
       "lean_theorem": "PosetBalance.vajda_lucas_identity_signed",
+      "lean_statement_sha256": "a1c5b2d3bb3081c8a4d05a1a07051741bf13140b8ba01724698afa142aad7ee9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "a1c5b2d3bb3081c8a4d05a1a07051741bf13140b8ba01724698afa142aad7ee9",
+      "justification": "PosetBalance.vajda_lucas_identity_signed allows every i with i+1 < n. PosetBalance.lucasInt receives the integer difference, preserving the reflected half of the identity.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.vajda_lucas_identity_signed_nonvacuous"
     },
     {
       "id": "C60",
+      "claim_id": "C60",
+      "is_main": false,
       "informal_statement": "For every natural number n ≥ 1, (orderIdeals (fibPoset n)).card = 2 * n.",
       "lean_theorem": "PosetBalance.card_orderIdeals_fibPoset",
+      "lean_statement_sha256": "6c14c28992ada2209ebb0fb48beb9b4e95f4d8ead20f2153440e8067cc37d1b4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "6c14c28992ada2209ebb0fb48beb9b4e95f4d8ead20f2153440e8067cc37d1b4",
+      "justification": "PosetBalance.card_orderIdeals_fibPoset counts all downward-closed subsets, including the empty and full subsets, and asserts 2n precisely on the stated domain n ≥ 1.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.card_orderIdeals_fibPoset_nonvacuous"
     },
     {
       "id": "C61",
+      "claim_id": "C61",
+      "is_main": false,
       "informal_statement": "For every natural number n ≥ 3, slaveSet (fibPoset n) 0 1 = {2} (card 1) and slaveSet (fibPoset n) 1 0 = ∅ (card 0).",
       "lean_theorem": "PosetBalance.fibPoset_boundary_slaveSets",
+      "lean_statement_sha256": "b140b190e70abfe59a721ad85b8c6a324b9fe1696e88b1e484a81038812b66db",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "b140b190e70abfe59a721ad85b8c6a324b9fe1696e88b1e484a81038812b66db",
+      "justification": "PosetBalance.fibPoset_boundary_slaveSets supplies both boundary set equalities and both cardinalities, with the vertex at index two available already at n = 3.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.fibPoset_boundary_slaveSets_nonvacuous"
     },
     {
       "id": "C62",
+      "claim_id": "C62",
+      "is_main": false,
       "informal_statement": "For every n ≥ 3 and i + 1 < n, pairBalance (fibPoset n) i (i + 1) = F_{i+1} F_{n-1-i} / F_{n+1} = (L_n - (-1)^{i+1} lucasInt(n - 2 - 2i)) / (5 F_{n+1}), and pairBalance (fibPoset n) i (i + 1) = posetBalance (fibPoset n) ↔ i = 0 ∨ i = n - 2.",
       "lean_theorem": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary",
+      "lean_statement_sha256": "0edce1acd73fae984380ec29908a45c923045f8077a9843f53ea36c566114fb5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "0edce1acd73fae984380ec29908a45c923045f8077a9843f53ea36c566114fb5",
+      "justification": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary gives the product and signed Lucas formulas for each adjacent pair and the equivalence between equality to the global balance and the two boundary indices.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.fibPoset_pairBalance_signed_and_unique_boundary_nonvacuous"
     },
     {
       "id": "C63",
+      "claim_id": "C63",
+      "is_main": false,
       "informal_statement": "For every integer E ≥ 1, step count t : ℕ, and slope sequence r : ℕ → ℚ with 1 / 6000 ≤ r 0, (1 + 1 / (4 * akKBL2 E + 5)) * r k ≤ r (k + 1) for all k + 2 < t, and r k < 3 * E for all k + 1 < t, proves (1 + 1 / (4 * akKBL2 E + 5)) ^ (t - 2) < 18000 * E and t < akTUpper E.",
       "lean_theorem": "PosetBalance.ak25b_slope_growth_cap",
+      "lean_statement_sha256": "87f1ae7ab52a8c0badc277bfeb80cea50a76b5d8f72b0c0d45e883f63ca3a9f0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "87f1ae7ab52a8c0badc277bfeb80cea50a76b5d8f72b0c0d45e883f63ca3a9f0",
+      "justification": "PosetBalance.ak25b_slope_growth_cap separates k+2 < t for growth from k+1 < t for the upper bound. It proves both the power comparison and the strict step cap, including short sequences.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.ak25b_slope_growth_cap_nonvacuous"
     },
     {
       "id": "C64",
+      "claim_id": "C64",
+      "is_main": false,
       "informal_statement": "Proves that acppClaim25F is strictly increasing on [0, ∞), and that for 0 < S and 0 ≤ R₁ ≤ R₂ ≤ S, acppClaim25F (1 - R₂ / S) ≤ acppClaim25F (1 - R₁ / S) (justifying substituting any lower bound p_trip ≤ R such as ACPP eq. (2.6) into S * (9 + F(1 - R / S))).",
       "lean_theorem": "PosetBalance.acppClaim25F_strictMono_and_antitone_R",
+      "lean_statement_sha256": "50cff84a5d7c49c0dd1fc0e31eebd354cd3dd7f35f6d88746dbddf09f01d5c60",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "50cff84a5d7c49c0dd1fc0e31eebd354cd3dd7f35f6d88746dbddf09f01d5c60",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.acppClaim25F_strictMono_and_antitone_R proves strict increase on the nonnegative reals and the weak reversed inequality for ordered R values through S, including equal arguments.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C65",
+      "claim_id": "C65",
+      "is_main": false,
       "informal_statement": "For any finite poset P with posetBalance P ≤ 1 / 3, height ordering v : Fin (Fintype.card V) ≃ V, minimum-height index i₀ (i₀.val = 0), and consecutive rigid BFT triple (v k₀, v k₁, v k₂) (k₁ = k₀ + 1, k₂ = k₀ + 2, v k₀ < v k₂ cover, v k₀ ∥ v k₁, v k₁ ∥ v k₂, zero adjacent-inversion triple counts, avgRank0 P (v k₂) ≤ avgRank0 P (v k₀) + 2, and extremal endpoint displacement ∀ i, |avgRank0 P (v i) - i| ≤ max |avgRank0 P (v k₀) - k₀| |avgRank0 P (v k₂) - k₂|), proves from adjacent_inversions_imp_rigid_structure (including avgRank0 P (v k₁)) and linear-extension cut-splicing bijections that: (1) k₀.val = (lowerSet P (v k₁)).card; (2) pairProb P (v k₁) (v k₀) ≤ posetBalance P and pairProb P (v k₂) (v k₁) ≤ posetBalance P; (3) V(a) - a ≤ avgRank0 P (v k₂) - k₂.val and avgRank0 P (v k₀) - k₀.val ≤ a - V(a) with a = posetBalance P and V(a) = (1 - a)(1 - 3a)/(1 - 2a); and (4) avgRank0 P (v i₀) ≤ max |avgRank0 P (v k₀) - k₀| |avgRank0 P (v k₂) - k₂| and avgRank0 P (v i₀) ≤ a - V(a) (the exported kernel conjuncts are m ≤ H and m ≤ U, while H ≤ U follows immediately from the signed endpoint bounds and span premise).",
       "lean_theorem": "PosetBalance.acpp_rigid_claim43_displacement_bound",
+      "lean_statement_sha256": "60cc5c4b0223ed03449152390566ed06444e11b77a3260fc328c907a3546bc0b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "60cc5c4b0223ed03449152390566ed06444e11b77a3260fc328c907a3546bc0b",
+      "justification": "PosetBalance.acpp_rigid_claim43_displacement_bound keeps the sorted enumeration, zero index, cover, inversion, span, extremality and weak balance guards. It exports the predecessor count, both probabilities, both signed displacements and both initial-rank bounds. The comparison of the endpoint maximum with the final bound occurs inside the proof.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_rigid_claim43_displacement_bound_nonvacuous"
     },
     {
       "id": "C67",
+      "claim_id": "C67",
+      "is_main": false,
       "informal_statement": "For finite posets P, Q on V, finsets A₀, B₀, A', B', I_A, I_B, rational 0 < ε₁ ≤ 1, natural E with 1680 / ε₁ ≤ E, A₀.Nonempty, A₀.card ≤ B₀.card, A' ⊆ A₀, exact integer guards A₀.card ≤ 2 * A'.card and B₀.card ≤ 2 * B'.card, span enclosure B' ⊆ I_B, (1/4)-pair bound I_A.card * I_B.card ≤ 4 * (A'.card * B'.card), per-element variance bound ∀ x ∈ A₀, rankVar P x ≤ 603 / ε₁², conditioning variance bound (1/2) * ∑ x ∈ A', rankVar Q x ≤ ∑ x ∈ A', rankVar P x, and the §4 heavy-mode dichotomy triggered by 2 * akKML E < B'.card, proves in pure-kernel Lean 4: A'.Nonempty, B'.Nonempty, I_A.card ≤ 4 * A'.card, B₀.card ≤ 2 * I_B.card, and B₀.card ≤ 4 * akKML E.",
       "lean_theorem": "PosetBalance.ak25b_quarter_pair_range_bound",
+      "lean_statement_sha256": "2c74b6e3b26975c1e45f9a6c84ba5666f0fb3fbd23aec1cdfa1285627a14e1c5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "2c74b6e3b26975c1e45f9a6c84ba5666f0fb3fbd23aec1cdfa1285627a14e1c5",
+      "justification": "PosetBalance.ak25b_quarter_pair_range_bound uses exactly the two half-size guards, the stated inclusions, product and variance bounds and the triggered dichotomy on the same data. It returns both nonemptiness facts and all three cardinality bounds without requiring Q to extend P.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.ak25b_quarter_pair_range_bound_nonvacuous"
     },
     {
       "id": "C92",
+      "claim_id": "C92",
+      "is_main": false,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality and any x, y : V, orderPolytopeDev P x y = orderPolytopeDev P y x.",
       "lean_theorem": "PosetBalance.orderPolytopeDev_symm",
+      "lean_statement_sha256": "9a77df63ef7f605a804c62689c02045decdca0fad7b5291b5c6aa1d57c1fbc0d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "9a77df63ef7f605a804c62689c02045decdca0fad7b5291b5c6aa1d57c1fbc0d",
+      "justification": "PosetBalance.orderPolytopeDev_symm equates both real deviations for arbitrary ordered arguments, including equal vertices.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.orderPolytopeDev_symm_nonvacuous"
     },
     {
       "id": "C93",
+      "claim_id": "C93",
+      "is_main": false,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality and any distinct x, y : V (x ≠ y), 0 < orderPolytopeDev P x y.",
       "lean_theorem": "PosetBalance.orderPolytopeDev_pos",
+      "lean_statement_sha256": "6d030627d6a6b4cfba9c161afca84bd2edb8aa553247ff6efbe14744c3115443",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "6d030627d6a6b4cfba9c161afca84bd2edb8aa553247ff6efbe14744c3115443",
+      "justification": "PosetBalance.orderPolytopeDev_pos gives strict positivity for every distinct pair, including comparable vertices, using the finite spacing contribution.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.orderPolytopeDev_pos_nonvacuous"
     },
     {
       "id": "C94",
+      "claim_id": "C94",
+      "is_main": false,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality and any x : V, (1 : ℝ) ≤ (acppWindow P x : ℝ).",
       "lean_theorem": "PosetBalance.acppWindow_ge_one",
+      "lean_statement_sha256": "fd01e98fe4ae53ac5b38050ab729924fe03d3e31c65e942d0c1c7639b3a6e5aa",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "fd01e98fe4ae53ac5b38050ab729924fe03d3e31c65e942d0c1c7639b3a6e5aa",
+      "justification": "PosetBalance.acppWindow_ge_one bounds the real image of the mean predecessor window below by one for every vertex, including minima.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acppWindow_ge_one_nonvacuous"
     },
     {
       "id": "C95",
+      "claim_id": "C95",
+      "is_main": false,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality and any distinct x, y : V (x ≠ y), (acppWindow P x : ℝ) / Real.sqrt 3 ≤ orderPolytopeDev P x y (proved unconditionally in pure-kernel Lean 4 over `linearExtensions P` via adjacent-block fiber conditioning and Cauchy–Schwarz).",
       "lean_theorem": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev",
+      "lean_statement_sha256": "83ec5223de7e2a8a86f3e2358980e988bce8f6b049a4fafbbaeebe3ee4f1ae03",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "83ec5223de7e2a8a86f3e2358980e988bce8f6b049a4fafbbaeebe3ee4f1ae03",
+      "justification": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev proves the window divided by √3 is at most the real deviation for every distinct pair by summing over insertion slots and applying finite Cauchy–Schwarz.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acppWindow_div_sqrt3_le_orderPolytopeDev_nonvacuous"
     },
     {
       "id": "C96",
+      "claim_id": "C96",
+      "is_main": false,
       "informal_statement": "For any finite posets P, Q on a finite type V with decidable equality such that Q extends P (∀ x y : V, P.lt x y → Q.lt x y) and any s, t : V, with ρ = (extCount Q : ℝ) / (extCount P : ℝ), proves both |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) - ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))| ≤ Real.sqrt (rankDiffVar P s t : ℝ) * Real.sqrt ((1 - ρ) / ρ) and |((avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ)) - ((avgRank0 P t : ℝ) - (avgRank0 P s : ℝ))| ≤ orderPolytopeDev P s t * Real.sqrt ((1 - ρ) / ρ).",
       "lean_theorem": "PosetBalance.cond_height_cauchy_schwarz",
+      "lean_statement_sha256": "504facdc1d8887dd3bea4bf2ce5a946f52006c8d0bf31cb451287d01e935279d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "504facdc1d8887dd3bea4bf2ce5a946f52006c8d0bf31cb451287d01e935279d",
+      "justification": "PosetBalance.cond_height_cauchy_schwarz assumes inclusion of strict orders on the same carrier. Both inequalities bound the absolute shift of the same height difference with the factor √((1−ρ)/ρ), including ρ = 1 and coincident vertices.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.cond_height_cauchy_schwarz_nonvacuous"
     },
     {
       "id": "C97",
+      "claim_id": "C97",
+      "is_main": false,
       "informal_statement": "For any finite type V with decidable equality assuming HaqiIdealHyp V (Haqi 2026 arXiv:2608.12678v2 Thm. 4.1 unweighted form), any finite poset Q on V, and any nonempty proper order ideal I : Finset V (I.Nonempty, (Finset.univ \\ I).Nonempty, ∀ x y, y ∈ I → Q.lt x y → x ∈ I), proves ∃ s ∈ I, ∃ t ∈ Finset.univ \\ I, (avgRank0 Q t : ℝ) - (avgRank0 Q s : ℝ) ≤ ((I.filter (fun x => ∀ y ∈ I, ¬ Q.lt x y)).card : ℝ) + (((Finset.univ \\ I).filter (fun y => ∀ x ∈ Finset.univ \\ I, ¬ Q.lt x y)).card : ℝ) - 1.",
       "lean_theorem": "PosetBalance.haqi_ideal_gap_bound",
+      "lean_statement_sha256": "c09e2b2477ad87ee7dda2b910dada4aeee747b6f81706a9e1daa4ebfddaf9134",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "c09e2b2477ad87ee7dda2b910dada4aeee747b6f81706a9e1daa4ebfddaf9134",
+      "justification": "PosetBalance.haqi_ideal_gap_bound takes any nonempty proper ideal on the given carrier. Duality gives one element on each side and the signed height gap bounded by the two boundary counts minus one. Lean proves this claim only under PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.haqi_ideal_gap_bound_cited_nonvacuous"
     },
     {
       "id": "C68",
+      "claim_id": "C68",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with hardened 4-field ACPPOrderPolytopeHyp P and standalone HaqiIdealHyp V, height-sorted bijection v_ord : Fin (Fintype.card V) ≃ V (∀ i ≤ j, avgRank0 P (v_ord i) ≤ avgRank0 P (v_ord j)), maximal adjacent gap G > 0 attained at (u, v) = (v_ord k₀, v_ord (k₀ + 1)), low balance (posetBalance P : ℝ) ≤ Real.exp (-1) - τ (0 < τ), cut length ℓ > 0, nonnegative integer j₀ : ℕ with (j₀ : ℝ) * G ≤ ℓ, and free parameter 0 < η < 1 satisfying canopyConcentrationAt G τ j₀ < η² τ² / (1 + η² τ²), constructs the genuine canopy-cut extension poset Q on P and canopy antichain B of P with I := {z : avgRank0 P z ≤ avgRank0 P u} and proves in pure-kernel Lean 4 (using unconditional cond_height_cauchy_schwarz and pure-kernel haqi_ideal_gap_bound): (1) Q extends P; (2) exact conditioning event σ ∈ linearExtensions Q ↔ σ ∈ linearExtensions P ∧ (∀ z, h_P(z) ≤ h_P(u) - ℓ → σ z < σ u) ∧ (∀ z, h_P(v) + ℓ ≤ h_P(z) → σ v < σ z); (3) tail concentration 1 - extCount Q / extCount P ≤ canopyConcentrationAt G τ j₀; (4) 0 < extCount Q; (5) conditional height loss ∀ s ∈ I, ∀ t ∈ univ \\ I, (1 - η) * G ≤ h_Q(t) - h_Q(s); (6) B is a P-antichain; (7) (1 - η) * G ≤ 2 * B.card - 1; and (8) ∀ x ∈ B, ∀ y ∈ B, h_P(y) - h_P(x) ≤ ℓ.",
       "lean_theorem": "PosetBalance.acpp_canopy_cond_height_loss",
+      "lean_statement_sha256": "04a0e8f6dfb48b927c4f5996d54b1a010e5162631fbae589f6ca66fe8f574ef5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "04a0e8f6dfb48b927c4f5996d54b1a010e5162631fbae589f6ca66fe8f574ef5",
+      "justification": "PosetBalance.acpp_canopy_cond_height_loss retains the positive maximal gap, low balance, index constraint j₀G ≤ ℓ and strict concentration premise. One Q and B jointly give the extension, event equivalence, loss estimate, positive count, conditional gap, antichain, size and span assertions. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_canopy_cond_height_loss_cited_nonvacuous"
     },
     {
       "id": "C69",
+      "claim_id": "C69",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with hardened 4-field ACPPOrderPolytopeHyp P (no HaqiIdealHyp needed), any P-antichain B with 2 ≤ B.card, real parameters 0 < τ, η < 1, 1 < G, 0 < (1 - η)² G² - 1, (1 - η) * G ≤ 2 * B.card - 1, and h_P-span ∀ x ∈ B, ∀ y ∈ B, (avgRank0 P y : ℝ) - (avgRank0 P x : ℝ) ≤ c_ell * G * (Real.log G)² / τ², sorts B by avgRank0 P, applies weighted telescoping with concrete window weights acppWindow P x = a_x and unconditional acppWindow_div_sqrt3_le_orderPolytopeDev, and produces an actual incomparable pair x ∈ B, y ∈ B with P.incomp x y, Real.exp (-1) - canopyDeficit G τ c_ell η ≤ (pairBalance P x y : ℝ), and Real.exp (-1) - canopyDeficit G τ c_ell η ≤ (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.acpp_canopy_antichain_pair_transfer",
+      "lean_statement_sha256": "632fef44ae980afc1c896ddf45e6b65839cfbf096b8bb2131ed8b8a9ae86a121",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "632fef44ae980afc1c896ddf45e6b65839cfbf096b8bb2131ed8b8a9ae86a121",
+      "justification": "PosetBalance.acpp_canopy_antichain_pair_transfer sorts the antichain in the proof and returns members with both pair and global bounds from the stated span and size guards. No ideal inequality or separate positivity of η is required. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_canopy_antichain_pair_transfer_cited_nonvacuous"
     },
     {
       "id": "C70",
+      "claim_id": "C70",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with hardened 4-field ACPPOrderPolytopeHyp P and standalone HaqiIdealHyp V, any K ≥ 1, and real parameters 0 < τ < Real.exp (-1), 0 < η < 1, 0 < c_ell, 1 < G₀ satisfying 2 * Real.sqrt 3 * G₀ / τ ≤ K and the uniform ∀ G ≥ G₀ certificates (∃ j₀ : ℕ, j₀ * G ≤ c_ell G (log G)² / τ² ∧ canopyConcentrationAt G τ j₀ < η² τ² / (1 + η² τ²), canopyDeficit G τ c_ell η < τ, and 1 < (1 - η) * G), wires ACPP Prop. 6.1, C68, and C69 in pure-kernel Lean 4 to prove posetWidthLe P K ∨ Real.exp (-1) - τ < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.acpp_large_width_canopy_lower_bound",
+      "lean_statement_sha256": "25aff17d0819f9f9e94bb2bc58d87270a453af84981855df64184e206ff3289b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "25aff17d0819f9f9e94bb2bc58d87270a453af84981855df64184e206ff3289b",
+      "justification": "PosetBalance.acpp_large_width_canopy_lower_bound uses a certificate at every G ≥ G₀ with a possibly varying index. The conclusion permits the inclusive width cap or the strict real balance improvement. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_large_width_canopy_lower_bound_cited_nonvacuous"
     },
     {
       "id": "C71",
+      "claim_id": "C71",
+      "is_main": false,
       "informal_statement": "Certifies concentration, balance deficit, target margin, and nonnegative integer floor j₀ : ℕ in (c_ell (log G)² / τ² - 1, c_ell (log G)² / τ²] uniformly for every G ≥ (19 / 7)^25 (base 1/3 regime: τ = 17/500, c_ell = 25, η = 1/2, target 1/3) and every G ≥ (19 / 7)^22 (base BFT regime: τ = 9/100, c_ell = 25, η = 1/2, target cBFT + 1/700), matching Corollary 6's exact manuscript factor c_ell = 25 for both base regimes.",
       "lean_theorem": "PosetBalance.base_canopy_uniform",
+      "lean_statement_sha256": "f4083fd25857b93c59bcbfb756eb03f255b8a1010fea317ce61fc44a1fd58c79",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "f4083fd25857b93c59bcbfb756eb03f255b8a1010fea317ce61fc44a1fd58c79",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.base_canopy_uniform certifies the floor, concentration, deficit and strict margins at and above both thresholds, with powers 25 and 22 and common length factor 25.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "C75",
+      "claim_id": "C75",
+      "is_main": false,
       "informal_statement": "For any finite poset P on a finite type V with decidable equality and any elements x, y, w : V with P.incomp x y and 0 < tripleBefore P y w x, there exists v ∈ ({x, y, w} : Set V) such that oneNbhdDeletionSet P x y w ⊆ incompNbhd P v.",
       "lean_theorem": "PosetBalance.one_neighborhood_deletion_subset_incompNbhd",
+      "lean_statement_sha256": "2d907495430c59c1564cbdedcba0ece393f9145dc3fe2c73338a4ffbc4e581ee",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "2d907495430c59c1564cbdedcba0ece393f9145dc3fe2c73338a4ffbc4e581ee",
+      "justification": "PosetBalance.one_neighborhood_deletion_subset_incompNbhd gives a pivot among the three named vertices for the entire deletion set under incomparability and a positive count. No degree cap is needed.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.one_neighborhood_deletion_subset_incompNbhd_nonvacuous"
     },
     {
       "id": "C76",
+      "claim_id": "C76",
+      "is_main": false,
       "informal_statement": "For any finite non-chain poset P on a finite type V with decidable equality (∃ x y : V, P.incomp x y), the canonical stripped core min2Core P = P.subposet (fun z => z ∉ strictLowerChain P) satisfies: (1) ∃ x y, (min2Core P).incomp x y; (2) 2 ≤ (minElems (min2Core P)).card; (3) posetBalance (min2Core P) = posetBalance P; (4) ∀ z, incompDeg (min2Core P) z = incompDeg P z.val; and (5) ∀ K : ℕ, 1 ≤ K → (posetWidthLe (min2Core P) K ↔ posetWidthLe P K).",
       "lean_theorem": "PosetBalance.min2Core_reduction",
+      "lean_statement_sha256": "54f730fea3330a7c92608b965bbc24e4a1881c3c0cd730f58cf777ceb85b9eb2",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "54f730fea3330a7c92608b965bbc24e4a1881c3c0cd730f58cf777ceb85b9eb2",
+      "justification": "PosetBalance.min2Core_reduction preserves an incomparable pair, balance, each surviving degree and all width tests at K ≥ 1 after deleting the full initial chain, and guarantees at least two remaining minima.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.min2Core_reduction_nonvacuous"
     },
     {
       "id": "C77",
+      "claim_id": "C77",
+      "is_main": false,
       "informal_statement": "For any finite non-chain poset P on a finite type V with decidable equality (∃ x y : V, P.incomp x y) and element m : V with minElems P = {m}, we have: (1) ∀ z : V, z ≠ m → P.lt m z; (2) ∃ x y, (P.subposet (· ≠ m)).incomp x y; (3) posetBalance (P.subposet (· ≠ m)) = posetBalance P; (4) ∀ z, incompDeg (P.subposet (· ≠ m)) z = incompDeg P z.val; and (5) ∀ K : ℕ, 1 ≤ K → (posetWidthLe (P.subposet (· ≠ m)) K ↔ posetWidthLe P K).",
       "lean_theorem": "PosetBalance.strip_unique_min_reduction",
+      "lean_statement_sha256": "9790188c92d81b6a6ef9c02fe10e107e9611d4bf3f24f9b2ab4078bdc7c2779c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "9790188c92d81b6a6ef9c02fe10e107e9611d4bf3f24f9b2ab4078bdc7c2779c",
+      "justification": "PosetBalance.strip_unique_min_reduction proves the unique minimum lies below every other element and preserves nonchain status, balance, remaining degrees and width tests for K ≥ 1 after its deletion.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.strip_unique_min_reduction_nonvacuous"
     },
     {
       "id": "C78",
+      "claim_id": "C78",
+      "is_main": false,
       "informal_statement": "For any finite non-chain poset P on a finite type V with decidable equality (∃ x y : V, P.incomp x y), any natural number D ≥ 7 with ∀ v : V, incompDeg P v ≤ D, assuming (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P) (with no `hmin2` premise), proves cBFT + (etaDagger D : ℝ) < (posetBalance P : ℝ) and cBFT + (etaStar D : ℝ) < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.acpp_small_range_poset_bridge_any_nonchain",
+      "lean_statement_sha256": "5e09b6954c78d903695479f0b76a36c76b2c581aa271c4c26850cd3e1adb7b7e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "5e09b6954c78d903695479f0b76a36c76b2c581aa271c4c26850cd3e1adb7b7e",
+      "justification": "PosetBalance.acpp_small_range_poset_bridge_any_nonchain accepts either balance at least one third or PosetBalance.ACPPExtremalTripleCoreHyp on PosetBalance.min2Core. For every nonchain with global cap D ≥ 7 it gives both strict margins without an initial two-minimum assumption.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.acpp_small_range_poset_bridge_any_nonchain_nonvacuous"
     },
     {
       "id": "C79",
+      "claim_id": "C79",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with hardened 4-field ACPPOrderPolytopeHyp P and standalone HaqiIdealHyp V, proves posetWidthLe P K_one_third ∨ (Real.exp (-1) - 17 / 500 < (posetBalance P : ℝ) ∧ (1 : ℝ) / 3 < (posetBalance P : ℝ)).",
       "lean_theorem": "PosetBalance.cor6_large_width_one_third",
+      "lean_statement_sha256": "31751a3327f79cf408ce4c5f2cfdce33465e724bd153c8c273a6fceaf03319cb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "31751a3327f79cf408ce4c5f2cfdce33465e724bd153c8c273a6fceaf03319cb",
+      "justification": "PosetBalance.cor6_large_width_one_third gives the inclusive base width cap or both strict real balance comparisons, at the exponential margin 17/500 and at one third. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.cor6_large_width_one_third_cited_nonvacuous"
     },
     {
       "id": "C80",
+      "claim_id": "C80",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with hardened 4-field ACPPOrderPolytopeHyp P and standalone HaqiIdealHyp V, proves posetWidthLe P K_BFT ∨ (Real.exp (-1) - 9 / 100 < (posetBalance P : ℝ) ∧ cBFT + 1 / 700 < (posetBalance P : ℝ)).",
       "lean_theorem": "PosetBalance.cor6_large_width_bft",
+      "lean_statement_sha256": "8a9aed51fea61acffb951ddcdae59a164776f7ccae2f22872ae1fe0a8b13a58e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "8a9aed51fea61acffb951ddcdae59a164776f7ccae2f22872ae1fe0a8b13a58e",
+      "justification": "PosetBalance.cor6_large_width_bft gives the base BFT width alternative or the conjunction of strict comparisons using 9/100 and the BFT increment 1/700. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.cor6_large_width_bft_cited_nonvacuous"
     },
     {
       "id": "C81",
+      "claim_id": "C81",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with ACPPOrderPolytopeHyp P, HaqiIdealHyp V, and AK25bQuantitativeHyp P K_one_third (1 / 6) E_one_third, proves (∀ v : V, incompDeg P v ≤ L_one_third) ∨ (1 : ℝ) / 3 < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.cor6_large_range_one_third",
+      "lean_statement_sha256": "9ba7a6b3b4798fac9bbe8c5e04bd89bf9df9d618537282f99bfc319fe1531f18",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "9ba7a6b3b4798fac9bbe8c5e04bd89bf9df9d618537282f99bfc319fe1531f18",
+      "justification": "PosetBalance.cor6_large_range_one_third additionally assumes PosetBalance.AK25bQuantitativeHyp at the base one-third threshold and ε₀ = 1/6. The alternative to a uniform degree cap is strict improvement over one third in ℝ. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.cor6_large_range_one_third_cited_nonvacuous"
     },
     {
       "id": "C82",
+      "claim_id": "C82",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with ACPPOrderPolytopeHyp P, HaqiIdealHyp V, and AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT, proves (∀ v : V, incompDeg P v ≤ L_BFT) ∨ (5 : ℚ) / 18 < posetBalance P.",
       "lean_theorem": "PosetBalance.cor6_large_range_bft",
+      "lean_statement_sha256": "81f653f879a24d09bb31b3c6332ccca857fada3273b7bd49365dd27b1038a9d9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "81f653f879a24d09bb31b3c6332ccca857fada3273b7bd49365dd27b1038a9d9",
+      "justification": "PosetBalance.cor6_large_range_bft additionally assumes PosetBalance.AK25bQuantitativeHyp at the base BFT threshold and ε₀ = 2/9. The alternative to the stated degree cap is strict improvement over 5/18 in ℚ. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.cor6_large_range_bft_cited_nonvacuous"
     },
     {
       "id": "C83",
+      "claim_id": "C83",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with hardened 4-field ACPPOrderPolytopeHyp P (no HaqiIdealHyp needed), any antichain B : Finset V of cardinality B.card ≥ 2 (∀ u ∈ B, ∀ v ∈ B, u ≠ v → P.incomp u v), and any injective height-sorted enumeration x : Fin B.card → V of B (∀ i, x i ∈ B; ∀ i ≤ j, avgRank0 P (x i) ≤ avgRank0 P (x j)), there exists an adjacent index j : Fin (B.card - 1) such that Real.exp (-1) - 2 * Real.sqrt 3 * ((avgRank0 P (x (B.card - 1)) : ℝ) - (avgRank0 P (x 0) : ℝ)) / ((B.card : ℝ) * ((B.card : ℝ) - 1)) ≤ (pairBalance P (x j) (x (j + 1)) : ℝ).",
       "lean_theorem": "PosetBalance.thm7_antichain_pair_balance_bound",
+      "lean_statement_sha256": "7cb3cdf3cbda74c67c4909fcdd64afa1b2e9f4a59af1695ee6e10d914000a36f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "7cb3cdf3cbda74c67c4909fcdd64afa1b2e9f4a59af1695ee6e10d914000a36f",
+      "justification": "PosetBalance.thm7_antichain_pair_balance_bound takes any injective height-sorted listing of the antichain, allowing ties. It gives a successive pair in that listing with the stated span penalty and denominator b(b−1). Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.thm7_antichain_pair_balance_bound_cited_nonvacuous"
     },
     {
       "id": "C84",
+      "claim_id": "C84",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with ACPPOrderPolytopeHyp P and HaqiIdealHyp V, proves posetWidthLe P K_one_third_dagger ∨ (1 : ℝ) / 3 < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.thm7_tightened_large_width_one_third",
+      "lean_statement_sha256": "5e8df5c9c046460544f08042ab3778beda95b677c876a4223fb19e4c4f5d28a8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "5e8df5c9c046460544f08042ab3778beda95b677c876a4223fb19e4c4f5d28a8",
+      "justification": "PosetBalance.thm7_tightened_large_width_one_third uses the tightened width cap 98470091648 and strict balance above one third as the two alternatives. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.thm7_tightened_large_width_one_third_cited_nonvacuous"
     },
     {
       "id": "C85",
+      "claim_id": "C85",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with ACPPOrderPolytopeHyp P and HaqiIdealHyp V, proves posetWidthLe P K_BFT_dagger ∨ cBFT + 1 / 700 < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.thm7_tightened_large_width_bft",
+      "lean_statement_sha256": "8a13508cd1a62cd4f9b39a32cf90637f831175b8cb3786b8af6a8cdcc88a2db1",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "8a13508cd1a62cd4f9b39a32cf90637f831175b8cb3786b8af6a8cdcc88a2db1",
+      "justification": "PosetBalance.thm7_tightened_large_width_bft uses the tightened width cap 1569398780 and strict balance above the BFT constant plus 1/700. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.thm7_tightened_large_width_bft_cited_nonvacuous"
     },
     {
       "id": "C86",
+      "claim_id": "C86",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with ACPPOrderPolytopeHyp P and HaqiIdealHyp V, proves posetWidthLe P K_BFT_dagger_1e5 ∨ cBFT + 1 / 100000 < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.thm7_tightened_large_width_1e5",
+      "lean_statement_sha256": "0bb654067e8f555b19ce7e63f412b986ea4782dec10fd7b0162d2b9c85500095",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "0bb654067e8f555b19ce7e63f412b986ea4782dec10fd7b0162d2b9c85500095",
+      "justification": "PosetBalance.thm7_tightened_large_width_1e5 uses the width cap 1473102812 with the smaller strict increment 1/100000. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.thm7_tightened_large_width_1e5_cited_nonvacuous"
     },
     {
       "id": "C87",
+      "claim_id": "C87",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with ACPPOrderPolytopeHyp P, HaqiIdealHyp V, and AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2)), proves (∀ v : V, incompDeg P v ≤ L_BFT_dagger) ∨ (5 : ℚ) / 18 < posetBalance P.",
       "lean_theorem": "PosetBalance.thm7_tightened_large_range_bft",
+      "lean_statement_sha256": "b40e1ac385e3bc9078fe3685b30c054718d8c6f21be02ab318396247663a8b27",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "b40e1ac385e3bc9078fe3685b30c054718d8c6f21be02ab318396247663a8b27",
+      "justification": "PosetBalance.thm7_tightened_large_range_bft also needs PosetBalance.AK25bQuantitativeHyp calibrated at the squared tightened BFT threshold with ε₀ = 2/9. The balance alternative is the strict rational 5/18 bound. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.thm7_tightened_large_range_bft_cited_nonvacuous"
     },
     {
       "id": "C88",
+      "claim_id": "C88",
+      "is_main": false,
       "informal_statement": "For any finite poset P on V with ACPPOrderPolytopeHyp P, HaqiIdealHyp V, and AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2)), proves (∀ v : V, incompDeg P v ≤ L_BFT_dagger_1e5) ∨ cBFT + 1 / 100000 < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.thm7_tightened_large_range_1e5",
+      "lean_statement_sha256": "040c00608503c137070a11752a99cf7804580abc0dfc7432ae26dfa0be4a2350",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "040c00608503c137070a11752a99cf7804580abc0dfc7432ae26dfa0be4a2350",
+      "justification": "PosetBalance.thm7_tightened_large_range_1e5 also needs PosetBalance.AK25bQuantitativeHyp calibrated at the squared smaller threshold with ε₀ = 2/9. The balance alternative uses the real BFT increment 1/100000. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.thm7_tightened_large_range_1e5_cited_nonvacuous"
     },
     {
       "id": "C89",
+      "claim_id": "C89",
+      "is_main": true,
       "informal_statement": "For any finite non-chain poset P on V (∃ x y : V, P.incomp x y), assuming (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P) (no `hmin2` premise), hardened 4-field ACPPOrderPolytopeHyp P, standalone HaqiIdealHyp V, and AK25bQuantitativeHyp P K_BFT (2 / 9) E_BFT, proves cBFT + (etaStar L_BFT : ℝ) < (posetBalance P : ℝ) and cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 79)) < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.global_base_bft_tower_any_nonchain",
+      "lean_statement_sha256": "a2ac865376299e12e0c9f02fb0313def4e708b4cd2ba90f1a20bf48d08064308",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "a2ac865376299e12e0c9f02fb0313def4e708b4cd2ba90f1a20bf48d08064308",
+      "justification": "PosetBalance.global_base_bft_tower_any_nonchain requires a nonchain, either balance at least one third on P or PosetBalance.ACPPExtremalTripleCoreHyp on PosetBalance.min2Core P, and the base PosetBalance.AK25bQuantitativeHyp instance at 2/9. It gives separate strict lower bounds with the base correction and the three-level reciprocal at 79. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.global_base_bft_tower_any_nonchain_cited_nonvacuous"
     },
     {
       "id": "C90",
+      "claim_id": "C90",
+      "is_main": true,
       "informal_statement": "For any finite non-chain poset P on V (∃ x y : V, P.incomp x y), assuming (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P) (no `hmin2` premise), hardened 4-field ACPPOrderPolytopeHyp P, standalone HaqiIdealHyp V, and AK25bQuantitativeHyp P K_BFT_dagger (2 / 9) (E_BFT_at (K_BFT_dagger ^ 2)), proves cBFT + (etaDagger L_BFT_dagger : ℝ) < (posetBalance P : ℝ) and cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 66)) < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.global_bft_tower_any_nonchain",
+      "lean_statement_sha256": "c2ff4197b0c2ad9aedf80003a07c8b39ec4406425fb161d543a768024902aa52",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "lean_statement_sha256": "c2ff4197b0c2ad9aedf80003a07c8b39ec4406425fb161d543a768024902aa52",
+      "justification": "PosetBalance.global_bft_tower_any_nonchain requires a nonchain, either balance at least one third on P or PosetBalance.ACPPExtremalTripleCoreHyp on PosetBalance.min2Core P, and PosetBalance.AK25bQuantitativeHyp at 2/9 with the tightened squared threshold. It gives the tightened correction and the strict reciprocal margin at 66. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.global_bft_tower_any_nonchain_cited_nonvacuous"
     },
     {
       "id": "C91",
+      "claim_id": "C91",
+      "is_main": false,
       "informal_statement": "For any finite non-chain poset P on V (∃ x y : V, P.incomp x y), assuming (1 : ℚ) / 3 ≤ posetBalance P ∨ ACPPExtremalTripleCoreHyp (min2Core P) (no `hmin2` premise), hardened 4-field ACPPOrderPolytopeHyp P, standalone HaqiIdealHyp V, and AK25bQuantitativeHyp P K_BFT_dagger_1e5 (2 / 9) (E_BFT_at (K_BFT_dagger_1e5 ^ 2)), proves cBFT + (etaDagger L_BFT_dagger_1e5 : ℝ) < (posetBalance P : ℝ) and cBFT + (1 : ℝ) / (2 : ℝ) ^ (2 ^ (2 ^ 65)) < (posetBalance P : ℝ).",
       "lean_theorem": "PosetBalance.global_bft_tower_1e5_any_nonchain",
+      "lean_statement_sha256": "e274b69c37fef7e1620ca9f7ef8adc2d0922b52cb2482ad1018bf3e7783e5807",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "e274b69c37fef7e1620ca9f7ef8adc2d0922b52cb2482ad1018bf3e7783e5807",
+      "justification": "PosetBalance.global_bft_tower_1e5_any_nonchain requires a nonchain, either balance at least one third on P or PosetBalance.ACPPExtremalTripleCoreHyp on PosetBalance.min2Core P, and PosetBalance.AK25bQuantitativeHyp at 2/9 with the smaller squared threshold. It gives both the corresponding tightened correction and the reciprocal margin at 65. Lean proves this claim only under PosetBalance.ACPPOrderPolytopeHyp (Aires–Chan–Pak–Panova, §§5.1–5.2, the four order-polytope inequalities on P) and PosetBalance.HaqiIdealHyp (Haqi, Theorem 4.1, unweighted ideal inequality on the carrier).",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.global_bft_tower_1e5_any_nonchain_cited_nonvacuous"
     },
     {
       "id": "H01",
+      "claim_id": "H01",
+      "is_main": false,
       "informal_statement": "For any type V, any FinPoset P on V, and any element x : V, ¬ P.lt x x.",
       "lean_theorem": "PosetBalance.FinPoset.lt_irrefl",
+      "lean_statement_sha256": "cf00be1383c1205c1861517af1ff005e1572c1a46cd155817762b0142873be56",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "cf00be1383c1205c1861517af1ff005e1572c1a46cd155817762b0142873be56",
+      "justification": "PosetBalance.FinPoset.lt_irrefl derives strict irreflexivity at every vertex from the bundled order laws on any type.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.lt_irrefl_nonvacuous"
     },
     {
       "id": "H02",
+      "claim_id": "H02",
+      "is_main": false,
       "informal_statement": "For any type V, any FinPoset P on V, and any x, y, z : V, if P.lt x y and P.lt y z then P.lt x z.",
       "lean_theorem": "PosetBalance.FinPoset.lt_trans",
+      "lean_statement_sha256": "1d823e0942646951844705ad0c4cfa314c4d73f8c0d3e88b248e449c8afb1f9d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "1d823e0942646951844705ad0c4cfa314c4d73f8c0d3e88b248e449c8afb1f9d",
+      "justification": "PosetBalance.FinPoset.lt_trans composes the two strict comparisons on an arbitrary carrier without a finiteness condition.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.lt_trans_nonvacuous"
     },
     {
       "id": "H03",
+      "claim_id": "H03",
+      "is_main": false,
       "informal_statement": "For any natural number n and Boolean relation ltB : Fin n → Fin n → Bool with isStrictPosetBool ltB = true, every i : Fin n satisfies ¬ (ltB i i = true).",
       "lean_theorem": "PosetBalance.isStrictPosetBool_irrefl",
+      "lean_statement_sha256": "5effb61a10603ccd470b24a3c06e8e1b72385bce83db31f232150681fed40fa9",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "5effb61a10603ccd470b24a3c06e8e1b72385bce83db31f232150681fed40fa9",
+      "justification": "PosetBalance.isStrictPosetBool_irrefl extracts failure of every diagonal entry from success of the Boolean strict-order test on any finite index type of the given size.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.isStrictPosetBool_irrefl_nonvacuous"
     },
     {
       "id": "H04",
+      "claim_id": "H04",
+      "is_main": false,
       "informal_statement": "For any natural number n and Boolean relation ltB : Fin n → Fin n → Bool with isStrictPosetBool ltB = true, for all i, j, k : Fin n, if ltB i j = true and ltB j k = true then ltB i k = true.",
       "lean_theorem": "PosetBalance.isStrictPosetBool_trans",
+      "lean_statement_sha256": "9a14bbcbb290b57c79d885706bfd2dea07d3581c0edbe4e9036ea8b3eda3fa06",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "9a14bbcbb290b57c79d885706bfd2dea07d3581c0edbe4e9036ea8b3eda3fa06",
+      "justification": "PosetBalance.isStrictPosetBool_trans extracts the implication for every triple of indices from the same Boolean test, without any distinctness guard.",
+      "witness_coverage": "required",
       "nonvacuous_witness": "PosetBalance.Sanity.isStrictPosetBool_trans_nonvacuous"
     },
     {
       "id": "H05",
+      "claim_id": "H05",
+      "is_main": false,
       "informal_statement": "The concrete 5-element Boolean relation ltBoolF5 satisfies isStrictPosetBool ltBoolF5 = true.",
       "lean_theorem": "PosetBalance.isStrictPosetBool_F5",
+      "lean_statement_sha256": "131c22929bb97373206a4618e14667fae5a80d5a5e0cd224463c80fc0dca6e58",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "131c22929bb97373206a4618e14667fae5a80d5a5e0cd224463c80fc0dca6e58",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.isStrictPosetBool_F5 verifies the actual five-index Boolean comparison i+2 ≤ j under the stated strict-order test.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "H06",
+      "claim_id": "H06",
+      "is_main": false,
       "informal_statement": "The concrete 7-element Boolean relation ltBoolSP7 satisfies isStrictPosetBool ltBoolSP7 = true.",
       "lean_theorem": "PosetBalance.isStrictPosetBool_SP7",
+      "lean_statement_sha256": "388c9cd9b8191e4fd3129956cebfb0d2388dd9bae02f37776c49bfe280d323a5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "lean_statement_sha256": "388c9cd9b8191e4fd3129956cebfb0d2388dd9bae02f37776c49bfe280d323a5",
-      "nonvacuous_witness": ""
+      "justification": "PosetBalance.isStrictPosetBool_SP7 verifies the seven-index table with edges 1 to 2, 4 to 5 and the first triple below the second, leaving index 6 isolated.",
+      "witness_coverage": "inapplicable"
     },
     {
       "id": "B03",
-      "informal_statement": "While the 14 Lean-kernel theorems, Theorem 7 slot/tower inequalities, `L(E)` and reciprocal tower bounds, `b <= 19` series-parallel dynamic program (`SeriesParallelSmallDP.lean`, `SeriesParallelLargeB.lean`, `SeriesParallelComplete.lean`), and six internal mathematical calibration checks in `Sanity.lean` (including `e(F_5) > 7` and `(contestedMin posetT).card = 1 ∧ 2 ^ (4 + 1) / (4 + 2) ≠ 4`) are proved inside Lean 4, Proposition 16 executes the hermetic zero-float stdlib/AST-checked exact `int`/`fractions.Fraction` suite reported external computations (not included in this standalone package) (0 floats, 0 `complex`, 0 `ast.Div`) outside Lean's logical kernel, certifying Tables 1 & 3, Table 2 integer `K` ceilings and `13/14/16 K^2` checks (while `L(E)` and reciprocal tower bounds are proved in Lean 4), the 89-pair finite series-parallel screen (`b <= 17`, using `{1, 2}` at `a = 3` over 205,686 composition pairs), 1,300 Fishburn interval orders, 11,756 series-parallel posets through order 9 (8,660 at order 9), `C_1 + C_4`, `P_pack` primality/automorphism/width/height checks, Hamming `k = 1..7` threshold checks, and 6/6 internal mathematical calibration checks.",
-      "lean_theorem": "",
+      "claim_id": "B03",
+      "is_main": true,
+      "informal_statement": "While the 14 Lean-kernel theorems, Theorem 7 slot/tower inequalities, `L(E)` and reciprocal tower bounds, `b <= 19` series-parallel dynamic program (`SeriesParallelSmallDP.lean`, `SeriesParallelLargeB.lean`, `SeriesParallelComplete.lean`), and six internal mathematical calibration checks in `Sanity.lean` (including `e(F_5) > 7` and `(contestedMin posetT).card = 1 ∧ 2 ^ (4 + 1) / (4 + 2) ≠ 4`) are proved inside Lean 4, Proposition 16 executes the hermetic zero-float stdlib/AST-checked exact `int`/`fractions.Fraction` suite `compute.py` (0 floats, 0 `complex`, 0 `ast.Div`) outside Lean's logical kernel, certifying Tables 1 & 3, Table 2 integer `K` ceilings and `13/14/16 K^2` checks (while `L(E)` and reciprocal tower bounds are proved in Lean 4), the 89-pair finite series-parallel screen (`b <= 17`, using `{1, 2}` at `a = 3` over 205,686 composition pairs), 1,300 Fishburn interval orders, 11,756 series-parallel posets through order 9 (8,660 at order 9), `C_1 + C_4`, `P_pack` primality/automorphism/width/height checks, Hamming `k = 1..7` threshold checks, and 6/6 internal mathematical calibration checks.",
+      "lean_theorem": null,
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "is_main": true,
+      "justification": "PosetBalance.series_parallel_gap_theorem proves the mathematical gap, and PosetBalance.E_BFT_at_exact_ceil verifies the rounding. Neither certifies the reported Python execution, its software checks, or the enumerated populations.",
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Proposition 16 combines exact arithmetic, table checks and large finite enumerations in an external certificate. No Lean declaration covers the entire computation."
+      "outside_lean_barrier": "Proposition 16 relies on an external exact-arithmetic run of compute.py. The kernel has no checked trace for the AST restrictions, the 205,686 composition pairs, the interval-order and series–parallel sweeps, or the packing and Hamming tests. The staged sources contain no executable suite or certificates for those runs."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp",
-      "justification": "The core alternatives divide by fixed positive constants, positive S and the positive extension count.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ACPPExtremalTripleCoreHyp — The alternatives use a rational 67/242 or an extension frequency and a real ratio R/S. PosetBalance.extCount_pos gives a positive count and the latter branch requires S > 0."
     },
     {
+      "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp",
-      "justification": "The flagged 1−R/S is real after coercion. Endpoint displacements are rational signed differences.",
-      "blocking": false
+      "justification": "PosetBalance.ACPPExtremalTripleCoreHyp — The ratio complement is real and the displacements subtract cast indices in ℚ. The consecutive indices use natural addition."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp.caseD_nonrigid",
-      "justification": "Positive triple count implies a positive extension count. S > 0 permits the real ratio and the rational divisors 2 and 5 are positive.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ACPPExtremalTripleCoreHyp.caseD_nonrigid — The triple count is divided by the positive extension count in ℚ. The real ratio uses S > 0, and 4/5 and S/2 have positive constant divisors."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp.casesABC",
-      "justification": "The casesABC threshold is exactly 67/242 in ℚ with positive constant denominator.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ACPPExtremalTripleCoreHyp.casesABC — The threshold 67/242 is rational with a fixed positive denominator."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ACPPExtremalTripleCoreHyp.rec",
-      "justification": "The recursor repeats the core branch types, including S > 0 and a positive triple count. It adds no quotient.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ACPPExtremalTripleCoreHyp.rec — The alternatives use a rational 67/242 or an extension frequency and a real ratio R/S. PosetBalance.extCount_pos gives a positive count and the latter branch requires S > 0."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp",
-      "justification": "Distinctness or strict height order ensures positive deviation in both analytic ratios by C93. The sum divides by two.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ACPPOrderPolytopeHyp — The real ratios occur for distinct or strictly height-ordered vertices. PosetBalance.orderPolytopeDev_pos ensures a positive divisor in both cases. The antichain coefficient divides by two."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp.mk",
-      "justification": "The constructor requires differences of distinct points in both variable denominators. Strict height increase implies distinctness.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ACPPOrderPolytopeHyp.mk — The real ratios occur for distinct or strictly height-ordered vertices. PosetBalance.orderPolytopeDev_pos ensures a positive divisor in both cases. The antichain coefficient divides by two."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ACPPOrderPolytopeHyp.rec",
-      "justification": "The eliminator inherits the constructor guards for both deviations. The only other denominator is two.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.AK25bQuantitativeHyp",
-      "justification": "The modal cutoff halves one in ℚ. Positive E is forced in applications. E = 0 deliberately tests totalized 1/E in the negative example.",
-      "blocking": false
+      "justification": "PosetBalance.ACPPOrderPolytopeHyp.rec — The real ratios occur for distinct or strictly height-ordered vertices. PosetBalance.orderPolytopeDev_pos ensures a positive divisor in both cases. The antichain coefficient divides by two."
     },
     {
+      "declaration": "PosetBalance.AK25bQuantitativeHyp",
+      "kind": "division_operator",
+      "justification": "PosetBalance.AK25bQuantitativeHyp — The rational atom cap 1/E gives zero at E = 0 in the unrestricted predicate. PosetBalance.ak25b_quantitative_range_bridge forces E ≥ 1680. The half factor, initial slope and growth divisor have positive denominators."
+    },
+    {
+      "declaration": "PosetBalance.AK25bQuantitativeHyp",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.AK25bQuantitativeHyp",
-      "justification": "The balance threshold subtracts rational ε₀ from 1/2. The doubling guards multiply natural cardinalities without subtraction.",
-      "blocking": false
+      "justification": "PosetBalance.AK25bQuantitativeHyp — The balance cutoff subtracts ε₀ in ℚ. Growth and half-size guards use natural additions and multiplications with no truncation."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.AK25bQuantitativeHyp.mk",
-      "justification": "The constructor uses 1/E under the size trigger. Applied E is positive, and 4·akKBL2(E)+5 is always positive.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.AK25bQuantitativeHyp.mk — The rational atom cap 1/E gives zero at E = 0 in the unrestricted predicate. PosetBalance.ak25b_quantitative_range_bridge forces E ≥ 1680. The half factor, initial slope and growth divisor have positive denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.AK25bQuantitativeHyp.rec",
-      "justification": "The recursor reproduces the AK fields including totalized 1/E at zero. Range uses have E ≥ 1 and fixed divisors are positive.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.AK25bQuantitativeHyp.rec — The rational atom cap 1/E gives zero at E = 0 in the unrestricted predicate. PosetBalance.ak25b_quantitative_range_bridge forces E ≥ 1680. The half factor, initial slope and growth divisor have positive denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.E_BFT_at",
-      "justification": "Natural floor division by 4^K2 > 0 after adding the divisor minus one implements the ceiling.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.E_BFT_at — Natural division by 4 raised to the given exponent rounds down. Adding that positive divisor minus one implements the intended ceiling."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.E_BFT_at",
-      "justification": "Both powers are at least one, so removing one from the sum cannot truncate.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.E_BFT_at_exact_ceil",
-      "justification": "The bases 2·(1/6) and 2·(2/9) are positive rationals even when raised to exponent zero.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.E_BFT_at — The sum before subtracting one includes the positive power 4^k. The predecessor implements ceiling division without underflow."
+    },
+    {
       "declaration": "PosetBalance.E_BFT_at_exact_ceil",
-      "justification": "The ceiling is at least 1680. Subtracting one before the rational cast gives its actual predecessor.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.KahnSaksRangeBound",
-      "justification": "The uniform range hypothesis uses rational 1/2 with fixed positive denominator.",
-      "blocking": false
+      "justification": "PosetBalance.E_BFT_at_exact_ceil — The bases 2·(1/6) and 2·(2/9) are positive rationals, so all powers in the two comparisons are positive, including at exponent zero."
     },
     {
+      "declaration": "PosetBalance.E_BFT_at_exact_ceil",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.KahnSaksRangeBound",
-      "justification": "The gap 1/2−ε lies in ℚ and can be negative. No natural truncation occurs.",
-      "blocking": false
+      "justification": "PosetBalance.E_BFT_at_exact_ceil — The natural ceiling is at least one since the underlying rational is positive. Its predecessor is taken before casting and yields the strict lower bound."
     },
     {
-      "kind": "shadows_library_name",
+      "declaration": "PosetBalance.KahnSaksRangeBound",
+      "kind": "division_operator",
+      "justification": "PosetBalance.KahnSaksRangeBound — One half and the difference from ε are rational, so the cutoff can be negative for large ε."
+    },
+    {
+      "declaration": "PosetBalance.KahnSaksRangeBound",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.KahnSaksRangeBound — The cutoff 1/2−ε is a rational difference, so negative cutoffs remain negative."
+    },
+    {
       "declaration": "PosetBalance.SPPoset.IsChain",
-      "justification": "The namespace and inductive constructors specify chains of SP expressions. Only atoms and ordinal sums of chains qualify.",
-      "blocking": false
+      "kind": "shadows_library_name",
+      "justification": "PosetBalance.SPPoset.IsChain — The qualified inductive predicate generates singletons and ordinal sums of chains. PosetBalance.SPPoset.isChain_iff_no_incomp proves that it characterizes the absence of incomparable pairs."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case",
-      "justification": "Base cases divide by 3, 242, 5, 2, 6 or D+1, all positive. The reciprocal slot bound is used at D ≥ 7.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11Case — The branch comparisons use exact rational or real fractions. The variable divisor D+1 is positive for all natural D, and the remaining direct divisors are positive numerals."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case.caseA",
-      "justification": "Case A uses the real constant 1/3.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11Case.caseA — This alternative compares δ to one third in ℝ, keeping the intended inclusive threshold."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case.caseB",
-      "justification": "Case B repeats the positive-denominator real threshold 1/3 as a separate alternative.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11Case.caseB — This alternative compares δ to one third in ℝ, keeping the intended inclusive threshold."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case.caseC",
-      "justification": "Case C uses the fixed real fraction 67/242.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11Case.caseC — The constant comparison uses 67/242 in ℝ with an inclusive lower bound."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case.caseD_nonrigid",
-      "justification": "The upper bound uses rational 4/5 and the height test halves a real cast. At D ≥ 7 the base reciprocal is positive.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11Case.caseD_nonrigid — The rational cutoff 4/5 and the real comparison of S/2 to δ both have fixed nonzero divisors."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case.caseD_rigid",
-      "justification": "The rational D+1 denominator is positive for all naturals. M is cast to ℝ before division by six.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11Case.caseD_rigid — The rational lower bound divides by D+1, always positive. The real improvement divides the cast displacement by six."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11Case.rec",
-      "justification": "The base recursor carries the five original alternatives with their fixed divisors and positive D+1.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11Case.rec — The branch comparisons use exact rational or real fractions. The variable divisor D+1 is positive for all natural D, and the remaining direct divisors are positive numerals."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger",
-      "justification": "The tightened cases use positive constants and D+1. The changed reciprocal uses a positive sDagger at D ≥ 7.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11CaseDagger — The branch comparisons use exact rational or real fractions. The variable divisor D+1 is positive for all natural D, and the remaining direct divisors are positive numerals."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger.caseA",
-      "justification": "Tightened A tests real 1/3 with positive denominator.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11CaseDagger.caseA — This alternative compares δ to one third in ℝ, keeping the intended inclusive threshold."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger.caseB",
-      "justification": "Tightened B also uses real 1/3, independently of the slot computation.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11CaseDagger.caseB — This alternative compares δ to one third in ℝ, keeping the intended inclusive threshold."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger.caseC",
-      "justification": "Tightened C tests the fixed real threshold 67/242.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11CaseDagger.caseC — The constant comparison uses 67/242 in ℝ with an inclusive lower bound."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger.caseD_nonrigid",
-      "justification": "Rational 4/5 and real S/2 are well defined. The tightened reciprocal is used with D ≥ 7.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11CaseDagger.caseD_nonrigid — The rational cutoff 4/5 and the real comparison of S/2 to δ both have fixed nonzero divisors."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger.caseD_rigid",
-      "justification": "The tightened rigid case retains rational 1/(D+1) and real M/6 with nonzero denominators.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.Theorem11CaseDagger.caseD_rigid — The rational lower bound divides by D+1, always positive. The real improvement divides the cast displacement by six."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.Theorem11CaseDagger.rec",
-      "justification": "The tightened eliminator copies its constructors and introduces no new denominator or side condition.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.acppClaim25F",
-      "justification": "Both coefficients use fixed real denominators two and four.",
-      "blocking": false
+      "justification": "PosetBalance.Theorem11CaseDagger.rec — The branch comparisons use exact rational or real fractions. The variable divisor D+1 is positive for all natural D, and the remaining direct divisors are positive numerals."
     },
     {
+      "declaration": "PosetBalance.acppClaim25F",
+      "kind": "division_operator",
+      "justification": "PosetBalance.acppClaim25F — All coefficients of the two real branches divide by two or four, retaining the quarter offset."
+    },
+    {
+      "declaration": "PosetBalance.acppClaim25F",
       "kind": "junk_value_api",
-      "declaration": "PosetBalance.acppClaim25F",
-      "justification": "The radicand s²+1/4 is strictly positive for every real s.",
-      "blocking": false
+      "justification": "PosetBalance.acppClaim25F — The real square root has argument s²+1/4 ≥ 1/4 for every real input."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.acppClaim25F_strictMono_and_antitone_R",
-      "justification": "Both normalized arguments divide by the same strictly positive real S.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.acppWindow",
-      "justification": "Finite posets admit a linear extension by successive minimal deletion, so the rational window average has positive divisor.",
-      "blocking": false
+      "justification": "PosetBalance.acppClaim25F_strictMono_and_antitone_R — The second comparison assumes S > 0 for both real ratios, so the order reversal is valid including R = S."
     },
     {
+      "declaration": "PosetBalance.acppWindow",
+      "kind": "division_operator",
+      "justification": "PosetBalance.acppWindow — The sum of rational predecessor gaps is averaged over all extensions. PosetBalance.extCount_pos excludes a zero count."
+    },
+    {
+      "declaration": "PosetBalance.acppWindow",
       "kind": "junk_value_api",
-      "declaration": "PosetBalance.acppWindow",
-      "justification": "The natural supremum is zero on no predecessors and otherwise the largest one-based predecessor rank, exactly as required.",
-      "blocking": false
+      "justification": "PosetBalance.acppWindow — The natural supremum of the empty predecessor set is zero by design. On nonempty predecessor sets it returns the greatest one-based predecessor rank."
     },
     {
+      "declaration": "PosetBalance.acppWindow",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.acppWindow",
-      "justification": "Each one-based rank is cast to ℚ before subtraction. The predecessor supremum is strictly smaller.",
-      "blocking": false
+      "justification": "PosetBalance.acppWindow — Both one-based ranks and the natural supremum are cast before subtraction. The gap is rational."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev",
-      "justification": "√3 is strictly positive. The window is cast to ℝ before the quotient.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev — The window is cast to ℝ before dividing by the positive real square root of three."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev",
-      "justification": "The real square root has constant argument 3 > 0.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.acppWindow_div_sqrt3_le_orderPolytopeDev — The positive square root of three has the intended real value and is nonzero."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.acpp_canopy_antichain_pair_transfer",
-      "justification": "Positive τ ensures τ² > 0 and the second deficit factor is explicitly positive.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.acpp_canopy_antichain_pair_transfer — A positive τ makes the span denominator τ² positive. The additional guard (1−η)²G² > 1 makes the deficit denominator positive."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "PosetBalance.acpp_canopy_antichain_pair_transfer",
-      "justification": "The strict G > 1 guard gives a positive ordinary logarithm.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.acpp_canopy_cond_height_loss",
-      "justification": "The extension count of P is positive and 1+η²τ² ≥ 1. The event probability uses real division.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.acpp_canopy_cond_height_loss",
-      "justification": "Adjacent gaps, losses and cardinality bounds subtract in ℝ. Natural adjacent indices use addition.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.acpp_claim25_imp_caseDQuad",
-      "justification": "S > 0 survives the cast. The other variable denominator 5+3√5 exceeds five, and all numeral denominators are positive.",
-      "blocking": false
-    },
-    {
       "kind": "junk_value_api",
+      "justification": "PosetBalance.acpp_canopy_antichain_pair_transfer — The hypothesis G > 1 gives an ordinary positive natural logarithm in the span bound."
+    },
+    {
+      "declaration": "PosetBalance.acpp_canopy_cond_height_loss",
+      "kind": "division_operator",
+      "justification": "PosetBalance.acpp_canopy_cond_height_loss — PosetBalance.extCount_pos justifies normalization by the original extension count. The concentration test divides by 1+η²τ² ≥ 1."
+    },
+    {
+      "declaration": "PosetBalance.acpp_canopy_cond_height_loss",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.acpp_canopy_cond_height_loss — Height offsets, concentration loss and size comparison use real differences. Removing the ideal is set difference, and the successor index uses bounded addition."
+    },
+    {
       "declaration": "PosetBalance.acpp_claim25_imp_caseDQuad",
-      "justification": "The two root arguments are 5 and a real square plus 1/4, both positive.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.acpp_large_width_canopy_lower_bound",
-      "justification": "Positive τ protects the K and floor tests. The concentration divisor is at least one and (1−η)G > 1 protects the deficit.",
-      "blocking": false
+      "justification": "PosetBalance.acpp_claim25_imp_caseDQuad — S > 0 guards R/S. The remaining rational and real constants have positive denominators, including 5+3√5."
     },
     {
+      "declaration": "PosetBalance.acpp_claim25_imp_caseDQuad",
       "kind": "junk_value_api",
+      "justification": "PosetBalance.acpp_claim25_imp_caseDQuad — The branch radicand is a square plus one quarter and the other root is of five. Both are strictly positive."
+    },
+    {
       "declaration": "PosetBalance.acpp_large_width_canopy_lower_bound",
-      "justification": "G ≥ G₀ > 1 makes log G positive. The width root is √3 and the concentration index is natural.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.acpp_large_width_canopy_lower_bound — The scale and length bounds use positive τ and τ². The concentration fraction divides by 1+η²τ², and the uniform guard (1−η)G > 1 protects the deficit."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.acpp_large_width_canopy_lower_bound",
-      "justification": "The threshold 1−η subtracts in ℝ. The natural width bound is cast before comparison.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.acpp_large_width_canopy_lower_bound — The constant root is of three. Every logarithm has argument at least G₀ > 1."
     },
     {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.acpp_rigid_claim43_displacement_bound",
-      "justification": "The balance cap a ≤ 1/3 gives 1−2a ≥ 1/3 in every displacement quotient.",
-      "blocking": false
-    },
-    {
+      "declaration": "PosetBalance.acpp_large_width_canopy_lower_bound",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.acpp_rigid_claim43_displacement_bound",
-      "justification": "Natural index values are cast to ℚ before forming signed displacements. Consecutiveness uses addition.",
-      "blocking": false
+      "justification": "PosetBalance.acpp_large_width_canopy_lower_bound — The exponential margin and 1−η are real subtractions. The natural width bound is never decremented."
     },
     {
+      "declaration": "PosetBalance.acpp_rigid_claim43_displacement_bound",
       "kind": "division_operator",
+      "justification": "PosetBalance.acpp_rigid_claim43_displacement_bound — The balance a ≤ 1/3 gives 1−2a ≥ 1/3, so each rational endpoint fraction is defined with positive divisor."
+    },
+    {
+      "declaration": "PosetBalance.acpp_rigid_claim43_displacement_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.acpp_rigid_claim43_displacement_bound — All displacements subtract rational images of the natural indices. The formulas involving balance also subtract in ℚ."
+    },
+    {
       "declaration": "PosetBalance.acpp_rigid_displacement_imp_M_div_six",
-      "justification": "The strict a < 1/3 implies 1−2a > 1/3. The final real divisor is six.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.acpp_rigid_displacement_imp_M_div_six — The strict bound a < 1/3 implies 1−2a > 1/3. The final displacement uses real division by six."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.acpp_small_range_poset_bridge_any_nonchain",
-      "justification": "The disjunct uses rational 1/3. At D ≥ 7 both slot denominators in the margins are positive.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.ak25b_quantitative_range_bridge",
-      "justification": "Positive ε₀ gives (2ε₀)^(K²) > 0 even for K = 0. The E lower bound is consequently positive.",
-      "blocking": false
+      "justification": "PosetBalance.acpp_small_range_poset_bridge_any_nonchain — The balance disjunct compares to the rational number 1/3. D ≥ 7 also ensures positivity of both slot factors."
     },
     {
+      "declaration": "PosetBalance.ak25b_quantitative_range_bridge",
+      "kind": "division_operator",
+      "justification": "PosetBalance.ak25b_quantitative_range_bridge — The rational base 2ε₀ is strictly positive. The calibration divides by its positive K² power, equal to one at K = 0."
+    },
+    {
+      "declaration": "PosetBalance.ak25b_quantitative_range_bridge",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.ak25b_quantitative_range_bridge",
-      "justification": "The balance cap is rational 1/2−ε₀, with ε₀ ≤ 1/2.",
-      "blocking": false
+      "justification": "PosetBalance.ak25b_quantitative_range_bridge — The cutoff 1/2−ε₀ uses rational subtraction. K² is a natural exponent without a decrement."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ak25b_quarter_pair_range_bound",
-      "justification": "Positive ε₁ and E ≥ 1680/ε₁ preclude zero reciprocals. The growth denominator is at least five.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ak25b_quarter_pair_range_bound — The guard 0 < ε₁ ≤ 1 and the rational calibration give E ≥ 1680. Variance, atom, initial slope and step denominators are positive."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ak25b_range_bridge_specializations",
-      "justification": "All gaps and balance caps use fixed rational denominators 6, 9, 3 or 18. Every chosen E is positive.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ak25b_range_bridge_specializations — The four implications use rational cutoffs 1/3 and 5/18, with rational calibrations 1/6 and 2/9. All divisors are positive constants."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.ak25b_slope_growth_cap",
-      "justification": "The growth denominator 4·akKBL2(E)+5 is at least five. Initial slope divides by 6000.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.ak25b_slope_growth_cap — The initial slope divides by 6000 and the growth factor uses a rational reciprocal of at least five."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.ak25b_slope_growth_cap",
-      "justification": "For t = 0 or 1 the exponent truncates to zero. The power is one, strictly below 18000E, and the cap exceeds t.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.ak_constants_quantitative_bounds",
-      "justification": "E ≥ 1 makes E, B = 8E, (4B+1)² and the growth divisor positive. The power of two is never zero.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.ak25b_slope_growth_cap — The natural exponent t−2 is zero for t ≤ 2. The power then equals one, below 18000E for E ≥ 1. For larger t it counts the growth steps."
+    },
+    {
       "declaration": "PosetBalance.ak_constants_quantitative_bounds",
-      "justification": "At t < 2 the natural exponent is zero. The cap is at least two, so the short cases already satisfy it.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.all_a_ge_4_beta_mode_bound",
-      "justification": "The midpoint is intentionally the natural floor of (a+1)/2. The beta evaluation itself uses rational quotients.",
-      "blocking": false
+      "justification": "PosetBalance.ak_constants_quantitative_bounds — E ≥ 1 protects both E and 8E. The squared affine divisor, power of two and growth divisor are positive. The fractions are rational."
     },
     {
+      "declaration": "PosetBalance.ak_constants_quantitative_bounds",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.all_a_ge_4_beta_mode_bound",
-      "justification": "With a ≥ 4 the floor midpoint is at least two. The index guards give 1 ≤ i−1 < a−1.",
-      "blocking": false
+      "justification": "PosetBalance.ak_constants_quantitative_bounds — The natural exponent t−2 is zero for t ≤ 2. The power then equals one, below 18000E for E ≥ 1. For larger t it counts the growth steps."
     },
     {
+      "declaration": "PosetBalance.all_a_ge_4_beta_mode_bound",
       "kind": "division_operator",
+      "justification": "PosetBalance.all_a_ge_4_beta_mode_bound — Natural division of a+1 by two is the intended ceiling of a/2. The subsequent probability expression uses the positive parameter a−1."
+    },
+    {
+      "declaration": "PosetBalance.all_a_ge_4_beta_mode_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.all_a_ge_4_beta_mode_bound — With a ≥ 4 the midpoint is at least two. The clipped window gives 2 ≤ i ≤ a−1, so the midpoint, a and i decrements have the intended values."
+    },
+    {
       "declaration": "PosetBalance.avgRank0",
-      "justification": "A minimal-first listing gives extCount ≥ 1. Division of the rational sum gives a zero-based mean.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.base_canopy_uniform",
-      "justification": "Both fixed τ values are positive. G ≥ (19/7)^22 > 2 and η = 1/2 protect the deficit and log denominators.",
-      "blocking": false
+      "justification": "PosetBalance.avgRank0 — Ranks enter ℚ before averaging. PosetBalance.extCount_pos guarantees a strictly positive extension count."
     },
     {
+      "declaration": "PosetBalance.base_canopy_uniform",
+      "kind": "division_operator",
+      "justification": "PosetBalance.base_canopy_uniform — All listed τ and η are positive real fractions. The floor comparison divides by τ², and the strict concentration bound divides by 1+η²τ². The given G thresholds also ensure (1−η)G > 1."
+    },
+    {
+      "declaration": "PosetBalance.base_canopy_uniform",
       "kind": "junk_value_api",
-      "declaration": "PosetBalance.base_canopy_uniform",
-      "justification": "Both base thresholds exceed one, so the real logarithm is defined and positive.",
-      "blocking": false
+      "justification": "PosetBalance.base_canopy_uniform — Each real G is above one by its lower threshold, so the logarithms in the floor certificate are positive and finite."
     },
     {
+      "declaration": "PosetBalance.base_canopy_uniform",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.base_canopy_uniform",
-      "justification": "The floor interval subtracts one from the real expression before comparing with a real cast of j₀.",
-      "blocking": false
+      "justification": "PosetBalance.base_canopy_uniform — The floor interval subtracts one after passing to real values. Its natural witness is cast before comparison and can equal the upper endpoint."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.betaMode",
-      "justification": "In C31 the beta denominator is n = a−1 ≥ 3. The total value at n = 0 is outside the claim.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.betaMode — Both ratios use ℚ and give zero at n = 0. PosetBalance.all_a_ge_4_beta_mode_bound evaluates them at n = a−1 ≥ 3."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.betaMode",
-      "justification": "C31 supplies r = i−1 < n = a−1, so the complementary natural exponent and numerator are exact.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.cBFT",
-      "justification": "The real barrier uses the fixed positive divisor ten.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.cBFT",
-      "justification": "The argument of the real square root is five.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.canopyConcentration",
-      "justification": "In C50 and C71 the thresholds force G > 1, log G > 0 and τ > 0. Unguarded total values outside these regimes are unused.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.canopyConcentration",
-      "justification": "In all five regimes log G > 1, c ≥ 59/10 and 0 < τ < 1. Thus c−(τ/log G)² > 0 and every root is genuine.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.canopyConcentrationAt",
-      "justification": "The concentration-at-index formula divides only by τ and τ², with τ positive in each theorem use.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.canopyConcentrationAt",
-      "justification": "Both 3 and the real cast of natural j₀ are nonnegative, including j₀ = 0.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.canopyDeficit",
-      "justification": "The bridge assumes a positive second factor or (1−η)G > 1. Fixed regimes also satisfy this and τ > 0.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.canopyDeficit",
-      "justification": "All deficit comparisons use G > 1 and the positive constant √3.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
-      "justification": "The maximum of two positive weights is positive. τ > 0 and the explicit second-factor condition ensure a positive deficit denominator.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
-      "justification": "G > 1 ensures an ordinary positive logarithm and 3 > 0 permits its displayed square root.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
-      "justification": "b ≥ 2 makes b−1 the last valid index and the size of the adjacent-index type. Height differences are real.",
-      "blocking": false
+      "justification": "PosetBalance.betaMode — Both occurrences of n−r truncate on unrestricted inputs. PosetBalance.all_a_ge_4_beta_mode_bound has 1 ≤ r < n, so the difference is ordinary there."
     },
     {
+      "declaration": "PosetBalance.cBFT",
+      "kind": "division_operator",
+      "justification": "PosetBalance.cBFT — The square-root expression is divided by ten in ℝ, retaining the irrational constant."
+    },
+    {
+      "declaration": "PosetBalance.cBFT",
       "kind": "junk_value_api",
+      "justification": "PosetBalance.cBFT — The positive real argument five gives the ordinary principal square root."
+    },
+    {
+      "declaration": "PosetBalance.canopyConcentration",
+      "kind": "division_operator",
+      "justification": "PosetBalance.canopyConcentration — Real division is total at G = 0, τ = 0 and log G = 0. PosetBalance.base_canopy_uniform and PosetBalance.tightened_canopy_uniform use G > 1 and positive τ."
+    },
+    {
+      "declaration": "PosetBalance.canopyConcentration",
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.canopyConcentration — The formula is total even for nonpositive inputs. In PosetBalance.base_canopy_uniform and PosetBalance.tightened_canopy_uniform the lower thresholds give log G > 1, c ≥ 1 and 0 < τ < 1, so both variable radicands are nonnegative."
+    },
+    {
+      "declaration": "PosetBalance.canopyConcentrationAt",
+      "kind": "division_operator",
+      "justification": "PosetBalance.canopyConcentrationAt — The real formula allows τ = 0 with total division. PosetBalance.acpp_canopy_cond_height_loss requires τ > 0 for the terms with τ and τ²."
+    },
+    {
+      "declaration": "PosetBalance.canopyConcentrationAt",
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.canopyConcentrationAt — The only square roots are of three and the cast of a natural index. Zero is allowed and has root zero."
+    },
+    {
+      "declaration": "PosetBalance.canopyDeficit",
+      "kind": "division_operator",
+      "justification": "PosetBalance.canopyDeficit — The real quotient returns zero for a zero divisor. PosetBalance.canopy_deficit_from_antichain_telescoping requires τ > 0 and (1−η)²G²−1 > 0."
+    },
+    {
+      "declaration": "PosetBalance.canopyDeficit",
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.canopyDeficit — The formula allows arbitrary real G with the total real logarithm. PosetBalance.canopy_deficit_from_antichain_telescoping assumes G > 1. The square root is of three."
+    },
+    {
+      "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
+      "kind": "division_operator",
+      "justification": "PosetBalance.canopy_deficit_from_antichain_telescoping — The adjacent maxima are positive by the weight guard. The span and deficit use positive τ² and a strictly positive remaining factor."
+    },
+    {
+      "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.canopy_deficit_from_antichain_telescoping — The logarithm is evaluated at G > 1 and the root is the positive real square root of three."
+    },
+    {
+      "declaration": "PosetBalance.canopy_deficit_from_antichain_telescoping",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.canopy_deficit_from_antichain_telescoping — The guard b ≥ 2 ensures b−1 gives the exact number of adjacent comparisons and every successor stays in range."
+    },
+    {
       "declaration": "PosetBalance.chainGapBound",
-      "justification": "For D ≥ 1 a constant zero map is an admissible monotone start sequence. Empty supremum at D = 0 and h > 0 is outside slot use.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.cond_height_cauchy_schwarz",
-      "justification": "Every Q extension is a P extension and both counts are positive. Hence the real ρ lies in (0,1] and both quotients are valid.",
-      "blocking": false
-    },
-    {
       "kind": "junk_value_api",
-      "declaration": "PosetBalance.cond_height_cauchy_schwarz",
-      "justification": "The discrete variance is an average of squares and (1−ρ)/ρ ≥ 0. Equality ρ = 1 gives the correct zero factor.",
-      "blocking": false
+      "justification": "PosetBalance.chainGapBound — The natural supremum returns zero if no shift exists. For D ≥ 1 the constant zero shift is admissible for any length, so a maximum exists."
     },
     {
+      "declaration": "PosetBalance.cond_height_cauchy_schwarz",
       "kind": "division_operator",
+      "justification": "PosetBalance.cond_height_cauchy_schwarz — Each extension count is positive by PosetBalance.extCount_pos. Thus ρ > 0, and extension inclusion gives ρ ≤ 1. The odds are zero at equality."
+    },
+    {
+      "declaration": "PosetBalance.cond_height_cauchy_schwarz",
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.cond_height_cauchy_schwarz — The rank variance is a mean of squares and 0 < ρ ≤ 1 by positivity and inclusion of extensions. Thus both square roots have nonnegative arguments."
+    },
+    {
       "declaration": "PosetBalance.contested_upset_packing_theorem",
-      "justification": "The packing hypothesis uses integer cross multiplication. Both conclusions use the fixed rational divisor three.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.contested_upset_packing_theorem — The two lower bounds use the same rational one third. The packing comparison itself is entirely in natural numbers."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.cor6_large_range_bft",
-      "justification": "The base range branch uses rational 2/9 and 5/18 with positive denominators.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.cor6_large_range_bft — The calibration 2/9 and the strict balance target 5/18 are rational with positive fixed denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.cor6_large_range_one_third",
-      "justification": "The AK gap is rational 1/6 while the strict balance comparison is real 1/3.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.cor6_large_range_one_third — The calibration uses 1/6 in ℚ and the strict balance alternative compares to 1/3 in ℝ."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.cor6_large_width_bft",
-      "justification": "Both real increments 9/100 and 1/700 have positive constant divisors.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.cor6_large_width_bft — Both exponential loss 9/100 and BFT increment 1/700 use positive constant divisors in ℝ."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.cor6_large_width_one_third",
-      "justification": "The real loss 17/500 and target 1/3 divide by positive constants.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.cor6_large_width_one_third — The loss 17/500 and balance threshold 1/3 are evaluated in ℝ."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "PosetBalance.cycNext",
-      "justification": "The witness 3 ≤ k guarantees a nonzero modulus. The successor of k−1 wraps to zero.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.eps_dagger_three_level_tower",
-      "justification": "All four rational reciprocals have positive powers of two as denominators, at the two specified depths.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.eps_star_three_level_tower_and_refute_two_level",
-      "justification": "Every denominator is a positive power of two in ℚ. No integer quotient collapses the tower cuts.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.etaACPP",
-      "justification": "For natural D the rational base D+1 is positive and the factor twelve is positive.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.etaDagger",
-      "justification": "At D = 3 the denominator uses 42, and above three the outer maximum is positive. D = 0 is outside the asserted margins.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.etaDagger_seven_ratios",
-      "justification": "At seven sDagger = 1075648 and etaACPP = 1/(12·8^24) > 0. The other divisors are fixed positive integers.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.etaStar",
-      "justification": "The base slot product is positive at every D ≥ 2, including every envelope and tower use. The zero input is unused.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.extCount_posetF5_eq_slot_formula",
-      "justification": "The exact exponent 2−2 = 0 yields a unit power, so the displayed product equals eight.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary",
-      "justification": "At n ≥ 3, F(n+1) and five times this value are positive. Both ratios are rational.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary",
-      "justification": "i+1 < n and n ≥ 3 protect the Fibonacci and boundary indices. The Lucas argument uses signed integer subtraction.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.global_base_bft_tower_any_nonchain",
-      "justification": "The 1/3 disjunct and 2/9 gap are rational. The real index-79 tower denominator and base slot product are positive.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.global_bft_tower_1e5_any_nonchain",
-      "justification": "The modified two-ninths input uses a positive ceiling. The tower at index 65 is a positive real power of two.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.global_bft_tower_any_nonchain",
-      "justification": "The tightened two-ninths input uses a positive ceiling. The tower at index 66 has positive real denominator.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.karamataBound",
-      "justification": "At D ≥ 4 the natural quotient m/D is the intended floor for distributing the deficit.",
-      "blocking": false
-    },
-    {
       "kind": "modulo_operator",
-      "declaration": "PosetBalance.karamataBound",
-      "justification": "The same D ≥ 4 gives a remainder between zero and D−1 for the two multiplicities.",
-      "blocking": false
+      "justification": "PosetBalance.cycNext — The proof parameter enforces k ≥ 3. Reduction modulo k gives the successor with the final index returning to zero."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.karamataBound",
-      "justification": "On 0 ≤ m ≤ D(D−1)/2 the quotient is at most (D−1)/2 and the remainder is below D. All bases and exponents subtract exactly.",
-      "blocking": false
+      "declaration": "PosetBalance.eps_dagger_three_level_tower",
+      "kind": "division_operator",
+      "justification": "PosetBalance.eps_dagger_three_level_tower — The reciprocal tower bounds are rational with positive powers of two as denominators, preserving even the smallest lower bounds."
     },
     {
+      "declaration": "PosetBalance.eps_star_three_level_tower_and_refute_two_level",
+      "kind": "division_operator",
+      "justification": "PosetBalance.eps_star_three_level_tower_and_refute_two_level — The reciprocal tower bounds are rational with positive powers of two as denominators, preserving even the smallest lower bounds."
+    },
+    {
+      "declaration": "PosetBalance.etaACPP",
+      "kind": "division_operator",
+      "justification": "PosetBalance.etaACPP — The denominator is twelve times a positive power of D+1 in ℚ and hence positive for every natural input."
+    },
+    {
+      "declaration": "PosetBalance.etaDagger",
+      "kind": "division_operator",
+      "justification": "PosetBalance.etaDagger — The rational quotient returns zero at D = 0. PosetBalance.sDagger_pos ensures a positive slot count for D ≥ 1, covering the tightened range."
+    },
+    {
+      "declaration": "PosetBalance.etaDagger_seven_ratios",
+      "kind": "division_operator",
+      "justification": "PosetBalance.etaDagger_seven_ratios — The slot counts are cast before division, with a positive denominator by PosetBalance.sDagger_seven. The old correction is positive at seven."
+    },
+    {
+      "declaration": "PosetBalance.etaStar",
+      "kind": "division_operator",
+      "justification": "PosetBalance.etaStar — At D = 0 the rational quotient gives zero. PosetBalance.totalSlotBound_pos ensures a positive slot count for D ≥ 1, including all stated uses."
+    },
+    {
+      "declaration": "PosetBalance.extCount_posetF5_eq_slot_formula",
       "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.extCount_posetF5_eq_slot_formula — The natural subtraction 2−2 gives exactly zero, making the power factor one."
+    },
+    {
+      "declaration": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary",
+      "kind": "division_operator",
+      "justification": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary — The denominators are the positive Fibonacci value at n+1 and five times that value. Both ratios use ℚ after forming their respective numerators."
+    },
+    {
+      "declaration": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.fibPoset_pairBalance_signed_and_unique_boundary — The natural indices n−1−i and n−2 are in range by i+1 < n and n ≥ 3. The potentially negative Lucas index is computed over ℤ."
+    },
+    {
+      "declaration": "PosetBalance.global_base_bft_tower_any_nonchain",
+      "kind": "division_operator",
+      "justification": "PosetBalance.global_base_bft_tower_any_nonchain — The disjunction and calibration use rational 1/3 and 2/9. The explicit tower increment divides one in ℝ by a positive iterated power of two."
+    },
+    {
+      "declaration": "PosetBalance.global_bft_tower_1e5_any_nonchain",
+      "kind": "division_operator",
+      "justification": "PosetBalance.global_bft_tower_1e5_any_nonchain — The disjunction and calibration use rational 1/3 and 2/9. The explicit tower increment divides one in ℝ by a positive iterated power of two."
+    },
+    {
+      "declaration": "PosetBalance.global_bft_tower_any_nonchain",
+      "kind": "division_operator",
+      "justification": "PosetBalance.global_bft_tower_any_nonchain — The disjunction and calibration use rational 1/3 and 2/9. The explicit tower increment divides one in ℝ by a positive iterated power of two."
+    },
+    {
+      "declaration": "PosetBalance.karamataBound",
+      "kind": "division_operator",
+      "justification": "PosetBalance.karamataBound — The natural quotient is ⌊m/D⌋ for D > 0. At D = 0 it returns zero. PosetBalance.sDagger takes this branch only for D ≥ 4."
+    },
+    {
+      "declaration": "PosetBalance.karamataBound",
+      "kind": "modulo_operator",
+      "justification": "PosetBalance.karamataBound — For D ≥ 4 the natural remainder lies in 0 through D−1 as needed for the exponents. The total remainder at D = 0 returns m outside the maximization branch."
+    },
+    {
+      "declaration": "PosetBalance.karamataBound",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.karamataBound — For D ≥ 4 and m ≤ D(D−1)/2 the quotient is at most (D−1)/2 and the remainder is below D. All bases and exponents in that range avoid truncation."
+    },
+    {
       "declaration": "PosetBalance.lucasInt",
-      "justification": "Only nonnegative k reaches toNat. Negative indices use natAbs and the integer parity sign.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.min_incomparability_average",
-      "justification": "The rational denominator D+1 is positive even at D = 0.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.min_incomparability_average",
-      "justification": "At least two minima are assumed, so the natural predecessor has the intended value before casting.",
-      "blocking": false
+      "justification": "PosetBalance.lucasInt — Conversion to a natural index occurs on the nonnegative branch. A negative input uses its magnitude with the parity sign, preserving negative-index values."
     },
     {
+      "declaration": "PosetBalance.min_incomparability_average",
       "kind": "division_operator",
+      "justification": "PosetBalance.min_incomparability_average — Both rank lower bounds divide in ℚ by D+1, positive even when D is zero."
+    },
+    {
+      "declaration": "PosetBalance.min_incomparability_average",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.min_incomparability_average — The natural subtraction precedes the rational cast. At least two minima ensure the numerator is at least one."
+    },
+    {
       "declaration": "PosetBalance.one_neighborhood_deletion_bound",
-      "justification": "D ≥ 2 gives a positive slot product. A positive triple count ensures extCount > 0. Both ratios are in ℚ.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.one_neighborhood_deletion_bound — The cap D ≥ 2 and PosetBalance.totalSlotBound_pos ensure a positive slot divisor. A positive triple count also guarantees a positive extension count."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "PosetBalance.orderPolytopeDev",
-      "justification": "Both variance terms are nonnegative since d ≤ n−1 and the rank term averages squares. The real root vanishes on the diagonal.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.orderPolytopeDev — The real square root is total. The variance term is nonnegative and each absolute rank difference is at most the carrier size, giving a nonnegative spacing term."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.orderPolytopeVar",
-      "justification": "The fiber divisor n+2 is positive and extCount ≥ 1. Both averages use rational division.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.orderPolytopeVar — The spacing correction divides in ℚ by n+2 and averages over the extension count, positive by PosetBalance.extCount_pos."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.pairProb",
-      "justification": "A finite order has at least one extension. Casting both counts to ℚ preserves nonintegral probabilities.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.posetBalance_fibPoset",
-      "justification": "With n ≥ 3 the denominator F(n+1) is positive. The benchmark fractions use three and eight.",
-      "blocking": false
+      "justification": "PosetBalance.pairProb — Both counts enter ℚ before division and PosetBalance.extCount_pos guarantees a positive denominator even for the empty order."
     },
     {
+      "declaration": "PosetBalance.posetBalance_fibPoset",
+      "kind": "division_operator",
+      "justification": "PosetBalance.posetBalance_fibPoset — The Fibonacci denominator at n+1 is positive throughout n ≥ 3. The quotient and both fixed lower bounds use ℚ."
+    },
+    {
+      "declaration": "PosetBalance.posetBalance_fibPoset",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.posetBalance_fibPoset",
-      "justification": "n ≥ 3 ensures n−1 ≥ 2. The stronger last bound is separately guarded by n ≥ 4.",
-      "blocking": false
+      "justification": "PosetBalance.posetBalance_fibPoset — The argument n−1 is an ordinary predecessor because n ≥ 3."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.posetBalance_posetSP7",
-      "justification": "The Fin 7 comparison is rational 8/21 with positive denominator, equal to 24/63.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.posetBalance_posetSP7 — The witness balance is 8/21 in ℚ, equal to the smaller orientation count divided by 63."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.posetBalance_spWitness7",
-      "justification": "The expression witness uses the same exact rational 8/21 with no floor division.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.posetBalance_spWitness7 — The witness balance is 8/21 in ℚ, equal to the smaller orientation count divided by 63."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.rDagger",
-      "justification": "In use D ≥ 3. The value 42 or a positive outer maximum makes the rational reciprocal well defined.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.rDagger — The rational quotient returns zero at D = 0. PosetBalance.sDagger_pos ensures a positive slot count for D ≥ 1, covering the tightened range."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.rOneNbhd",
-      "justification": "The base slot factor is positive throughout the D ≥ 7 branch application. Totalization at zero is irrelevant.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.rOneNbhd — At D = 0 the rational quotient gives zero. PosetBalance.totalSlotBound_pos ensures a positive slot count for D ≥ 1, including all stated uses."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.rankDiffVar",
-      "justification": "Division by the positive extension count computes population variance, including the one-extension case.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.rankDiffVar — The centered squared differences are averaged in ℚ with a positive count by PosetBalance.extCount_pos."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.rankProb",
-      "justification": "Rank mass divides a rational count by extCount ≥ 1. A singleton gives mass one.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.rankProb — Rank frequencies divide cast counts in ℚ by the positive extension count from PosetBalance.extCount_pos."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.rankVar",
-      "justification": "k.val is coerced to ℚ before subtracting the mean. Negative deviations contribute their full squares.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.rankVar — Rank values enter ℚ before subtracting the mean, so negative deviations survive until squaring."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.rankVar_gt_of_max_rankProb_le",
-      "justification": "The strict positive ε₂ guard makes 288ε₂² positive, including the allowed upper endpoint.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.rankVar_gt_of_max_rankProb_le — The strict positivity premise on ε₂ ensures 288ε₂² is positive, including at ε₂ = 1/12."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.rankVar_le_of_logConcave_mode",
-      "justification": "Modal mass is at least ε₁ > 0, protecting both the mode reciprocal and the ε₁² divisor.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.sDagger",
-      "justification": "Division by two is natural. Consecutive factors D and D−1 make the product even and adding one includes the last m.",
-      "blocking": false
+      "justification": "PosetBalance.rankVar_le_of_logConcave_mode — The modal mass is at least ε₁ > 0, protecting both 2 divided by the mode and 603 divided by ε₁²."
     },
     {
+      "declaration": "PosetBalance.sDagger",
+      "kind": "division_operator",
+      "justification": "PosetBalance.sDagger — Natural division by two is exact on the even product D(D−1). Adding one to the range length includes the final edge count."
+    },
+    {
+      "declaration": "PosetBalance.sDagger",
       "kind": "junk_value_api",
-      "declaration": "PosetBalance.sDagger",
-      "justification": "The range contains zero and the upper endpoint. The natural supremum thus computes an attained maximum.",
-      "blocking": false
+      "justification": "PosetBalance.sDagger — The finite supremum includes m = 0 because the upper edge count is increased by one for the range length."
     },
     {
+      "declaration": "PosetBalance.sDagger",
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.sDagger",
-      "justification": "The general branch has D ≥ 4, protecting both D−1 and D−3. Smaller inputs take explicit branches.",
-      "blocking": false
+      "justification": "PosetBalance.sDagger — The decrements D−3 and D−1 occur in the branch D ≥ 4. The smaller inputs have their own values."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.series_parallel_gap_theorem",
-      "justification": "Both 1/3 and 8/21 are fixed rational thresholds with positive divisors.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.series_parallel_gap_theorem — The constants 1/3 and 8/21 are exact rational balance thresholds, with equality tested at 1/3."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.series_parallel_unique_accumulation_point",
-      "justification": "Each half is rational. Subtracting arbitrary positive ε can make the cutoff negative, correctly giving an empty positive set.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.series_parallel_unique_accumulation_point — One half is rational. Subtracting any positive rational tolerance preserves the stated endpoints even if the lower cutoff is negative."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.sp_half_is_accumulation_point",
-      "justification": "Both endpoints use rational 1/2 with nonzero denominator. The tolerance is subtracted in ℚ.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.sp_half_is_accumulation_point — One half is rational. Subtracting any positive rational tolerance preserves the stated endpoints even if the lower cutoff is negative."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.tFamilyCompositions_count_eq_narayanaA_sub_one",
-      "justification": "The recurrence starts with ones and preserves positivity. Removing one counts exactly the exclusion of the all-false word.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.tFamilyCompositions_count_eq_narayanaA_sub_one — The sequence starts with three ones and adds earlier nonnegative values, keeping it at least one. The natural predecessor removes the unique chain case."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin",
-      "justification": "A(n) ≥ 1 by induction, so Fin (A(n)−1) may be empty at small sizes without underflow.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
-      "justification": "The antichain has b ≥ 2, giving the positive real divisor b(b−1).",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
-      "justification": "The coefficient uses the ordinary real square root of positive three.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
-      "justification": "b ≥ 2 guarantees a last index and valid consecutive indices j,j+1. The denominator subtracts after casting.",
-      "blocking": false
+      "justification": "PosetBalance.tFamily_unlabeled_iso_classes_equiv_fin — The sequence starts with three ones and adds earlier nonnegative values, keeping it at least one. The natural predecessor removes the unique chain case."
     },
     {
+      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
       "kind": "division_operator",
+      "justification": "PosetBalance.thm7_antichain_pair_balance_bound — The real product b(b−1) is strictly positive for the required b ≥ 2, including the two-vertex case."
+    },
+    {
+      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
+      "kind": "junk_value_api",
+      "justification": "PosetBalance.thm7_antichain_pair_balance_bound — The radicand is the fixed positive number three in the real span penalty."
+    },
+    {
+      "declaration": "PosetBalance.thm7_antichain_pair_balance_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.thm7_antichain_pair_balance_bound — The antichain has b ≥ 2 elements, giving the last index b−1 and exactly b−1 successive comparisons. The denominator subtracts one in ℝ."
+    },
+    {
       "declaration": "PosetBalance.thm7_tightened_large_range_1e5",
-      "justification": "The modified range theorem uses rational 2/9 for AK and real 1/100000 for the gain.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.thm7_tightened_large_range_1e5 — The parameter 2/9 is rational and the increment 1/100000 is real. Both use positive fixed divisors."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.thm7_tightened_large_range_bft",
-      "justification": "Both the rational gap 2/9 and strict target 5/18 have fixed nonzero denominators.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.thm7_tightened_large_range_bft — The calibration 2/9 and the strict balance target 5/18 are rational with positive fixed denominators."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.thm7_tightened_large_width_1e5",
-      "justification": "The modified width branch adds real 1/100000, with positive constant divisor.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.thm7_tightened_large_width_1e5 — Real division by 100000 gives the stated BFT increment of 10⁻⁵."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.thm7_tightened_large_width_bft",
-      "justification": "The tightened BFT width branch adds real 1/700 to the barrier.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.thm7_tightened_large_width_bft — Real division by 700 preserves the stated positive increment above the BFT constant."
     },
     {
-      "kind": "division_operator",
       "declaration": "PosetBalance.thm7_tightened_large_width_one_third",
-      "justification": "The tightened one-third width branch uses real division by three.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "PosetBalance.tightened_canopy_uniform",
-      "justification": "All three fixed τ values are positive, η ≤ 1/22 and G ≥ 38900000. The deficit and concentration denominators are positive.",
-      "blocking": false
+      "justification": "PosetBalance.thm7_tightened_large_width_one_third — The strict comparison uses one third in ℝ after casting the balance."
     },
     {
+      "declaration": "PosetBalance.tightened_canopy_uniform",
+      "kind": "division_operator",
+      "justification": "PosetBalance.tightened_canopy_uniform — All listed τ and η are positive real fractions. The floor comparison divides by τ², and the strict concentration bound divides by 1+η²τ². The given G thresholds also ensure (1−η)G > 1."
+    },
+    {
+      "declaration": "PosetBalance.tightened_canopy_uniform",
       "kind": "junk_value_api",
-      "declaration": "PosetBalance.tightened_canopy_uniform",
-      "justification": "Each tightened threshold exceeds one. Thus the logarithm is positive and has no exceptional input.",
-      "blocking": false
+      "justification": "PosetBalance.tightened_canopy_uniform — Each real G is above one by its lower threshold, so the logarithms in the floor certificate are positive and finite."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.tightened_canopy_uniform",
-      "justification": "The expression X−1 is real in each of the three floor intervals. j₀ is only cast for comparison.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.tightened_canopy_uniform — The floor interval subtracts one after passing to real values. Its natural witness is cast before comparison and can equal the upper endpoint."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.totalSlotBound",
-      "justification": "At D ≥ 2 the exponent D−2 is exact. For smaller D the definition explicitly uses natural subtraction and no slot theorem applies.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.totalSlotBound — The exponent D−2 truncates for D < 2. PosetBalance.one_neighborhood_deletion_bound assumes D ≥ 2 and includes the intended zero exponent at two."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.turanChainBound",
-      "justification": "With D ≥ 4 the rounded length is ceil(D²/(D+2m)) ≤ D, so the remaining exponent cannot underflow.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.turanChainLen",
-      "justification": "The slot range has D ≥ 4 and m ≥ 0, so D+2m > 0. The quotient implements the intended ceiling.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
-      "declaration": "PosetBalance.turanChainLen",
-      "justification": "D²+D+2m ≥ 1 on the used domain. Removing one gives the exact ceiling numerator.",
-      "blocking": false
+      "justification": "PosetBalance.turanChainBound — For D ≥ 1 the ceiling of D²/(D+2m) is at most D. Subtraction therefore counts exactly the vertices outside the chain in the relevant range."
     },
     {
+      "declaration": "PosetBalance.turanChainLen",
       "kind": "division_operator",
+      "justification": "PosetBalance.turanChainLen — For D > 0 the divisor D+2m is positive. Natural division after adding the divisor minus one gives a ceiling. At D = m = 0 the value is zero."
+    },
+    {
+      "declaration": "PosetBalance.turanChainLen",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.turanChainLen — The numerator preceding subtraction is positive whenever D+2m > 0. At D = m = 0 the predecessor truncates to zero outside the tightened branch."
+    },
+    {
       "declaration": "PosetBalance.turan_karamata_chain_slot_bound",
-      "justification": "Positive triple count guarantees extCount > 0 and D ≥ 3 guarantees sDagger > 0 in the reciprocal comparison.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.turan_karamata_chain_slot_bound — The extension count is positive and PosetBalance.sDagger_pos gives a positive tightened factor for D ≥ 3. The normalized bound uses rational division."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.vajda_lucas_identity",
-      "justification": "The guard 2i+2 ≤ n protects both natural indices n−1−i and n−2−2i. The outer identity uses integers.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.vajda_lucas_identity — The inequality 2i+2 ≤ n prevents underflow in both natural index differences, with zero allowed for the Lucas index."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "PosetBalance.vajda_lucas_identity_signed",
-      "justification": "The guard i+1 < n protects n−1−i. The Lucas argument is formed in ℤ and can legitimately be negative.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.variance_averaging_exists_heavy_mode",
-      "justification": "ε₁ > 0 and E ≥ 1680/ε₁ give positive denominators in the strict scalar bound, variance assumption and rank filter.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "PosetBalance.weighted_telescoping_antichain_sum",
-      "justification": "The coefficient divides by the real cast of b ≥ 2. The sum has exactly b−1 adjacent terms.",
-      "blocking": false
-    },
-    {
       "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.vajda_lucas_identity_signed — The condition i+1 < n protects the natural Fibonacci index. The signed Lucas argument subtracts in ℤ."
+    },
+    {
+      "declaration": "PosetBalance.variance_averaging_exists_heavy_mode",
+      "kind": "division_operator",
+      "justification": "PosetBalance.variance_averaging_exists_heavy_mode — The guard ε₁ > 0 and calibration E ≥ 1680/ε₁ with ε₁ ≤ 1 ensure positive variance and atom denominators. The half factor is rational."
+    },
+    {
       "declaration": "PosetBalance.weighted_telescoping_antichain_sum",
-      "justification": "The bound b ≥ 2 gives an exact natural predecessor, both before casting and in the adjacent-index domain.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "PosetBalance.weighted_telescoping_antichain_sum — The denominator b is cast to ℝ and b ≥ 2 makes it positive. This retains the factor strictly between zero and one."
+    },
+    {
+      "declaration": "PosetBalance.weighted_telescoping_antichain_sum",
+      "kind": "nat_truncating_sub",
+      "justification": "PosetBalance.weighted_telescoping_antichain_sum — The guard b ≥ 2 ensures b−1 gives the exact number of adjacent comparisons and every successor stays in range."
     }
   ],
-  "shipped_source_files": 19
+  "external_hypotheses": [
+    {
+      "citation": "Aires (2026), arXiv:2609.30895, and Aires–Kahn (2025), arXiv:2510.26134v1, Theorem 1.7.",
+      "class": "external_literature_not_in_mathlib",
+      "name": "PosetBalance.KahnSaksRangeBound"
+    },
+    {
+      "citation": "Aires–Chan–Pak–Panova (2026), arXiv:2609.30888v2, §§5.1–5.2, Lemmas 5.1–5.4, equations (5.1) and (5.2), Lemma 5.3 part 3 and height-ordered Lemma 5.4.",
+      "class": "external_literature_not_in_mathlib",
+      "name": "PosetBalance.ACPPOrderPolytopeHyp"
+    },
+    {
+      "citation": "Haqi (2026), arXiv:2608.12678v2, Theorem 4.1, unweighted ideal inequality.",
+      "class": "external_literature_not_in_mathlib",
+      "name": "PosetBalance.HaqiIdealHyp"
+    },
+    {
+      "citation": "Brightwell–Felsner–Trotter (1995) and Aires–Chan–Pak–Panova (2026), arXiv:2609.30888v2, §§2–4. Conditional classification applied on min2Core P.",
+      "class": "explicit_conditional_hypothesis",
+      "name": "PosetBalance.ACPPExtremalTripleCoreHyp"
+    },
+    {
+      "citation": "Stanley (1981) and Aires–Kahn (2025), arXiv:2510.26134v1, §§2–4, Theorems 2.6 and 3.1–3.2, Lemmas 4.3–4.4, equations (15), (18)–(21). Explicit constants and the guarded dichotomy are assumed.",
+      "class": "explicit_conditional_hypothesis",
+      "name": "PosetBalance.AK25bQuantitativeHyp"
+    }
+  ]
 }

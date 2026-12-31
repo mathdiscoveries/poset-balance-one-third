@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Fiber Sharpening, Conditional Tower Bounds, Packing, Cycles, and a Lean 4 Proof of Ma's 8/21 Gap for 1/3-2/3"
+  name: "1/3-2/3 Poset Balance: Tower Cut & Series-Parallel 8/21 Gap"
   description: >-
     For finite posets P with balance delta(P) = max_{x || y} min(P[x < y], P[y < x]) (0 for chains),
     this Lean 4 + Mathlib package formalizes partial results on four fronts of the 1/3-2/3
@@ -29,7 +29,7 @@ classification:
   msc2020: ["06A07", "05A15", "05C20"]
 
 sources:
-  - title: "Fiber Sharpening, Conditional Tower Bounds, Packing, Cycles, and a Lean 4 Proof of Ma's 8/21 Gap for 1/3-2/3"
+  - title: "1/3-2/3 Poset Balance: Tower Cut & Series-Parallel 8/21 Gap"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25108798"
@@ -45,9 +45,9 @@ sources:
     id: "https://arxiv.org/abs/2509.11549"
     type: paper
     location: "arXiv:2509.11549 (2025)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Large-width window estimates cited via ACPP Secs. 5.1–5.2 in (H2a) (Secs. 2, 5)."
+    note: "`acppWindow_div_sqrt3_le_orderPolytopeDev` (PosetBalance/OrderPolytope.lean) unconditionally proves the ACPP Lemma 5.3 part 2 (`Z_x - Z_y`) formulation of eq. (24) (`acppWindow P x / sqrt(3) <= orderPolytopeDev P x y` for `x != y`) by an independent discrete-fiber variance argument over `linearExtensions (P.deleteVertex x)` rather than continuous order-polytope integration; Cor. 5.1(a) and Thm. 2.9 enter as external hypotheses in `ACPPOrderPolytopeHyp` (Secs. 2, 5)."
   - title: "Variance vs. range for linear extensions, and balancing extensions in posets of bounded width"
     authors:
       - "M. Aires"
@@ -55,9 +55,9 @@ sources:
     id: "https://arxiv.org/abs/2510.26134"
     type: paper
     location: "arXiv:2510.26134v1 (2025)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Bounded-width concentration Theorem 1.6, Kahn-Saks-to-range Theorem 1.7, Theorem 2.6, Theorem 3.1, and Secs. 2-4 (Sec. 1, Cor. 6, Prop. 11, Secs. 2, 3, 5)."
+    note: "Unconditional pure-kernel theorems `rankVar_le_of_logConcave_mode`, `rankVar_gt_of_max_rankProb_le`, `variance_averaging_exists_heavy_mode` (fixing a dropped factor of 2), `ak_constants_quantitative_bounds`, `ak25b_slope_growth_cap`, and `ak25b_quarter_pair_range_bound`, together with `ak25b_quantitative_range_bridge` and `ak25b_range_bridge_specializations` (which are conditional on `AK25bQuantitativeHyp`), adapt and quantify the variance, anti-concentration, averaging, and Sec. 4 slope-growth arguments of Secs. 2-4 (Theorems 1.6, 2.6, 3.1-3.2 and Lemmas 4.3-4.4); Theorem 1.7 enters the external hypothesis `KahnSaksRangeBound` of Proposition 11 (Sec. 1, Cor. 6, Prop. 11, Secs. 2, 3, 5)."
   - title: "Breaking the infinite barrier in the 1/3–2/3 conjecture"
     authors:
       - "M. Aires"
@@ -67,9 +67,9 @@ sources:
     id: "https://arxiv.org/abs/2609.30888"
     type: paper
     location: "arXiv:2609.30888v2 (2026); see also v1 eq. (1.5)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Thms. 1.2–1.5, Claim 2.5, eq. (2.6), Lemmas 2.1–2.4, 3.1–3.2, 4.1–4.2, Claim 4.3, Sec. 4.1 Fibonacci formula, and Sec. 6 canopy Props. 6.1–6.3, Lemmas 6.4–6.7 (Sec. 1, Thms. 4, 7, 15, Cor. 6, Secs. 3, 4, 5). Versioned global-margin benchmark: arXiv:2609.30888v1, eq. (1.5) reports an explicit unconditional global margin eps := 3^(-3^(16 * 10^18)) (omitted in v2, which leaves eps uncomputed), which exceeds all three conditional global lower bounds displayed here (2^(-2^(2^65)) from global_bft_tower_1e5_any_nonchain, 2^(-2^(2^66)) from global_bft_tower_any_nonchain, and 2^(-2^(2^79)) from global_base_bft_tower_any_nonchain, since 3^(16 * 10^18) * log_2(3) < 2^(2^65)); the results here sharpen the formalized small-range fiber bounds, explicit canopy certificates, and explicit conditional tower derivations relative to ACPP v2 rather than improving on the v1 eq. (1.5) global margin."
+    note: "Formalizes ACPP Lemma 5.3 parts 1-2 (`acppWindow_ge_one`, `acppWindow_div_sqrt3_le_orderPolytopeDev`), Sec. 6 eq. (6.11) (`cond_height_cauchy_schwarz`), Lemma 5.5 from `HaqiIdealHyp` (`haqi_ideal_gap_bound`), Claim 4.3 & Lemma 4.2 rigid-triple displacement (`acpp_rigid_claim43_displacement_bound`), and the Sec. 4.1 Fibonacci formula (`extCount_fibPoset`, `posetBalance_fibPoset`), and adapts/extends Claim 2.5, Lemmas 3.2/4.2, Theorem 1.3, and the Sec. 6 canopy framework (Props. 6.1-6.3, Lemmas 6.4-6.7) in `acpp_claim25_imp_caseDQuad`, `adjacent_inversions_imp_rigid_structure`, `acpp_rigid_displacement_imp_M_div_six`, `weighted_telescoping_antichain_sum`, `acpp_canopy_cond_height_loss`, `acpp_canopy_antichain_pair_transfer`, `acpp_large_width_canopy_lower_bound`, and Theorems 4, 7 and Corollary 6 (while Lemmas 5.1-5.2, Lemma 5.3 part 3, and height-ordered Lemma 5.4 enter `ACPPOrderPolytopeHyp`, and Secs. 2-4 extremal-triple classification enters `ACPPExtremalTripleCoreHyp`). Versioned global-margin benchmark: arXiv:2609.30888v1, eq. (1.5) reports an explicit unconditional global margin eps := 3^(-3^(16 * 10^18)) (omitted in v2, which leaves eps uncomputed), which exceeds all three conditional global lower bounds displayed here (2^(-2^(2^65)) from global_bft_tower_1e5_any_nonchain, 2^(-2^(2^66)) from global_bft_tower_any_nonchain, and 2^(-2^(2^79)) from global_base_bft_tower_any_nonchain, since 3^(16 * 10^18) * log_2(3) < 2^(2^65)); the results here sharpen the formalized small-range fiber bounds, explicit canopy certificates, and explicit conditional tower derivations relative to ACPP v2 rather than improving on the v1 eq. (1.5) global margin."
   - title: "Proof of the Kahn–Saks conjecture"
     authors:
       - "M. Aires"
@@ -78,16 +78,16 @@ sources:
     location: "arXiv:2609.30895 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Qualitative Kahn–Saks limit delta(P) -> 1/2 as w(P) -> inf used in Proposition 11 (Secs. 1, 2, 3, 5)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Qualitative Kahn–Saks limit delta(P) -> 1/2 as w(P) -> inf used in Proposition 11 (Secs. 1, 2, 3)."
   - title: "Balance constants, majority cycles, and the gold partition conjecture through fourteen elements"
     authors:
       - "A. Gupta"
     id: "https://arxiv.org/abs/2607.23926"
     type: paper
     location: "arXiv:2607.23926v2 (2026)"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Proposition 3 (delta(T) = {1/3} and a(n) - 1 enumeration), exhaustive n <= 14 verification, Question 14 (majority cycles), Question 17 (delta = 1/3 locus) (Sec. 1, Thm. 10, Secs. 3, 5)."
+    note: "Formalizes Proposition 3 (the delta(T) = {1/3} forward family and a(n) - 1 Narayana enumeration) in `series_parallel_gap_theorem` (reverse direction `P.IsInTFamily -> posetBalance P.toFinPoset = 1 / 3` for non-chain `SPPoset`), `tFamilyCompositions_count_eq_narayanaA_sub_one`, and `tFamily_unlabeled_iso_classes_equiv_fin` (adding a canonical unlabeled order-isomorphism bijection); the paper also verifies n <= 14 and poses Question 14 (majority cycles) and Question 17 (delta = 1/3 locus) (Sec. 1, Thm. 10, Secs. 3, 5)."
   - title: "A note on merging"
     authors:
       - "M. Aigner"
@@ -103,9 +103,9 @@ sources:
     id: "https://doi.org/10.1007/s11083-006-9033-1"
     type: paper
     location: "Order 23 (2006), 89–95"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Gold Partition Conjecture and 1-slave >= 1/3 bound (Sec. 1, Thm. 12, Secs. 2, 3, 5)."
+    note: "Supporting lemmas `pairBefore_le_two_mul_of_slaveSet_card_le_one` and `one_slave_pair_balance_ge_one_third` in PosetBalance/PackingFibonacci.lean (used in `contested_upset_packing_theorem`, Theorem 12) independently prove Peczarski's one-slave pair-balance bound (`pairBalance P x y >= 1/3` for incomparable `x, y` with `|slaveSet P x y|, |slaveSet P y x| <= 1`) via self-contained explicit linear-extension injections (original paywalled article not read; the paper also poses the Gold Partition Conjecture; Sec. 1, Thm. 12, Secs. 2, 3, 5)."
   - title: "Balancing extensions via Brunn–Minkowski"
     authors:
       - "J. Kahn"
@@ -165,6 +165,25 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4.1 unweighted ideal inequality (resolving Kahn's ideal conjecture) packaged as standalone atomic HaqiIdealHyp, from which ACPP Lemma 5.5 (haqi_ideal_gap_bound) is derived by order duality in pure-kernel Lean 4 (Secs. 2, 3, 5)."
+  - title: "Local comparison counting for linear extensions and a bounded-range balance refinement"
+    authors:
+      - "S. Schubr"
+    id: "https://doi.org/10.5281/zenodo.24408120"
+    type: paper
+    location: "Zenodo (2026-11-20). DOI: https://doi.org/10.5281/zenodo.24408120"
+    relationship: other
+    author_endorsement: not-contacted
+    note: "Unrefereed November 2026 preprint (statements read, proof unverified here). Theorem 1 reports the least positive probability 1/M_D of a prescribed order of three distinct vertices at incomparability degree at most D (M_7 = 3616), a stronger bound than Lemma 3 and the tightened factor of Theorem 7(1) at D = 7; Theorem 17 reports a larger excess above the Brightwell-Felsner-Trotter constant than Corollary 6(1) and Theorem 7(1). This package does not use it (Sec. 5)."
+  - title: "A balanced comparison between consecutive elements in expected-rank order"
+    authors:
+      - "P. Wu"
+      - "Q. Peng"
+    id: "https://doi.org/10.5281/zenodo.25508260"
+    type: paper
+    location: "Zenodo (2026-12-22). DOI: https://doi.org/10.5281/zenodo.25508260"
+    relationship: other
+    author_endorsement: not-contacted
+    note: "Unrefereed December 2026 preprint (abstract read, proof unverified here). It reports a balance above 167/500 for every poset that is not a chain, outside the ordinal sums where the balance is exactly 1/3. This package does not use it (Sec. 5)."
   - title: "A sharp 8/21 balance gap for series-parallel posets, generating functions of Cov(2,2) series-parallel orders, and plane Hasse drawings of bounded degree"
     authors:
       - "N. Ma"
@@ -180,9 +199,9 @@ sources:
     id: "https://doi.org/10.37236/2345"
     type: paper
     location: "Electron. J. Combin. 19(2) (2012), #P29"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source (abstract/review and secondary citation checked) proving the 1/3 lower bound for finite N-free posets, which already covers the series-parallel class; beyond Zaguia's 1/3 lower bound, Ma (2026, doi:10.5281/zenodo.24484692) states the all-orders series-parallel equality locus delta(P) = 1/3 iff P in T, the sharp (1/3, 8/21) gap, and the W_7 witness, and Gupta (2026, arXiv:2607.23926v2, Prop. 3) gives the a(n) - 1 Narayana count, while Theorem 10 supplies an independent pure-kernel Lean 4 arbitrary-width series-parallel classification formalizing Ma's all-orders series-parallel gap and equality locus together with a canonical unlabeled order-isomorphism classification (tFamily_unlabeled_iso_classes_equiv_fin) distinct from Gupta's prior count (and distinct from Aigner's 1985 arbitrary-order width-two classification, since width-2 posets may contain an induced N outside the series-parallel class) (Thm. 10, Sec. 5)."
+    note: "The first conjunct of `series_parallel_gap_theorem` (Theorem 10) independently proves the delta(P) >= 1/3 lower bound on finite non-chain series-parallel posets represented inductively as `SPPoset` trees (equivalent to finite N-free non-chains outside Lean via Valdes-Tarjan-Lawler 1982, without formalizing the N-free characterization in Lean) and extends it to the T equality locus and sharp 8/21 gap (abstract/review and secondary citation checked; Thm. 10, Sec. 5)."
   - title: "The gold partition conjecture and the Lexicographic sum of posets"
     authors:
       - "E. R. Dolores-Cuenca"
@@ -191,9 +210,9 @@ sources:
     id: "https://arxiv.org/abs/2410.12494"
     type: paper
     location: "arXiv:2410.12494v1 (2024)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source whose Lemma 2.3 and Corollary 2.7 establish the lexicographic-sum extension-count and pair-balance invariance identities formalized in Proposition 8's four compared sum identities (extCount_ordinalSum, extCount_parallelSum, pairBalance_ordinalSum_inl, pairBalance_parallelSum_inl), distinct from the equality classification, enumeration, and sharp 8/21 gap (Prop. 8, Sec. 5)."
+    note: "Proposition 8's four compared sum identities `extCount_ordinalSum`, `extCount_parallelSum`, `pairBalance_ordinalSum_inl`, and `pairBalance_parallelSum_inl` formalize the two-summand ordinal-sum and parallel-sum special cases of the lexicographic-sum extension-count and pair-balance invariance identities in Lemma 2.3 and Corollary 2.7 (distinct from the equality classification, enumeration, and sharp 8/21 gap; Prop. 8, Sec. 5)."
   - title: "A finite partially ordered set and its corresponding set of permutations"
     authors:
       - "S. S. Kislitsyn"
@@ -350,7 +369,7 @@ sources:
     location: "Discrete Appl. Math. 289 (2021), 539–544"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked). Greedy balanced pairs in finite N-free posets adjacent to Thm. 10 (Sec. 5)."
+    note: "Background source (abstract/review checked). Greedy balanced pairs in finite N-free non-chains adjacent to Thm. 10 (Sec. 5)."
   - title: "The recognition of series parallel digraphs"
     authors:
       - "J. Valdes"
@@ -396,9 +415,18 @@ sources:
     id: "https://doi.org/10.1002/9780470277331"
     type: book
     location: "3rd ed., Wiley (2008)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source (metadata checked). Standard monograph reference for the Caro-Wei independence-number bound used in Theorem 7(1) (turan_karamata_chain_slot_bound; original Caro 1979 / Wei 1981 technical reports uninspected)."
+    note: "Supporting lemma `exists_chain_of_caro_wei` in PosetBalance/TightenedTowerKaramata.lean (used in `turan_karamata_chain_slot_bound`, Theorem 7(1)) adapts Alon and Spencer's random-permutation proof of the Caro-Wei independence-number bound, as quoted in Zhao, Corollary 1.2.6. The original book and the unpublished Caro (1979) and Wei (1981) technical reports were not read."
+  - title: "Graph Theory and Additive Combinatorics: Exploring Structure and Randomness"
+    authors:
+      - "Yufei Zhao"
+    id: "https://doi.org/10.1017/9781009310956"
+    type: book
+    location: "Cambridge University Press (2023)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "In the author's version of 18 June 2024 (p. 18, https://yufeizhao.com/gtacbook/gtacbook.pdf#page=34), the fourth proof of Turan's theorem (Corollary 1.2.6) presents Alon and Spencer's random-permutation proof of the Caro-Wei inequality; supporting lemma `exists_chain_of_caro_wei` in PosetBalance/TightenedTowerKaramata.lean (used in `turan_karamata_chain_slot_bound`, Theorem 7(1)) adapts this proof to extract a chain in `G(Q)`."
   - title: "Gold partitions and balanced comparisons in partially ordered sets of width three"
     authors:
       - "C. D. Long"
@@ -407,16 +435,17 @@ sources:
     location: "hexagon:2612.00793v1 (2026-12-08)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting the Gold Partition Conjecture and delta = 1/3 equality classification for width <= 3 (Secs. 1, 5)."
+    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting the Gold Partition Conjecture and delta = 1/3 equality classification for non-chains of width <= 3 (Sec. 5)."
   - title: "A finite roadmap to the 1/3-2/3 Conjecture"
     authors:
+      - "M. Bai"
       - "S. H. Chan"
     id: "https://hexagonmath.org/abs/2612.01981v3"
     type: paper
     location: "hexagon:2612.01981v3 (2026-12-14)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) presenting a finite-reduction algorithm and reporting ChatGPT results for width <= 5 and width >= 30 (Secs. 1, 5)."
+    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) presenting a finite-reduction algorithm and reporting ChatGPT results for width <= 5 and width >= 30 (Sec. 5)."
   - title: "The 1/3-2/3 conjecture by early prefixes and conditional insertion"
     authors:
       - "S. Heilman"

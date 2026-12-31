@@ -2181,9 +2181,13 @@ rather than formalizing AK25b's conditioning construction. In particular, field 
 (`unidirectional_conditioning_and_section4`) asks only for an existential finite poset `Q`
 on `V` and finsets `(A', B', I_A, I_B)` obeying the listed subset, cardinality,
 `Q`-incomparability, variance-sum, and §4 scalar dichotomy properties; it imposes neither
-an extension relation from `P` nor an explicit conditioning event `R` (as disclosed in
-`BARRIERS.md`, in the active regime `E ≥ 1680 / ε₁` this makes field 2 logically equivalent
-to the conjectural maximum-pair cap `|B₀| ≤ 4 * akKML E`). Structuring the hypothesis into
+an extension relation from `P` nor an explicit conditioning event `R` (as an informal scope
+disclosure in `BARRIERS.md`—not formalized as an equivalence theorem in Lean, which proves
+only the forward range deduction in `ak25b_quarter_pair_range_bound` and
+`ak25b_quantitative_range_bridge`—in the active regime `0 < ε₀ ≤ 1 / 2`,
+`ε₁ := (2 * ε₀) ^ (K ^ 2)`, `E ≥ 1680 / ε₁`, `M := akKML E`, field 2 is logically equivalent
+outside Lean to the conjectural maximum-pair cap `|B₀| ≤ 4 * M` on every nonempty oriented
+maximum-product pair `(A₀, B₀)`). Structuring the hypothesis into
 two fields isolates the pure-kernel conditional deductions (`ak25b_quarter_pair_range_bound`,
 `ak25b_slope_growth_cap`) while scoping the §4 dichotomy to the existentially chosen
 quintuple `(Q, A', B', I_A, I_B)` rather than universally quantifying over all posets on `V`:
@@ -2196,8 +2200,9 @@ quintuple `(Q, A', B', I_A, I_B)` rather than universally quantifying over all p
    `B' ⊆ B₀` obeying `|A₀| ≤ 2 |A'|` and `|B₀| ≤ 2 |B'|`, `Q`-incomparable spans `A' ⊆ I_A`,
    `B' ⊆ I_B` obeying `|I_A| * |I_B| ≤ 4 * |A'| * |B'|`, the variance-sum inequality
    `(1/2) ∑_{x ∈ A'} Var_Q(x) ≤ ∑_{x ∈ A'} Var_P(x)`, and whenever `2 * akKML E < |B'|`,
-   either `80 * E * |I_A| ≤ |I_B|` forces every `x ∈ A'` to have all `Q`-rank probabilities
-   `≤ 1 / E`, or `|I_B| < 80 * E * |I_A|` supplies only two scalar consequences: a natural
+   both of the following hold: if `80 * E * |I_A| ≤ |I_B|`, then every `x ∈ A'` has all
+   `Q`-rank probabilities `≤ 1 / E`; and if `|I_B| < 80 * E * |I_A|`, then there exist only
+   two scalar consequences: a natural
    number `t` with `#{x ∈ A' | some Q-rank probability of x exceeds 1 / E} ≤ 2 * akC E * t`,
    and a rational sequence `r` with `r 0 ≥ 1 / 6000`,
    `r (k + 1) ≥ (1 + 1 / (4 * akKBL2 E + 5)) * r k` for `k + 2 < t`, and `r k < 3 * E` for

@@ -5,7 +5,7 @@
       "orcid": "https://orcid.org/0000-0001-6221-9014"
     }
   ],
-  "title": "Fiber Sharpening, Conditional Tower Bounds, Packing, Cycles, and a Lean 4 Proof of Ma's 8/21 Gap for 1/3-2/3",
+  "title": "1/3-2/3 Poset Balance: Tower Cut & Series-Parallel 8/21 Gap",
   "description": "Lean 4 + Mathlib formalization (poset-balance-one-third; 6 of 9 non-open core main results unconditionally in Lean Kernel (67%), plus 4 supporting structural results [Lemma 2, Theorem 4 real-valued five-branch arithmetic envelope, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality] and 1 closed numerical certificate [Proposition 5] also proved unconditionally in Lean Kernel, 2 of 9 core main results conditionally in Lean given ACPP/Haqi/AK25b hypotheses [Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window and Cauchy-Schwarz proofs, pure-kernel Haqi order-duality derivation, all small-range, large-width, large-range, generic antichain-pair, and hmin2-free unique-minimum-stripped global tower assemblies], 1 of 9 core main results conditionally in Lean given Kahn-Saks/AK25b range [Proposition 11 given KahnSaksRangeBound], 1 empirical zero-float verification appendix outside the main denominator [Proposition 16], and 1 open conjecture [Conjecture 1, excluded from proved denominators]; sDagger_three holds by definition with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; 89 compared theorems [74 parametric/structural + 15 closed numeric/witness/definitional checks; 95 Spec theorems in Challenge.lean] and 642 explicit #print axioms queries in PosetBalance/Verify.lean paired with 642 #check commands across the 16 implementation modules, within a 21-file [30,000+-line] Lean package; in the audited PosetBalance implementation library and its Solution.lean re-export: zero sorry, zero native_decide, and standard axioms only [Challenge.lean intentionally holds 89 Palomar Comparator specification sorry placeholders]). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -65,6 +65,11 @@
     },
     {
       "identifier": "arXiv:2608.12678",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24408120",
       "relation": "references",
       "resource_type": "publication-preprint"
     },
@@ -139,82 +144,122 @@
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.37236/7337",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1007/BF00346127",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1090/tran/9040",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1007/BF02204855",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1002/rsa.20135",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1007/s11083-017-9450-3",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1137/0601034",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1214/aop/1176993791",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1016/j.dam.2020.10.026",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1137/0211023",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.5281/zenodo.24671918",
+      "identifier": "10.5281/zenodo.25508260",
       "relation": "references",
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.24687944",
-      "relation": "references",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "https://doi.org/10.1016/0097-3165(81)90053-4",
+      "identifier": "10.37236/7337",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1002/9780470277331",
+      "identifier": "10.1007/BF00346127",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/tran/9040",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF02204855",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1002/rsa.20135",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s11083-017-9450-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1137/0601034",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1214/aop/1176993791",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.dam.2020.10.026",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1137/0211023",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.24671918",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24687944",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1016/0097-3165(81)90053-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1002/9780470277331",
       "relation": "references",
       "resource_type": "publication-book"
     },
     {
-      "identifier": "https://doi.org/10.4171/emss/97",
+      "identifier": "10.1017/9781009310956",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.4171/emss/97",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.24662124",
+      "identifier": "10.5281/zenodo.24662124",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://www.kybernetika.cz/content/2014/5/814",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.00793v1",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.01981v3",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.02085v2",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.27594",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.03278v1",
       "relation": "references",
       "resource_type": "publication-preprint"
     }
