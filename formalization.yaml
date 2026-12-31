@@ -9,9 +9,10 @@ project:
     conjecture. First: minimal-element displacement (|min(P)| >= 2, degree <= D on min(P) implies
     h(v_1) - 1 >= 1/(D+1)), Turan-Karamata-Chain fiber bounds e(P) <= S^dagger(D)#(y<w<x)
     (pi(P) <= D, D >= 3, x || y, #(y<w<x) > 0; S^dagger(7) = 1,075,648), unique-minimum stripping
-    min2Core_reduction, ACPP Claim 2.5/4.3 bridges, generic antichain-pair and canopy bounds,
-    base/tightened width and range dichotomies, and conditional BFT tower assemblies
-    (2^(-2^(2^79)), 2^(-2^(2^66)), 2^(-2^(2^65))) for all non-chains. Second: on non-chain
+    min2Core_reduction, ACPP Claim 2.5/4.3 bridges, and, conditional on explicit
+    ACPP/Haqi/AK25b hypotheses, antichain-pair and canopy bounds, base/tightened width and range
+    dichotomies, and BFT tower assemblies (2^(-2^(2^79)), 2^(-2^(2^66)), 2^(-2^(2^65))) for all
+    non-chains. Second: on non-chain
     series-parallel posets SP, Lean 4 formalization of delta(P) = 1/3 iff P in T (classes a(n) - 1),
     gap (1/3, 8/21) attained by W_7, and unique accumulation point 1/2 given KahnSaksRangeBound.
     Third: (k+2)|min(P)| > 2^(k+1) implies delta(P) >= 1/3, where k counts elements strictly above
@@ -37,7 +38,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25108798"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states the results formalized here across 89 compared declarations (74 parametric/structural entries including conditional assemblies and order-polytope/canopy/range helpers, plus 15 closed numeric, finite-witness, or definitional checks; 95 Spec declarations total in Challenge.lean including 6 foundational well-formedness helpers, plus 5 internal constant-arithmetic helper lemmas in the library; 642 explicit #print axioms queries in Verify.lean spanning the 16 implementation modules within the 21-file, 30,000+-line Lean package, with 322 public Sanity.lean theorems checked separately by the kernel; 6 of 9 non-open core main results (67%) proved unconditionally in pure-kernel Lean 4, plus 4 supporting structural results [Lemma 2, Theorem 4 real-valued five-branch arithmetic envelope, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality] and 1 closed numerical certificate [Proposition 5] also proved unconditionally in Lean 4, two of the 9 core main results proved conditionally in Lean given the ACPP/Haqi hypotheses and the conjectural explicit-constant maximum-pair range cap AK25bQuantitativeHyp [Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window proofs, pure-kernel Cauchy-Schwarz and Haqi order-duality bounds, unique-minimum stripping, and global tower assemblies], 1 of 9 proved conditionally in Lean given KahnSaksRangeBound [Proposition 11], 1 empirical zero-float verification appendix outside the main denominator [Proposition 16], and 1 open conjecture [Conjecture 1, excluded from proved denominators]; sDagger_three is a definitional check with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/poset-balance-one-third."
+    note: "The companion paper. It states the results formalized here across 89 compared declarations (74 parametric/structural entries including conditional assemblies and order-polytope/canopy/range helpers, plus 15 closed numeric, finite-witness, or definitional checks; 95 Spec declarations total in Challenge.lean including 6 foundational well-formedness helpers, plus 5 internal constant-arithmetic helper lemmas in the library; 642 explicit #print axioms queries in Verify.lean spanning the 16 implementation modules within the 21-file, 30,000+-line Lean package, with 322 public Sanity.lean theorems checked separately by the kernel; 6 of 9 non-open core main results (67%) proved unconditionally in pure-kernel Lean 4, plus 4 supporting structural results [Lemma 2, Theorem 4 real-valued five-branch arithmetic envelope, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality] and 1 closed numerical certificate [Proposition 5] also proved unconditionally in Lean 4, two of the 9 core main results proved conditionally in Lean given the ACPP/Haqi hypotheses and the conjectural explicit-constant maximum-pair range cap AK25bQuantitativeHyp [Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window proofs, pure-kernel Cauchy-Schwarz and Haqi order-duality bounds, unique-minimum stripping, and global tower assemblies], 1 of 9 proved conditionally in Lean given KahnSaksRangeBound [Proposition 11], 1 empirical zero-float verification appendix outside the main denominator [Proposition 16], and Conjecture 1 [claimed resolved by unrefereed December 2026 preprints whose proofs are not verified here; it is neither proved nor used here]; sDagger_three is a definitional check with 42 hard-coded at D = 3 while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content; unconditional global inference remains conditional on the cleanly separated external inputs in BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/poset-balance-one-third."
   - title: "Balancing extensions in posets of large width"
     authors:
       - "M. Aires"
@@ -94,9 +95,9 @@ sources:
     id: "https://doi.org/10.1007/bf00333131"
     type: paper
     location: "Order 2 (1985), 257–264; Zbl 0582.06003"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source (abstract/review checked; cited via Gupta Prop. 3 / Quest. 17 and ACPP Sec. 7.3) for the earlier arbitrary-order width-two equality-locus converse: a width-2 poset P has delta(P) = 1/3 only if P lies in the family T of non-chain ordinal sums of 1 and T = 1 + C_2. Because width-2 posets can contain an induced N and therefore fall outside the series-parallel class, Theorem 10(1) is an arbitrary-width series-parallel classification (formalizing Ma's all-orders series-parallel gap and equality locus) separate from Aigner's width-2 classification, and adds a canonical unlabeled order-isomorphism classification matched to Gupta's a(n) - 1 Narayana count (series_parallel_gap_theorem, tFamily_unlabeled_iso_classes_equiv_fin); the width-two classification itself is Aigner's (Sec. 1, Thm. 10, Sec. 5)."
+    note: "`series_parallel_gap_theorem` (Theorem 10(1)) independently proves, for series-parallel posets, Aigner's width-two converse (a width-2 poset P has delta(P) = 1/3 only if P lies in the family T of non-chain ordinal sums of 1 and T = 1 + C_2): for every non-chain `SPPoset`, of any width, it shows delta(P) = 1/3 if and only if P lies in T, by its own series-parallel argument. It does not prove the converse for width-2 posets that contain an induced N, which are not series-parallel; that classification is Aigner's (abstract/review checked; result cited via Gupta Prop. 3 / Quest. 17 and ACPP Sec. 7.3; Sec. 1, Thm. 10, Sec. 5)."
   - title: "The gold partition conjecture"
     authors:
       - "M. Peczarski"
@@ -201,7 +202,7 @@ sources:
     location: "Electron. J. Combin. 19(2) (2012), #P29"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "The first conjunct of `series_parallel_gap_theorem` (Theorem 10) independently proves the delta(P) >= 1/3 lower bound on finite non-chain series-parallel posets represented inductively as `SPPoset` trees (equivalent to finite N-free non-chains outside Lean via Valdes-Tarjan-Lawler 1982, without formalizing the N-free characterization in Lean) and extends it to the T equality locus and sharp 8/21 gap (abstract/review and secondary citation checked; Thm. 10, Sec. 5)."
+    note: "The first conjunct of `series_parallel_gap_theorem` (Theorem 10) independently proves the delta(P) >= 1/3 lower bound on finite non-chain series-parallel posets represented inductively as `SPPoset` trees (equivalent to finite induced N-free non-chains outside Lean via Valdes-Tarjan-Lawler 1982, without formalizing the N-free characterization in Lean) and extends it to the T equality locus and sharp 8/21 gap (abstract/review and secondary citation checked; Thm. 10, Sec. 5)."
   - title: "The gold partition conjecture and the Lexicographic sum of posets"
     authors:
       - "E. R. Dolores-Cuenca"
@@ -426,7 +427,7 @@ sources:
     location: "Cambridge University Press (2023)"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "In the author's version of 18 June 2024 (p. 18, https://yufeizhao.com/gtacbook/gtacbook.pdf#page=34), the fourth proof of Turan's theorem (Corollary 1.2.6) presents Alon and Spencer's random-permutation proof of the Caro-Wei inequality; supporting lemma `exists_chain_of_caro_wei` in PosetBalance/TightenedTowerKaramata.lean (used in `turan_karamata_chain_slot_bound`, Theorem 7(1)) adapts this proof to extract a chain in `G(Q)`."
+    note: "In the author's version of 18 June 2024 (p. 18, https://yufeizhao.com/gtacbook/gtacbook.pdf#page=34), the fourth proof of Turan's theorem (Corollary 1.2.6) presents Alon and Spencer's random-permutation proof of the Caro-Wei inequality; supporting lemma `exists_chain_of_caro_wei` in PosetBalance/TightenedTowerKaramata.lean (used in `turan_karamata_chain_slot_bound`, Theorem 7(1)) adapts this proof to extract a chain, that is, an independent set of `G(Q)`."
   - title: "Gold partitions and balanced comparisons in partially ordered sets of width three"
     authors:
       - "C. D. Long"
@@ -435,7 +436,7 @@ sources:
     location: "hexagon:2612.00793v1 (2026-12-08)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting the Gold Partition Conjecture and delta = 1/3 equality classification for non-chains of width <= 3 (Sec. 5)."
+    note: "Unrefereed December 2026 preprint (statements read, proof unverified here) reporting the Gold Partition Conjecture and delta = 1/3 equality classification for non-chains of width <= 3 (Sec. 5)."
   - title: "A finite roadmap to the 1/3-2/3 Conjecture"
     authors:
       - "M. Bai"
@@ -445,7 +446,7 @@ sources:
     location: "hexagon:2612.01981v3 (2026-12-14)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) presenting a finite-reduction algorithm and reporting ChatGPT results for width <= 5 and width >= 30 (Sec. 5)."
+    note: "Unrefereed December 2026 preprint (statements read, proof unverified here) presenting a finite-reduction algorithm and reporting ChatGPT results for width <= 5 and width >= 30 (Sec. 5)."
   - title: "The 1/3-2/3 conjecture by early prefixes and conditional insertion"
     authors:
       - "S. Heilman"
@@ -454,7 +455,7 @@ sources:
     location: "hexagon:2612.02085v2 (2026-12-14)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting a computer-assisted proof of the general 1/3-2/3 conjecture (Secs. 1, 5)."
+    note: "Unrefereed December 2026 preprint (statements read, proof unverified here) reporting a computer-assisted proof of the general 1/3-2/3 conjecture (Secs. 1, 5)."
   - title: "A gap above one third in the balance constants of finite posets"
     authors:
       - "A. Aguilera"
@@ -463,7 +464,7 @@ sources:
     location: "arXiv:2612.27594v1 (2026-12-16)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting the general delta = 1/3 equality locus T and delta(P) > 1/3 + 10^-8 for non-chains outside T with Lean finite checks (Secs. 1, 5)."
+    note: "Unrefereed December 2026 preprint (statements read, proof unverified here) reporting the general delta = 1/3 equality locus T and delta(P) > 1/3 + 10^-8 for non-chains outside T with Lean finite checks (Secs. 1, 5)."
   - title: "A formal verification of the 1/3-2/3 Conjecture and the Brightwell-Sah Conjecture"
     authors:
       - "M. Aires"
@@ -475,7 +476,7 @@ sources:
     location: "hexagon:2612.03278v1 (2026-12-17)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Unrefereed December 2026 preprint (abstract checked, proof unverified here) reporting a Lean 4 (native_decide, assuming Kahn-Saks log-concavity) verification of delta(P) > 1/3 + 11/30,000 for non-chains outside T (Secs. 1, 5)."
+    note: "Unrefereed December 2026 preprint (statements read, proof unverified here) reporting a Lean 4 (native_decide, assuming Kahn-Saks log-concavity) verification of delta(P) > 1/3 + 11/30,000 for non-chains outside T (Secs. 1, 5)."
   - title: "Linear extensions of finite posets"
     authors:
       - "S. H. Chan"
@@ -499,13 +500,13 @@ sources:
 related_formalizations:
   - id: "https://hexagonmath.org/abs/2612.03278v1"
     relationship: independent
-    note: "Independent unrefereed December 2026 preprint by M. Aires, M. Bai, S. H. Chan, and S. Heilman (hexagon:2612.03278v1, 2026-12-17) reporting a Lean 4 verification of the 1/3-2/3 conjecture and delta(P) > 1/3 + 11/30,000 for non-chains outside the same family T (and the Brightwell-Sah conjecture). Per its abstract, it uses native_decide and assumes Kahn-Saks log-concavity; only the abstract was checked here and its proof is unverified here. This package does not import or build on it (instead formalizing the series-parallel 8/21 gap, small-range fiber bounds, conditional tower assemblies, packing, majority cycles, and Fibonacci posets in pure-kernel Lean 4 without native_decide)."
+    note: "Independent unrefereed December 2026 preprint by M. Aires, M. Bai, S. H. Chan, and S. Heilman (hexagon:2612.03278v1, 2026-12-17) reporting a Lean 4 verification of the 1/3-2/3 conjecture and delta(P) > 1/3 + 11/30,000 for non-chains outside the same family T (and the Brightwell-Sah conjecture). Per its abstract, it uses native_decide and assumes Kahn-Saks log-concavity; only its statements were read here and its proof is unverified here. This package does not import or build on it (instead formalizing the series-parallel 8/21 gap, small-range fiber bounds, conditional tower assemblies, packing, majority cycles, and Fibonacci posets in pure-kernel Lean 4 without native_decide)."
   - id: "https://arxiv.org/abs/2612.27594v1"
     relationship: other
-    note: "Independent unrefereed December 2026 preprint by A. Aguilera (arXiv:2612.27594v1, 2026-12-16) reporting the general delta = 1/3 equality locus T and delta(P) > 1/3 + 10^-8 for non-chains outside T with Lean finite checks. Only the abstract was checked here; its proof and any associated Lean finite checks are unverified here, and this package does not import or build on it."
+    note: "Independent unrefereed December 2026 preprint by A. Aguilera (arXiv:2612.27594v1, 2026-12-16) reporting the general delta = 1/3 equality locus T and delta(P) > 1/3 + 10^-8 for non-chains outside T with Lean finite checks. Only its statements were read here; its proof and any associated Lean finite checks are unverified here, and this package does not import or build on it."
 
 status:
-  scope: "6 of 9 non-open core main results unconditionally in Lean Kernel (67%: Lemma 3 including single-neighborhood containment one_neighborhood_deletion_subset_incompNbhd, Theorems 10 including full unlabeled isomorphism-class enumeration, 12, 13, 14, and 15 including signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), plus 4 supporting structural results (Lemma 2 minimal-element displacement, Theorem 4 real-valued five-branch D >= 7 arithmetic envelope over Theorem11Case with no poset, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality) and 1 closed numerical certificate (Proposition 5 three-level tower bounds) also proved unconditionally in Lean Kernel, two of the 9 core main results conditionally in Lean given the ACPP/Haqi hypotheses and the conjectural explicit-constant maximum-pair range cap AK25bQuantitativeHyp (Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window proofs, pure-kernel Cauchy-Schwarz and Haqi order-duality bounds, unique-minimum stripping, and conditional global tower assemblies), one of the 9 core main results conditionally in Lean given KahnSaksRangeBound (Proposition 11), 1 empirical zero-float verification appendix outside the main denominator (Proposition 16, not attempted in Lean), and 1 open conjecture (Conjecture 1, excluded from proved denominators). sDagger_three is a definitional check (42 hard-coded at D = 3) while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content. Across 89 compared declarations (74 parametric/structural entries including helpers + 15 closed numeric, finite-witness, or definitional checks; 95 Spec declarations total in Challenge.lean including 6 foundational helpers, plus 5 internal constant-arithmetic helper lemmas in the library) and 642 explicit #print axioms queries in Verify.lean spanning the 16 implementation modules within the 21-file (30,000+-line) Lean package (352 theorem declarations in Sanity.lean: 322 public including 91 declarations named *_nonvacuous as hypothesis-satisfiability checks, of which 69 distinct witnesses are registered in PosetBalance/receipt.json for theorems with substantive hypotheses while the remaining 22 are auxiliary/unstripped variants or parameter examples for witness-inapplicable theorems, checked separately by the kernel axiom audit, + 30 private supporting theorems) in pure-kernel Lean 4 + Mathlib (in Solution.lean and the audited library: 0 sorry, 0 native_decide, standard axioms only; Challenge.lean intentionally holds 89 Palomar Comparator proof placeholders)."
+  scope: "6 of 9 non-open core main results unconditionally in Lean Kernel (67%: Lemma 3 including single-neighborhood containment one_neighborhood_deletion_subset_incompNbhd, Theorems 10 including full unlabeled isomorphism-class enumeration, 12, 13, 14, and 15 including signed Vajda-Lucas for i + 1 < n, order-ideal count 2n for n >= 1, and boundary slave-set clauses for n >= 3), plus 4 supporting structural results (Lemma 2 minimal-element displacement, Theorem 4 real-valued five-branch D >= 7 arithmetic envelope over Theorem11Case with no poset, Proposition 8 W_7 witness and sum identities, Lemma 9 Beta-mode inequality) and 1 closed numerical certificate (Proposition 5 three-level tower bounds) also proved unconditionally in Lean Kernel, two of the 9 core main results conditionally in Lean given the ACPP/Haqi hypotheses and the conjectural explicit-constant maximum-pair range cap AK25bQuantitativeHyp (Corollary 6 and Theorem 7, covering concrete order-polytope deviation/window proofs, pure-kernel Cauchy-Schwarz and Haqi order-duality bounds, unique-minimum stripping, and conditional global tower assemblies), one of the 9 core main results conditionally in Lean given KahnSaksRangeBound (Proposition 11), 1 empirical zero-float verification appendix outside the main denominator (Proposition 16, not attempted in Lean), and Conjecture 1 (claimed resolved by unrefereed December 2026 preprints whose proofs are not verified here; it is neither proved nor used here). sDagger_three is a definitional check (42 hard-coded at D = 3) while turan_karamata_chain_slot_bound carries the D = 3 slot-bound content. Across 89 compared declarations (74 parametric/structural entries including helpers + 15 closed numeric, finite-witness, or definitional checks; 95 Spec declarations total in Challenge.lean including 6 foundational helpers, plus 5 internal constant-arithmetic helper lemmas in the library) and 642 explicit #print axioms queries in Verify.lean spanning the 16 implementation modules within the 21-file (30,000+-line) Lean package (352 theorem declarations in Sanity.lean: 322 public including 91 declarations named *_nonvacuous as hypothesis-satisfiability checks, of which 69 distinct witnesses are registered in PosetBalance/receipt.json for theorems with substantive hypotheses while the remaining 22 are auxiliary/unstripped variants or parameter examples for witness-inapplicable theorems, checked separately by the kernel axiom audit, + 30 private supporting theorems) in pure-kernel Lean 4 + Mathlib (in Solution.lean and the audited library: 0 sorry, 0 native_decide, standard axioms only; Challenge.lean intentionally holds 89 Palomar Comparator proof placeholders)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

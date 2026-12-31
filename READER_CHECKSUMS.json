@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "3c054e26e93e0ad2adcc20d7cfbb0a4baa866b6580e6fd890c874ef614fcffc1",
+      "source_sha256": "55f4af9bbd111bb41469519c4215bfaad88418f7b8afb8932c75947f0cf6ddfa",
       "source_lines": 233,
-      "reader_sha256": "2ba4e9a2da1ba31d60d57d74c9b5ead49d01bbc73ca2d9cdb1661b21567d8cd8",
+      "reader_sha256": "8302b2959f1c4a793f0e053666a1ccd79a4688f6bd2053ed20c200d0e7d26379",
       "reader_lines": 268,
       "summary": "standalone reader metadata export"
     },
@@ -1622,7 +1622,7 @@
     },
     {
       "path": "PosetBalance/receipt.json",
-      "source_sha256": "fb826b07452c18cae6fe9cec05959ed883f37492db1de95951a2ab52cf45e8aa",
+      "source_sha256": "33f53d75d8e7dea600ad92924a1505e1c66c0a1252f5514635ac31b55cbfd904",
       "source_lines": 13837,
       "reader_sha256": "3668101ee27dffcc5df89a336d8a776c3c1145e76a224f3fddd1d6ef5a6ae157",
       "reader_lines": 13143,
@@ -1630,18 +1630,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "c9d62be95fbda65001265d5c82ac6c19d769490aee04b503417c6aa4ea40d893",
+      "source_sha256": "2d749dcd2a67f66bc90bb340f2e193fc1c7202599e4a2c193dcc0b7b11b7abed",
       "source_lines": 74,
-      "reader_sha256": "4cef4957b18d135a710ec594722f43228760b4aaec1a1a51f30a117f8d103934",
+      "reader_sha256": "691663ff895667e8dfa5e3d96b4f1be6cfcca74ca02ac682eaff440226ae9cfe",
       "reader_lines": 76,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "ee504ac7db82104e1c9047b8eeb82c8c5f6347860698c5eba6d1ad1c7b53a342",
-      "source_lines": 717,
-      "reader_sha256": "ce15dcb657aae025eec82cdccf58c620a904ca4c5badf4ffce268d69b7e39475",
-      "reader_lines": 715,
+      "source_sha256": "9cfdfa413573ddedaf0331ebbf9260160b66f709461190f6d9a39e8dfde63abe",
+      "source_lines": 718,
+      "reader_sha256": "d833c1666268fe6819a5b5bc273f6aa66fb58f6fb96ebf3a9978828ffc7675ed",
+      "reader_lines": 716,
       "summary": "standalone reader metadata export"
     },
     {
