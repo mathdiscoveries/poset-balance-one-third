@@ -1983,17 +1983,17 @@
     },
     {
       "path": "PosetBalance/fidelity.json",
-      "source_sha256": "29a9ce8537795b9c5518de534852fe9122092bd98b9a57eef621bccd14a70186",
-      "source_lines": 2047,
-      "reader_sha256": "23d6bf1041b1dfb0511ddaa747452749af1bb342ca780e0077db90eb0cde23a9",
-      "reader_lines": 1928,
+      "source_sha256": "dafe6adcb4901b7b1ac03ebc53b5984af74a9ed27b8e2dea7c4029a036b2fd72",
+      "source_lines": 2048,
+      "reader_sha256": "16a28668c39a53ded928d87967f8760636d562d4807a6d5cb62201ea7120f6d9",
+      "reader_lines": 1834,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "PosetBalance/receipt.json",
-      "source_sha256": "cf3ce636802352924d9c5fc6a3721550c16fdec520904ce636b6d70299e6d310",
+      "source_sha256": "fe0d7a1d0fcfa632a166922ccf11d1ab38a0adf02d601dad511f6e9ea438f209",
       "source_lines": 13842,
-      "reader_sha256": "df328f084dea08021f7fa1799ad97cd74cb3fea2c4676c80b13dd502a74a635d",
+      "reader_sha256": "19c3fa970aabcb7a5b24a2dd71d1520e55964a5e54d8c134ec2c8a45f6165edf",
       "reader_lines": 13143,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

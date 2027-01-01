@@ -2207,7 +2207,7 @@
         "claim_id": "B03",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Proposition 16 reports the run of a Python program, `compute.py`, over tables and finite sweeps, among them interval orders, series–parallel posets through order 9 and block-word pairs. No Lean theorem states that this program ran or what it returned, and the program is not among the staged files. Lean proves the general results the sweeps illustrate, but not the sweeps."
+        "outside_lean_barrier": "Proposition 16 reports the execution of an external zero-float Python suite (compute.py) certifying numerical tables and finite-poset enumerations (including 1,300 interval orders, 11,756 series-parallel posets through order 9, 205,686 block-word pairs, C_1 + C_4, and P_pack). No Lean theorem certifies the execution or output of compute.py, and the script is outside the Lean package; Lean proves the general theorems independently."
       }
     ]
   },
